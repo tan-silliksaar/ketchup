@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="brand/hew-lockup-outlined.svg" alt="Hew" width="360">
+  <img src="brand/ketchup-lockup.svg" alt="Ketchup" width="360">
 </p>
 
 <p align="center">

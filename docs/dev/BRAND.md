@@ -1,5 +1,14 @@
 # Hew — Brand
 
+Ketchup ships `ketchup.svg` as its mark. Shipped favicons, PWA icons, and
+desktop icons are regenerated from `brand/ketchup-*.svg`, not from the Hew
+cube sources below. Rasterise those SVGs to `brand/png/ketchup-*.png`, then
+`cd shells/tauri && pnpm exec tauri icon ../../brand/png/ketchup-appicon-1024.png`,
+and overwrite `icon.icns` from `brand/png/ketchup-appicon-macos-1024.png`.
+
+The rest of this document describes Hew’s original brand, whose `brand/hew-*`
+sources remain in the tree for upstream merges.
+
 Source of truth: **Hew Brand Sheet v1 · locked** (`brand/Hew-Brand-Sheet.pdf`).
 Raw assets (SVG + PNG) live in `brand/`; see `brand/README.md` for the file
 inventory. This document is the written guideline — update it in the same

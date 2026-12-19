@@ -1,14 +1,31 @@
-# Hew brand assets
+# Brand assets
 
-Canonical brand assets from the **Hew Brand Sheet v1 · locked**. Guidelines
-(colours, typography, usage, regeneration steps) live in
-[`../docs/dev/BRAND.md`](../docs/dev/BRAND.md) — read that first.
+Ketchup ships the mark in `ketchup.svg`. The files below named `ketchup-*`
+are the sources for the shipped favicons, PWA icons, and desktop icons.
+Hew’s original `hew-*` files remain so upstream brand updates still merge;
+do not regenerate shipped icons from them.
 
-These are the *source* assets. The shipped app icons/favicons are derived from
-them (see `docs/dev/BRAND.md` → "Where the brand shows up"); don't hand-edit the
-generated copies — regenerate from here.
+Guidelines for the Hew sources live in
+[`../docs/dev/BRAND.md`](../docs/dev/BRAND.md).
 
-## Inventory
+## Ketchup inventory
+
+| File | What it is |
+| ---- | ---------- |
+| `ketchup-mark.svg` | Bare mark, ketchup red — primary |
+| `ketchup-mark-charcoal.svg` | Bare mark, charcoal stroke |
+| `ketchup-mark-white.svg` | Bare mark, white stroke (on dark) |
+| `ketchup-appicon.svg` | App-icon tile: cream rounded square, red mark |
+| `ketchup-appicon-maskable.svg` | Full-bleed cream tile, mark at 80% |
+| `ketchup-appicon-macos.svg` | macOS app icon (HIG grid: transparent margins) |
+| `ketchup-lockup.svg` | Mark + "Ketchup" wordmark |
+| `ketchup-og.svg` | Open Graph image: red mark on black |
+| `png/ketchup-mark-{512,1024}.png` | Rasterised mark |
+| `png/ketchup-appicon-{180,512,1024}.png` | Rasterised app icon |
+| `png/ketchup-appicon-macos-1024.png` | Rasterised macOS app icon |
+| `png/ketchup-favicon-{32,64}.png` | Rasterised favicon-size app icon |
+
+## Hew inventory (upstream, unused for shipped icons)
 
 | File                              | What it is |
 | --------------------------------- | ---------- |

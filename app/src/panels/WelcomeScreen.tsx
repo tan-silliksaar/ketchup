@@ -11,8 +11,8 @@
  * to the getting-started guide, and a "show on startup" toggle persisted by
  * `settings/welcomeScreen.ts`.
  *
- * Layout is a branded two-panel dialog: a terracotta-tinted rail carrying
- * the Hew mark, wordmark, and tagline, beside an actions pane grouping the
+ * Layout is a branded two-panel dialog: a red-tinted rail carrying
+ * the Ketchup mark, wordmark, and tagline, beside an actions pane grouping the
  * ways in. Styling is a scoped `<style>` block over the design tokens (see
  * theme/tokens.css) rather than ad-hoc inline fallbacks. Escape and the
  * overlay click both close into the blank document.
@@ -98,10 +98,10 @@ interface WelcomeScreenProps {
 }
 
 /**
- * The ketchup lockup — the open-cube mark plus the app wordmark. The mark
- * is the upstream Hew cube; the wordmark is live text so the fork name
- * does not depend on outlined "Hew" letterforms. The mark keeps Terracotta;
- * the wordmark is `currentColor` so the rail can theme it.
+ * The ketchup lockup — the ketchup.svg mark plus the app wordmark. The
+ * wordmark is live text so the fork name does not depend on outlined
+ * letterforms. The mark keeps ketchup red; the wordmark is `currentColor`
+ * so the rail can theme it.
  */
 function HewLockup({ className }: { className?: string }) {
   return (
@@ -114,15 +114,15 @@ function HewLockup({ className }: { className?: string }) {
       <g transform="translate(100,100) scale(2.1)">
         <g
           fill="none"
-          stroke="#c45d3c"
+          stroke="#D2232A"
           strokeWidth="4.6"
           strokeLinejoin="round"
           strokeLinecap="round"
         >
-          <polygon points="0,-34 29.44,-17 29.44,17 0,34 -29.44,17 -29.44,-17" />
-          <line x1="0" y1="0" x2="0" y2="-34" />
-          <line x1="0" y1="0" x2="-29.44" y2="-17" />
-          <line x1="0" y1="0" x2="29.44" y2="-17" />
+          <polyline points="25.98,27.50 25.98,-6.50 10.39,-22.50 10.39,-36.50 0.00,-42.50 -10.39,-36.50 -10.39,-22.50 -25.98,-6.50 -25.98,27.50 0.00,42.50 25.98,27.50" />
+          <polyline points="0.00,42.50 0.00,8.50 0.00,-16.50 0.00,-30.50" />
+          <polyline points="25.98,-6.50 0.00,8.50 -25.98,-6.50" />
+          <polyline points="10.39,-36.50 0.00,-30.50 -10.39,-36.50" />
         </g>
       </g>
       <text
@@ -143,7 +143,7 @@ function HewLockup({ className }: { className?: string }) {
  * Scoped styles for the welcome dialog. Kept as a single stylesheet (rather
  * than per-element inline objects) so cards get real :hover / :focus-visible
  * states and the layout reads in one place. All colors resolve through the
- * design tokens; `--brand` is the terracotta mark color from favicon.svg.
+ * design tokens; `--brand` is the ketchup-red mark color from favicon.svg.
  */
 // oxlint-disable-next-line lingui/no-unlocalized-strings -- CSS stylesheet text, not copy
 const WELCOME_CSS = `
@@ -178,10 +178,10 @@ const WELCOME_CSS = `
   padding: 32px 28px;
   border-inline-end: 1px solid var(--border-panel);
   background:
-    radial-gradient(120% 80% at 20% 0%, rgba(196, 93, 60, 0.26), transparent 60%),
-    linear-gradient(160deg, rgba(196, 93, 60, 0.16), rgba(196, 93, 60, 0.03));
+    radial-gradient(120% 80% at 20% 0%, rgba(210, 35, 42, 0.26), transparent 60%),
+    linear-gradient(160deg, rgba(210, 35, 42, 0.16), rgba(210, 35, 42, 0.03));
 }
-/* The logo lockup: terracotta mark (baked in) + wordmark via currentColor.
+/* The logo lockup: ketchup-red mark (baked in) + wordmark via currentColor.
    Cream on the dark rail, charcoal on the light one — both brand colors. */
 .hw-welcome__lockup {
   width: 260px;

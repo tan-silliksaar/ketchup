@@ -144,10 +144,8 @@ export function ChevronRightIcon({ size = 24, className, style }: ShopIconProps)
   )
 }
 
-/** The Hew brand mark (BRAND.md geometry, reproduced in the README): a
- *  hexagon + three spokes from the center to the top and two upper
- *  vertices. `strokeWidth` defaults to 7 — the README's called-out
- *  "7 at <=20px renders" weight for the small top-strip/empty-state sizes
+/** The Ketchup brand mark (ketchup.svg geometry). `strokeWidth` defaults to 7
+ *  so the wireframe stays legible at the small top-strip/empty-state sizes
  *  this component is used at; pass 4.6 (the base weight) at any larger size. */
 export function HewMark({ size = 24, strokeWidth = 7, color = 'var(--shop-accent)', className, style }: ShopIconProps & { strokeWidth?: number; color?: string }) {
   return (
@@ -164,8 +162,10 @@ export function HewMark({ size = 24, strokeWidth = 7, color = 'var(--shop-accent
       strokeLinejoin="round"
       strokeLinecap="round"
     >
-      <polygon points="0,-34 29.44,-17 29.44,17 0,34 -29.44,17 -29.44,-17" />
-      <path d="M0 0V-34M0 0L29.44 -17M0 0L-29.44 -17" />
+      <polyline points="25.98,27.50 25.98,-6.50 10.39,-22.50 10.39,-36.50 0.00,-42.50 -10.39,-36.50 -10.39,-22.50 -25.98,-6.50 -25.98,27.50 0.00,42.50 25.98,27.50" />
+      <polyline points="0.00,42.50 0.00,8.50 0.00,-16.50 0.00,-30.50" />
+      <polyline points="25.98,-6.50 0.00,8.50 -25.98,-6.50" />
+      <polyline points="10.39,-36.50 0.00,-30.50 -10.39,-36.50" />
     </svg>
   )
 }

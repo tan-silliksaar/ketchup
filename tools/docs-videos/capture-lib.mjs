@@ -91,12 +91,12 @@ const overlayFor = (theme, hud = 'bottom') => {
   const cap = document.createElement('div'); cap.id = 'cap-caption';
   cap.innerHTML = '<div class="tick"></div><div class="txt"></div>';
   const mark = document.createElement('div'); mark.id = 'cap-mark';
-  mark.innerHTML = '<svg viewBox="-50 -50 100 100"><g fill="none" stroke="#C45D3C"'
+  mark.innerHTML = '<svg viewBox="-50 -50 100 100"><g fill="none" stroke="#D2232A"'
     + ' stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round">'
-    + '<polygon points="0,-34 29.44,-17 29.44,17 0,34 -29.44,17 -29.44,-17"></polygon>'
-    + '<line x1="0" y1="0" x2="0" y2="-34"></line>'
-    + '<line x1="0" y1="0" x2="-29.44" y2="-17"></line>'
-    + '<line x1="0" y1="0" x2="29.44" y2="-17"></line></g></svg>';
+    + '<polyline points="25.98,27.50 25.98,-6.50 10.39,-22.50 10.39,-36.50 0.00,-42.50 -10.39,-36.50 -10.39,-22.50 -25.98,-6.50 -25.98,27.50 0.00,42.50 25.98,27.50"></polyline>'
+    + '<polyline points="0.00,42.50 0.00,8.50 0.00,-16.50 0.00,-30.50"></polyline>'
+    + '<polyline points="25.98,-6.50 0.00,8.50 -25.98,-6.50"></polyline>'
+    + '<polyline points="10.39,-36.50 0.00,-30.50 -10.39,-36.50"></polyline></g></svg>';
   document.body.append(cursor, ripple, keys, cap, mark);
   window.__cap = {
     caption(t) {

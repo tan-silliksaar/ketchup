@@ -54,11 +54,10 @@ const barStyle: React.CSSProperties = {
   paddingInlineStart: 'var(--space-6, 13px)',
 }
 
-/** App glyph — the Hew mark (open isometric-cube wireframe, "Terracotta" from
- * the Hew Brand Sheet v1). Kept as brand Terracotta (#C45D3C) rather than the
- * UI `--accent-base` on purpose: the mark is brand chrome, not a themed accent.
- * Stroke is thickened vs. the source SVG (4.6→7 in the 100-unit viewBox) so the
- * wireframe stays legible at ~15px. */
+/** App glyph — the Ketchup mark from ketchup.svg. Kept as brand red (#D2232A)
+ * rather than the UI `--accent-base` on purpose: the mark is brand chrome, not
+ * a themed accent. Stroke is thickened vs. the source SVG (4.6→7 in the
+ * 100-unit viewBox) so the wireframe stays legible at ~15px. */
 const glyphStyle: React.CSSProperties = {
   flexShrink: 0,
   display: 'block',
@@ -173,11 +172,11 @@ export function TitleBar({ name, saveState }: TitleBarProps) {
           viewBox="-50 -50 100 100"
           style={glyphStyle}
         >
-          <g fill="none" stroke="#C45D3C" strokeWidth="7" strokeLinejoin="round" strokeLinecap="round">
-            <polygon points="0,-34 29.44,-17 29.44,17 0,34 -29.44,17 -29.44,-17" />
-            <line x1="0" y1="0" x2="0" y2="-34" />
-            <line x1="0" y1="0" x2="-29.44" y2="-17" />
-            <line x1="0" y1="0" x2="29.44" y2="-17" />
+          <g fill="none" stroke="#D2232A" strokeWidth="7" strokeLinejoin="round" strokeLinecap="round">
+            <polyline points="25.98,27.50 25.98,-6.50 10.39,-22.50 10.39,-36.50 0.00,-42.50 -10.39,-36.50 -10.39,-22.50 -25.98,-6.50 -25.98,27.50 0.00,42.50 25.98,27.50" />
+            <polyline points="0.00,42.50 0.00,8.50 0.00,-16.50 0.00,-30.50" />
+            <polyline points="25.98,-6.50 0.00,8.50 -25.98,-6.50" />
+            <polyline points="10.39,-36.50 0.00,-30.50 -10.39,-36.50" />
           </g>
         </svg>
         <span style={nameStyle}>{name}</span>

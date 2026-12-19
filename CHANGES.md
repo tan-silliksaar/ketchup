@@ -27,8 +27,8 @@ The running app is named **Ketchup**.
   titles, menus, settings, and other UI copy say Ketchup.
 - `app/index.html` title is `Ketchup`.
 - `app/vite.config.ts` PWA name and short name are `Ketchup` / `Ketchup Beta`.
-- The welcome screen keeps the cube mark and draws the word **Ketchup** as
-  text instead of the outlined Hew wordmark (`app/src/panels/WelcomeScreen.tsx`).
+- The welcome screen draws the word **Ketchup** as text instead of the
+  outlined Hew wordmark (`app/src/panels/WelcomeScreen.tsx`).
 - Desktop native menus rewrite Hew labels to Ketchup when the JSON is
   parsed (`shells/tauri/src-tauri/src/menu_labels.rs`). The generated
   `menu.*.json` files stay as upstream wrote them.
@@ -97,6 +97,34 @@ Touched files:
 - `app/src/viewport/Viewport.tsx`
 - `app/src/App.tsx` and `app/src/shop/ShopApp.tsx`
 - `app/src/tools/LineTool.ts` (comment only)
+
+## Icon
+
+Ketchup uses `ketchup.svg` as its mark: a red `#D2232A` wireframe bottle
+on the same 100-unit canvas as Hew’s cube. The SVG favicon is that bare
+mark. App, PWA, and desktop icons put the mark on a cream `#F3EDE3` tile.
+The macOS icon keeps the margined squircle. The maskable PWA icon is a
+full-bleed cream square with the mark at 80%.
+
+Touched files:
+
+- `ketchup.svg` and `brand/ketchup-*.svg`, plus regenerated
+  `brand/png/ketchup-*.png`
+- `app/public/favicon.svg`, `favicon.png`, `apple-touch-icon.png`, and
+  `pwa-*.png`
+- `app/src/TitleBar.tsx`, `app/src/panels/WelcomeScreen.tsx`,
+  `app/src/shop/icons.tsx`
+- `shells/tauri/src-tauri/icons/`
+- `site/public/favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`,
+  `og-default.png`, and `site/public/brand/`
+- `site/src/components/Hero.astro`, `FeatureCard.astro`,
+  `site/src/pages/404.astro`
+- `README.md` lockup (`brand/ketchup-lockup.svg`)
+- `tools/docs-videos/capture-lib.mjs` watermark
+- `brand/README.md` and `docs/dev/BRAND.md`
+
+Hew’s `brand/hew-*` sources stay in the tree so upstream brand updates
+still merge. Shipped icons are regenerated from the ketchup sources.
 
 ## Updates
 
