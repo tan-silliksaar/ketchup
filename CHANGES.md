@@ -190,6 +190,19 @@ Touched files:
 Hew’s `brand/hew-*` sources stay in the tree so upstream brand updates
 still merge. Shipped icons are regenerated from the ketchup sources.
 
+## Web deploy
+
+A push to `ketchup` builds the production web app — the installable PWA —
+and uploads `shells/web/dist` to Bunny Storage at
+`https://storage.bunnycdn.com/ketchup`. The workflow reads the storage
+zone password from the GitHub secret `BUNNY_KEY`. `main` stays the Hew
+mirror and is not deployed.
+
+Touched files:
+
+- `.github/workflows/deploy-web.yml`
+- `scripts/deploy-bunny.mjs`
+
 ## Updates
 
 The official Hew updater endpoint is cleared in

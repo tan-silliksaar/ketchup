@@ -1,0 +1,92 @@
+# Build the installable Ketchup web app and publish it to Bunny Storage.
+#
+# Runs on every push to `ketchup`, the repository's default branch, and on
+# demand. `main` is the unmodified Hew mirror and is not deployed.
+#
+# Needs the repository secret BUNNY_KEY: the storage zone password for
+# https://storage.bunnycdn.com/ketchup (AccessKey). A pull zone on that
+# storage zone is what serves the site over HTTPS so the PWA can install.
+
+name: Deploy web
+
+on:
+  push:
+    branches: [ketchup]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-web
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    if: github.repository == 'tan-silliksaar/ketchup'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Rust cache
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+
+      - name: Install wasm-pack (pinned)
+        run: scripts/install-wasm-pack.sh
+
+      - name: Set up JS toolchain
+        uses: ./.github/actions/setup-js
+
+      - name: Build optimized production kernel
+        run: |
+          unset HEW_PREVIEW
+          scripts/wasm-flavors.sh build production web
+          scripts/wasm-flavors.sh build-viewer
+          scripts/wasm-flavors.sh use production
+
+      - name: Optimized kernel fits the precache ceiling (18 MiB)
+        run: |
+          size="$(stat -c %s app/src/wasm/pkg/wasm_api_bg.wasm)"
+          echo "wasm_api_bg.wasm: $size bytes"
+          [ "$size" -le $((18 * 1024 * 1024)) ]
+
+      - name: Refuse a preview build
+        run: |
+          if [ "${HEW_PREVIEW:-}" = 1 ] || [ "$(cat app/src/wasm/pkg/preview-build)" != 0 ]; then
+            echo "::error::The published site must be a production build."
+            exit 1
+          fi
+
+      - name: Build web shell
+        run: |
+          unset HEW_PREVIEW
+          version="$(node scripts/dev-version.mjs)"
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          HEW_DERIVED_VERSION="$version" pnpm --dir shells/web build
+
+      - name: Check the production web artifacts
+        run: >
+          node scripts/check-production-artifacts.mjs
+          --dist app/dist
+          --dts app/src/wasm/pkg/wasm_api.d.ts
+          --web-dist shells/web/dist
+
+      - name: Deploy to Bunny Storage
+        env:
+          BUNNY_KEY: ${{ secrets.BUNNY_KEY }}
+        run: |
+          if [ -z "$BUNNY_KEY" ]; then
+            echo "::error::BUNNY_KEY is not set. Add the storage zone password as a repository secret."
+            exit 1
+          fi
+          node scripts/deploy-bunny.mjs --dist shells/web/dist --zone ketchup
+          {
+            echo "### Ketchup web deploy"
+            echo
+            echo "Version \`$VERSION\` from \`${GITHUB_SHA}\`"
+            echo
+            echo "Uploaded to https://storage.bunnycdn.com/ketchup/"
+          } >> "$GITHUB_STEP_SUMMARY"
