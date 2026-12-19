@@ -26,6 +26,7 @@ export function typedValueUnusedMessage(tool: string): string {
         : t`Fillet has no value to type right now.`
     case 'Loft': return t`Loft has no value to type right now.`
     case 'Move': return t`Move has no value to type right now.`
+    case 'Move Point': return t`Move Point has no value to type right now.`
     case 'Rotate': return t`Rotate has no value to type right now.`
     case 'Scale': return t`Scale has no value to type right now.`
     case 'Flip': return t`Flip has no value to type right now.`

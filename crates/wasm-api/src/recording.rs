@@ -470,6 +470,13 @@ pub enum RecordedCall {
         vertex: u64,
         p: [f64; 3],
     },
+    /// `move_object_points(object, vertices, delta)` — additive variant
+    /// (the [`RecordedCall::SketchBeginCurveWith`] posture).
+    MoveObjectPoints {
+        object: u64,
+        vertices: Vec<u64>,
+        delta: [f64; 3],
+    },
     /// `ungroup(group)`.
     Ungroup { group: u64 },
     /// `delete_sketch(sketch)`.

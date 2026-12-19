@@ -62,6 +62,8 @@ export const ALL_TOOL_SPECS: readonly ToolSpec[] = [
   { name: 'Fillet', label: msg`Fillet`, group: 'Modify', actionId: 'tool-fillet' },
   { name: 'Loft', label: msg`Loft`, group: 'Modify', actionId: 'tool-loft' },
   { name: 'Move', label: msg({ context: 'tool', message: 'Move' }), group: 'Modify', actionId: 'tool-move' },
+  // Move Point: Shift+M by default (keymap/defaults.ts), beside Move's M.
+  { name: 'Move Point', label: msg`Move Point`, group: 'Modify', actionId: 'tool-move-point' },
   { name: 'Rotate', label: msg({ context: 'tool', message: 'Rotate' }), group: 'Modify', actionId: 'tool-rotate' },
   { name: 'Scale', label: msg({ context: 'tool', message: 'Scale' }), group: 'Modify', actionId: 'tool-scale' },
   // Flip: SketchUp has no Flip tool key (Flip Along lives on the context

@@ -1640,6 +1640,7 @@ fn menu_action_for(id: &str) -> Option<&'static str> {
         "tool-paint" => "tool-paint",
         "tool-position-texture" => "tool-position-texture",
         "tool-move" => "tool-move",
+        "tool-move-point" => "tool-move-point",
         "tool-rotate" => "tool-rotate",
         "tool-scale" => "tool-scale",
         "tool-flip" => "tool-flip",
@@ -5611,6 +5612,14 @@ fn main() {
                 Some("CmdOrCtrl+0"),
                 Some("M"),
             )?;
+            let tool_move_point = check_item(
+                handle,
+                &mut checks,
+                "tool-move-point",
+                lbl!("tool-move-point"),
+                None,
+                Some("Shift+M"),
+            )?;
             let tool_rotate = check_item(
                 handle,
                 &mut checks,
@@ -5852,6 +5861,7 @@ fn main() {
                     .item(&tool_position_texture)
                     .separator()
                     .item(&tool_move)
+                    .item(&tool_move_point)
                     .item(&tool_rotate)
                     .item(&tool_scale)
                     .item(&tool_flip)

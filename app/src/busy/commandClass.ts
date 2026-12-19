@@ -112,6 +112,7 @@ const CLASSES: Readonly<Record<string, BusyClass>> = {
   'tool-paint': 'blocked',
   'tool-position-texture': 'blocked',
   'tool-move': 'blocked',
+  'tool-move-point': 'blocked',
   'tool-rotate': 'blocked',
   'tool-scale': 'blocked',
   'tool-flip': 'blocked',

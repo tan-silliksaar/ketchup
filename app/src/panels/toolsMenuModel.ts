@@ -50,6 +50,7 @@ const ALL_TOOLS_MENU: readonly MenuEntry[] = [
   tool('Position Texture'),
   SEP,
   tool('Move'),
+  tool('Move Point'),
   tool('Rotate'),
   tool('Scale'),
   tool('Flip', false),

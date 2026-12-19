@@ -1003,7 +1003,7 @@ describe('MenuBar', () => {
     // separator that is doubled or at an edge.
     const full = [
       'Select', 'Eraser', 'Paint', 'Position Texture', '',
-      'Move', 'Rotate', 'Scale', 'Flip', '',
+      'Move', 'Move Point', 'Rotate', 'Scale', 'Flip', '',
       'Push/Pull', 'Follow Me', 'Offset', 'Fillet', 'Chamfer', '',
       'Shape', 'Deform', '',
       'Slice', 'Edit Vertex', '',
@@ -1067,6 +1067,12 @@ describe('MenuBar', () => {
     render(<MenuBar {...defaultProps} activeTool="Select" />)
     fireEvent.click(screen.getByRole('button', { name: /^tools$/i }))
     expect(accelChip('Eraser')).toBe('E')
+  })
+
+  it('Tools menu keeps the Move Point accelerator Shift+M', () => {
+    render(<MenuBar {...defaultProps} activeTool="Select" />)
+    fireEvent.click(screen.getByRole('button', { name: /^tools$/i }))
+    expect(accelChip('Move Point')).toMatch(/^(Shift\+M|⇧M)$/)
   })
 
   it('Tools menu keeps the Preview accelerator Fillet Shift+F', (ctx) => {

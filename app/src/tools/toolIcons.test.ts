@@ -28,6 +28,7 @@ const ALL_TOOLS: ToolName[] = [
   'Paint',
   'Position Texture',
   'Move',
+  'Move Point',
   'Rotate',
   'Scale',
   'Tape Measure',

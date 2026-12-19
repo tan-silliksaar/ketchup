@@ -38,6 +38,7 @@ const DEFAULT_CLASSES: Record<string, ForwardClass> = {
   'tool-fillet': 'always',
   'tool-eraser': 'always',
   'tool-move': 'always',
+  'tool-move-point': 'always',
   'tool-rotate': 'always',
   'tool-scale': 'always',
   'tool-tape-measure': 'always',

@@ -156,6 +156,7 @@ export const NATIVE_MENU_LABELS: Record<string, MessageDescriptor> = {
   'tool-paint': msg({ context: 'tool', message: 'Paint' }),
   'tool-position-texture': msg`Position Texture`,
   'tool-move': msg`Move`,
+  'tool-move-point': msg`Move Point`,
   'tool-rotate': msg`Rotate`,
   'tool-scale': msg({ context: 'tool', message: 'Scale' }),
   'tool-flip': msg({ context: 'tool', message: 'Flip' }),

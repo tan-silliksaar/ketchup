@@ -24,6 +24,7 @@ import allOutSvg from '@material-symbols/svg-400/outlined/all_out.svg?raw'
 import formatPaintSvg from '@material-symbols/svg-400/outlined/format_paint.svg?raw'
 import colorizeSvg from '@material-symbols/svg-400/outlined/colorize.svg?raw'
 import openWithSvg from '@material-symbols/svg-400/outlined/open_with.svg?raw'
+import radioButtonCheckedSvg from '@material-symbols/svg-400/outlined/radio_button_checked.svg?raw'
 import rotateRightSvg from '@material-symbols/svg-400/outlined/rotate_right.svg?raw'
 import aspectRatioSvg from '@material-symbols/svg-400/outlined/aspect_ratio.svg?raw'
 import straightenSvg from '@material-symbols/svg-400/outlined/straighten.svg?raw'
@@ -75,6 +76,7 @@ export type ToolName =
   | 'Paint'
   | 'Position Texture'
   | 'Move'
+  | 'Move Point'
   | 'Rotate'
   | 'Scale'
   | 'Flip'
@@ -116,6 +118,7 @@ export const TOOL_ICON_SVG: Record<ToolName, string> = {
   'Paint': formatPaintSvg,
   'Position Texture': controlCameraSvg,
   'Move': openWithSvg,
+  'Move Point': radioButtonCheckedSvg,
   'Rotate': rotateRightSvg,
   'Scale': aspectRatioSvg,
   'Flip': flipSvg,
@@ -160,6 +163,7 @@ const CURSOR_HOTSPOT: Record<ToolName, { x: number; y: number }> = {
   'Paint': { x: 0.15, y: 0.9 },
   'Position Texture': { x: 0.5, y: 0.5 },
   'Move': { x: 0.5, y: 0.5 },
+  'Move Point': { x: 0.5, y: 0.5 },
   'Rotate': { x: 0.5, y: 0.5 },
   'Scale': { x: 0.5, y: 0.5 },
   'Flip': { x: 0.5, y: 0.5 },

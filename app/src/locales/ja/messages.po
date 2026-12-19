@@ -2536,6 +2536,10 @@ msgstr ""
 msgid "Click a base point to start the move."
 msgstr ""
 
+#: src/tools/MovePointTool.ts
+msgid "Click a base point to start the move. Hold Ctrl to add or remove points."
+msgstr ""
+
 #: src/tools/FlipTool.ts
 msgid "Click a colored plane to flip across it, or click a face to flip across that face. Tap {COPY_MODIFIER_LABEL} to make a mirrored copy."
 msgstr ""
@@ -2598,6 +2602,14 @@ msgstr ""
 
 #: src/tools/TapeMeasureTool.ts
 msgid "Click a point to measure from — or click an edge to drop a parallel guide."
+msgstr ""
+
+#: src/tools/MovePointTool.ts
+msgid "Click a point to move"
+msgstr ""
+
+#: src/tools/MovePointTool.ts
+msgid "Click a point to select it. Hold Ctrl to select more points."
 msgstr ""
 
 #: src/tools/ProtractorTool.ts
@@ -2666,6 +2678,10 @@ msgstr ""
 
 #: src/tools/MoveTool.ts
 msgid "Click the destination — type an exact distance, arrow keys lock an axis, tap {COPY_MODIFIER_LABEL} to place a copy."
+msgstr ""
+
+#: src/tools/MovePointTool.ts
+msgid "Click the destination — type an exact distance, arrow keys lock an axis."
 msgstr ""
 
 #: src/tools/RectangleTool.ts
@@ -3194,6 +3210,10 @@ msgstr ""
 #: src/App.tsx
 #~ msgid "Copy: {label}"
 #~ msgstr ""
+
+#: src/palette/registry.ts
+msgid "corner"
+msgstr ""
 
 #: src/i18n/nativeMenu.ts
 msgid "Could not check for updates.\n"
@@ -7191,8 +7211,21 @@ msgstr ""
 msgid "Move out of group"
 msgstr ""
 
+#: src/i18n/nativeMenu.ts
+#: src/tools/toolRegistry.ts
+msgid "Move Point"
+msgstr ""
+
+#: src/viewport/typedValueUnused.ts
+msgid "Move Point has no value to type right now."
+msgstr ""
+
 #: src/scenes/useScenesController.ts
 msgid "Move Scene failed: {reason}"
+msgstr ""
+
+#: src/palette/registry.ts
+msgid "Move selected corners of a solid."
 msgstr ""
 
 #: src/i18n/historyLabels.ts
@@ -7207,6 +7240,7 @@ msgstr ""
 msgid "Move the camera closer to or farther from the model."
 msgstr ""
 
+#: src/tools/MovePointTool.ts
 #: src/tools/MoveTool.ts
 msgid "Move the cursor the way it should go, or lock an axis with an arrow key, then type the distance."
 msgstr ""
@@ -8739,6 +8773,10 @@ msgstr ""
 
 #: src/palette/registry.ts
 msgid "png"
+msgstr ""
+
+#: src/palette/registry.ts
+msgid "point"
 msgstr ""
 
 #: src/shop/ScanSheet.tsx
@@ -12672,6 +12710,10 @@ msgstr ""
 
 #: src/tools/FollowMeTool.ts
 msgid "This path is closed, so a full sweep can’t take a twist or an end size. Drag along it for a partial sweep, or press Esc to clear the option."
+msgstr ""
+
+#: src/tools/MovePointTool.ts
+msgid "This placement cannot move those points."
 msgstr ""
 
 #: src/kernelErrors.ts

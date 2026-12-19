@@ -14,7 +14,7 @@ import { toolAllowed } from '../../preview'
 import type { ToolName } from '../toolIcons'
 import type { ToolRegistration } from '../toolRegistration'
 import { arcTool, circleTool, lineTool, polygonTool, rectangleTool } from './shapes'
-import { followMeTool, offsetTool, pushPullTool } from './modify'
+import { followMeTool, movePointTool, offsetTool, pushPullTool } from './modify'
 import {
   deformTool,
   eraserTool,
@@ -38,6 +38,7 @@ const ALL_TOOL_REGISTRATIONS: readonly ToolRegistration[] = [
   pushPullTool,
   followMeTool,
   offsetTool,
+  movePointTool,
   filletTool,
   loftTool,
   revolveTool,

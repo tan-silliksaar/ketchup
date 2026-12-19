@@ -1,13 +1,14 @@
 /* oxlint-disable lingui/no-unlocalized-strings -- tool names are identifiers */
 /**
  * Registrations for the everyday shaping tools: Push/Pull, Follow Me,
- * Offset. Each scopes itself to the editing context and to the shared
- * context-path-aware face eligibility.
+ * Offset, Move Point. Each scopes itself to the editing context and to the
+ * shared context-path-aware face eligibility.
  */
 
 import { PushPullTool } from '../PushPullTool'
 import { FollowMeTool } from '../FollowMeTool'
 import { OffsetTool } from '../OffsetTool'
+import { MovePointTool } from '../MovePointTool'
 import { defineTool } from '../toolRegistration'
 
 export const pushPullTool = defineTool({
@@ -97,5 +98,28 @@ export const offsetTool = defineTool({
     ctx.scopeToEditContext(tool)
     tool.setFaceEligibility(ctx.faceEligibility)
     return tool
+  },
+})
+
+export const movePointTool = defineTool({
+  name: 'Move Point',
+  create(ctx) {
+    const tool = new MovePointTool(
+      ctx.scene,
+      ctx.previewGroup,
+      (objectIds) => {
+        ctx.refreshScene(objectIds.length > 0 ? { objectIds } : undefined)
+        ctx.refreshSketches()
+        ctx.documentChanged()
+        ctx.scheduleRender()
+      },
+      ctx.toast,
+      ctx.measurement,
+    )
+    ctx.scopeToEditContext(tool)
+    return tool
+  },
+  onPointer(tool, ev) {
+    tool.setAddMode(ev.ctrlKey)
   },
 })

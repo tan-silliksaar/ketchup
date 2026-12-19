@@ -2493,6 +2493,10 @@ msgstr "إلغاء التحديد"
 msgid "Click a base point to start the move."
 msgstr "انقر نقطة أساس لبدء التحريك."
 
+#: src/tools/MovePointTool.ts
+msgid "Click a base point to start the move. Hold Ctrl to add or remove points."
+msgstr ""
+
 #: src/tools/FlipTool.ts
 msgid "Click a colored plane to flip across it, or click a face to flip across that face. Tap {COPY_MODIFIER_LABEL} to make a mirrored copy."
 msgstr "انقر مستوىً ملوّنًا للقلب عبره، أو انقر وجهًا للقلب عبر ذلك الوجه. اضغط {COPY_MODIFIER_LABEL} لإنشاء نسخة معكوسة."
@@ -2557,6 +2561,14 @@ msgstr "انقر نقطة للقياس منها، أو خطا لقياسه، أ�
 msgid "Click a point to measure from — or click an edge to drop a parallel guide."
 msgstr "انقر نقطة للقياس منها — أو انقر حافة لإسقاط خط إرشادي مواز."
 
+#: src/tools/MovePointTool.ts
+msgid "Click a point to move"
+msgstr ""
+
+#: src/tools/MovePointTool.ts
+msgid "Click a point to select it. Hold Ctrl to select more points."
+msgstr ""
+
 #: src/tools/ProtractorTool.ts
 msgid "Click a point to set the baseline direction."
 msgstr "انقر نقطة لتحديد اتجاه خط الأساس."
@@ -2620,6 +2632,10 @@ msgstr "انقر مركز الدائرة — على المستوى الأرضي 
 #: src/tools/MoveTool.ts
 msgid "Click the destination — type an exact distance, arrow keys lock an axis, tap {COPY_MODIFIER_LABEL} to place a copy."
 msgstr "انقر الوجهة — اكتب مسافة محددة، ومفاتيح الأسهم تثبت محورا، واضغط {COPY_MODIFIER_LABEL} لوضع نسخة."
+
+#: src/tools/MovePointTool.ts
+msgid "Click the destination — type an exact distance, arrow keys lock an axis."
+msgstr ""
 
 #: src/tools/RectangleTool.ts
 msgid "Click the first corner — on the ground plane or any face or sketch."
@@ -3127,6 +3143,10 @@ msgstr "نسخ الكائنات والمجموعات والمكوّنات الم
 #: src/palette/registry.ts
 msgid "Copy the selection to the clipboard, then delete it."
 msgstr "نسخ التحديد إلى الحافظة ثم حذفه."
+
+#: src/palette/registry.ts
+msgid "corner"
+msgstr ""
 
 #: src/i18n/nativeMenu.ts
 msgid "Could not check for updates.\n"
@@ -7117,9 +7137,22 @@ msgstr "حرك أكثر قبل اعتماد الإزاحة"
 msgid "Move out of group"
 msgstr "نقل إلى خارج المجموعة"
 
+#: src/i18n/nativeMenu.ts
+#: src/tools/toolRegistry.ts
+msgid "Move Point"
+msgstr ""
+
+#: src/viewport/typedValueUnused.ts
+msgid "Move Point has no value to type right now."
+msgstr ""
+
 #: src/scenes/useScenesController.ts
 msgid "Move Scene failed: {reason}"
 msgstr "تعذّر نقل المشهد: {reason}"
+
+#: src/palette/registry.ts
+msgid "Move selected corners of a solid."
+msgstr ""
 
 #: src/i18n/historyLabels.ts
 msgid "Move sketch off its plane"
@@ -7133,6 +7166,7 @@ msgstr "تحريك نقطة الرسم"
 msgid "Move the camera closer to or farther from the model."
 msgstr "قرّب الكاميرا من النموذج أو أبعدها عنه."
 
+#: src/tools/MovePointTool.ts
 #: src/tools/MoveTool.ts
 msgid "Move the cursor the way it should go, or lock an axis with an arrow key, then type the distance."
 msgstr "حرّك المؤشر في الاتجاه المطلوب، أو ثبّت محورًا بمفتاح سهم، ثم اكتب المسافة."
@@ -8637,6 +8671,10 @@ msgstr ""
 #: src/palette/registry.ts
 msgid "png"
 msgstr "png"
+
+#: src/palette/registry.ts
+msgid "point"
+msgstr ""
 
 #: src/shop/ScanSheet.tsx
 msgid "Point the camera at the QR code on the desktop."
@@ -12507,6 +12545,10 @@ msgstr "لا يمكن كنس هذا المسار في الاتجاه المعا�
 #: src/tools/FollowMeTool.ts
 msgid "This path is closed, so a full sweep can’t take a twist or an end size. Drag along it for a partial sweep, or press Esc to clear the option."
 msgstr "هذا المسار مغلق، لذا لا يقبل الكنس الكامل لَيًّا أو حجم نهاية. اسحب على امتداده لكنس جزئي، أو اضغط Esc لمسح الخيار."
+
+#: src/tools/MovePointTool.ts
+msgid "This placement cannot move those points."
+msgstr ""
 
 #: src/kernelErrors.ts
 msgid "This profile can't be extruded into a valid solid. Simplify the shape and try again."

@@ -64,6 +64,13 @@ pub enum ReshapeSpec {
         /// The largest bend softened, radians.
         max_angle: f64,
     },
+    /// Move named vertices by one displacement ([`Object::moved_points`]).
+    MovePoints {
+        /// The vertices to move, in the `before` snapshot.
+        vertices: Vec<crate::ids::VertexId>,
+        /// Shared displacement in the object's frame.
+        delta: crate::math::Vec3,
+    },
 }
 
 /// What a reshape produced, beyond the object itself: op-specific results
@@ -149,6 +156,13 @@ impl ReshapeSpec {
                 pieces: Vec::new(),
                 report: ReshapeReport::None,
             }),
+            ReshapeSpec::MovePoints { vertices, delta } => Ok(ReshapeOutput {
+                after: obj
+                    .moved_points(vertices, *delta)
+                    .map_err(DocumentError::Shape)?,
+                pieces: Vec::new(),
+                report: ReshapeReport::None,
+            }),
             ReshapeSpec::Shell(spec) => Ok(ReshapeOutput {
                 after: obj.shelled(spec).map_err(DocumentError::Shape)?,
                 pieces: Vec::new(),
@@ -214,6 +228,7 @@ impl ReshapeSpec {
             ReshapeSpec::Bake { .. } => "Bake Smooth",
             ReshapeSpec::SoftenByAngle { .. } => "Soften Edges",
             ReshapeSpec::Deform(_) => "Deform",
+            ReshapeSpec::MovePoints { .. } => "Move Point",
             ReshapeSpec::ProjectImprint(_) | ReshapeSpec::ProjectDepth(_) => "Project",
             ReshapeSpec::Blend(spec) => match spec.profile {
                 BlendProfile::Chamfer { .. } => "Chamfer",
@@ -1959,6 +1974,124 @@ impl Document {
             .object
             .deform_limit(spec)
             .map_err(DocumentError::Shape)
+    }
+
+    /// Move `vertices` of `object` by `delta` in the object's frame, as one
+    /// undo step. Faces the move warps split so the solid stays planar and
+    /// watertight. Owned drawings that still lie on a face ride with it
+    /// when the whole drawing translates by `delta`; otherwise a drawing
+    /// that no longer lies on a face is detached.
+    ///
+    /// # Errors
+    /// `UnknownObject` / `UnknownComponent` from the reshape gate, or
+    /// [`DocumentError::Shape`] with [`Object::moved_points`]'s refusal;
+    /// on `Err` nothing changed.
+    pub fn move_object_points(
+        &mut self,
+        object: ObjectId,
+        vertices: &[crate::ids::VertexId],
+        delta: crate::math::Vec3,
+    ) -> Result<DocChange, DocumentError> {
+        info!(target: "kernel::op", op = "move_object_points");
+        self.reshape_target(object)?;
+        if delta.x == 0.0 && delta.y == 0.0 && delta.z == 0.0 {
+            return Ok(DocChange::default());
+        }
+        let spec = ReshapeSpec::MovePoints {
+            vertices: vertices.to_vec(),
+            delta,
+        };
+        let mut out = spec.run(&self.objects[object].object)?;
+        self.keep_blends_intact(object, &self.objects[object].object, &spec, &mut out.after)?;
+        let rec = &mut self.objects[object];
+        let before = std::mem::replace(&mut rec.object, out.after);
+        let parent = match rec.owner {
+            ObjectOwner::World { parent } | ObjectOwner::Definition { parent, .. } => parent,
+        };
+        let followups = self.ride_owned_sketches_after_point_move(object, delta);
+        let ridden: Vec<SketchId> = followups
+            .iter()
+            .filter_map(|a| match a {
+                DocAction::TransformSketch { sketch, .. }
+                | DocAction::SketchOwnerChanged { sketch, .. } => Some(*sketch),
+                _ => None,
+            })
+            .collect();
+        self.push_with_followups(
+            DocAction::Reshaped {
+                object,
+                before,
+                spec,
+                split_off: Vec::new(),
+                parent,
+            },
+            followups,
+        );
+        self.commit_new_action();
+        self.debug_validate();
+        let mut change = self.repair_change(object, &[], parent);
+        change.sketches_touched = ridden;
+        Ok(change)
+    }
+
+    /// What [`Document::move_object_points`] would make of `object`, without
+    /// changing anything.
+    ///
+    /// # Errors
+    /// [`Document::move_object_points`]'s, except that nothing is committed.
+    pub fn move_object_points_preview(
+        &self,
+        object: ObjectId,
+        vertices: &[crate::ids::VertexId],
+        delta: crate::math::Vec3,
+    ) -> Result<Object, DocumentError> {
+        self.reshape_target(object)?;
+        self.objects[object]
+            .object
+            .moved_points(vertices, delta)
+            .map_err(DocumentError::Shape)
+    }
+
+    /// Owned drawings after a point move: translate a drawing whose plane
+    /// still matches a face once it rides by `delta`; detach one that no
+    /// longer lies on any face.
+    fn ride_owned_sketches_after_point_move(
+        &mut self,
+        object: ObjectId,
+        delta: crate::math::Vec3,
+    ) -> Vec<DocAction> {
+        let owned = self.object_owned_sketches(object);
+        let mut actions = Vec::new();
+        let translation = Transform::translation(delta);
+        for sid in owned {
+            let plane = self.sketches[sid].plane();
+            if object_has_face_on_plane(&self.objects[object].object, &plane) {
+                continue;
+            }
+            let prior = self.sketches[sid].clone();
+            if self.sketches[sid].apply_transform(&translation).is_ok()
+                && object_has_face_on_plane(
+                    &self.objects[object].object,
+                    &self.sketches[sid].plane(),
+                )
+            {
+                actions.push(DocAction::TransformSketch {
+                    sketch: sid,
+                    prior,
+                    forward: translation,
+                });
+                continue;
+            }
+            self.sketches[sid] = prior;
+            let prev = self.object_sketches.get(&sid).copied();
+            self.apply_sketch_owner(sid, None);
+            actions.push(DocAction::SketchOwnerChanged {
+                sketch: sid,
+                prev,
+                next: None,
+            });
+        }
+        actions
     }
 
     /// A Follow Me path's points and whether it closes — the polyline a

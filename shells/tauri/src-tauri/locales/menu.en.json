@@ -110,6 +110,7 @@
   "tool-paint": "Paint",
   "tool-position-texture": "Position Texture",
   "tool-move": "Move",
+  "tool-move-point": "Move Point",
   "tool-rotate": "Rotate",
   "tool-scale": "Scale",
   "tool-flip": "Flip",

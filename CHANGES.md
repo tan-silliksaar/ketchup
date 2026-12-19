@@ -122,6 +122,32 @@ Touched files:
 - `crates/kernel/src/document/draft.rs`
 - `crates/kernel/tests/wire_faces_specs.rs`
 
+## Move Point
+
+Hew has no way to move a solid’s corner: a line drawn from that corner is
+not attached, so moving the line leaves the solid unchanged. Ketchup adds
+**Move Point** in Modify, directly below Move.
+
+Select the tool, click a point, and hold Ctrl to add or remove points.
+Then move them the same way as Move: click a base, click the destination,
+lock an axis with the arrow keys, or type a distance. Only the selected
+points move. Faces that the move warps split so the solid stays planar
+and watertight.
+
+The default shortcut is **Shift+M**, beside Move’s **M**. Settings ▸
+Controls can still rebind it.
+
+Touched files:
+
+- `app/src/tools/MovePointTool.ts` and its tests
+- `app/src/tools/toolRegistry.ts`, `toolIcons.ts`, `registrations/modify.ts`,
+  `registrations/index.ts`, `panels/toolsMenuModel.ts`
+- `app/src/keymap/defaults.ts`
+- `crates/kernel/src/move_points.rs`, `document/curves.rs`,
+  `tests/move_points_specs.rs`
+- `crates/wasm-api/src/lib.rs` and `recording.rs`
+- Native Tools menu in `shells/tauri/src-tauri/src/main.rs`
+
 ## Icon
 
 Ketchup uses `ketchup.svg` as its mark: a red `#D2232A` wireframe bottle

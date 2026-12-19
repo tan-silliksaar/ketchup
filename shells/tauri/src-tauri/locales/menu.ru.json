@@ -110,6 +110,7 @@
   "tool-paint": "Заливка",
   "tool-position-texture": "Позиционировать текстуру",
   "tool-move": "Переместить",
+  "tool-move-point": "Move Point",
   "tool-rotate": "Повернуть",
   "tool-scale": "Масштаб",
   "tool-flip": "Отразить",

@@ -287,6 +287,7 @@ longer replay.
 | `copy_sketch_islands` | `sketch`, `islands[]`, `affine[12]` | copy a sketch's islands onto one new sketch off-plane (Move+Alt off the plane), one undo step |
 | `transform_sketch_islands` | `sketch`, `islands[]`, `affine[12]` | move several sketch islands together by an affine transform |
 | `move_sketch_vertex` | `sketch`, `vertex`, `p[3]` | drag one sketch vertex |
+| `move_object_points` | `object`, `vertices[]`, `delta[3]` | move named solid vertices by one displacement |
 | `delete_sketch` | `sketch` | delete (hide) one free-standing sketch |
 | `ungroup` | `group` | dissolve a group |
 | `open_group_session` | `group` | open a group session on a group |

@@ -2536,6 +2536,10 @@ msgstr "clear selection"
 msgid "Click a base point to start the move."
 msgstr "Click a base point to start the move."
 
+#: src/tools/MovePointTool.ts
+msgid "Click a base point to start the move. Hold Ctrl to add or remove points."
+msgstr "Click a base point to start the move. Hold Ctrl to add or remove points."
+
 #: src/tools/FlipTool.ts
 msgid "Click a colored plane to flip across it, or click a face to flip across that face. Tap {COPY_MODIFIER_LABEL} to make a mirrored copy."
 msgstr "Click a colored plane to flip across it, or click a face to flip across that face. Tap {COPY_MODIFIER_LABEL} to make a mirrored copy."
@@ -2599,6 +2603,14 @@ msgstr "Click a point to dimension from, a line to dimension it, or a drawn circ
 #: src/tools/TapeMeasureTool.ts
 msgid "Click a point to measure from — or click an edge to drop a parallel guide."
 msgstr "Click a point to measure from — or click an edge to drop a parallel guide."
+
+#: src/tools/MovePointTool.ts
+msgid "Click a point to move"
+msgstr "Click a point to move"
+
+#: src/tools/MovePointTool.ts
+msgid "Click a point to select it. Hold Ctrl to select more points."
+msgstr "Click a point to select it. Hold Ctrl to select more points."
 
 #: src/tools/ProtractorTool.ts
 msgid "Click a point to set the baseline direction."
@@ -2667,6 +2679,10 @@ msgstr "Click the circle's center — on the ground plane or any face or sketch.
 #: src/tools/MoveTool.ts
 msgid "Click the destination — type an exact distance, arrow keys lock an axis, tap {COPY_MODIFIER_LABEL} to place a copy."
 msgstr "Click the destination — type an exact distance, arrow keys lock an axis, tap {COPY_MODIFIER_LABEL} to place a copy."
+
+#: src/tools/MovePointTool.ts
+msgid "Click the destination — type an exact distance, arrow keys lock an axis."
+msgstr "Click the destination — type an exact distance, arrow keys lock an axis."
 
 #: src/tools/RectangleTool.ts
 msgid "Click the first corner — on the ground plane or any face or sketch."
@@ -3194,6 +3210,10 @@ msgstr "Copy the selection to the clipboard, then delete it."
 #: src/App.tsx
 #~ msgid "Copy: {label}"
 #~ msgstr "Copy: {label}"
+
+#: src/palette/registry.ts
+msgid "corner"
+msgstr "corner"
 
 #: src/i18n/nativeMenu.ts
 msgid "Could not check for updates.\n"
@@ -7197,9 +7217,22 @@ msgstr "Move more before committing the offset"
 msgid "Move out of group"
 msgstr "Move out of group"
 
+#: src/i18n/nativeMenu.ts
+#: src/tools/toolRegistry.ts
+msgid "Move Point"
+msgstr "Move Point"
+
+#: src/viewport/typedValueUnused.ts
+msgid "Move Point has no value to type right now."
+msgstr "Move Point has no value to type right now."
+
 #: src/scenes/useScenesController.ts
 msgid "Move Scene failed: {reason}"
 msgstr "Move Scene failed: {reason}"
+
+#: src/palette/registry.ts
+msgid "Move selected corners of a solid."
+msgstr "Move selected corners of a solid."
 
 #: src/i18n/historyLabels.ts
 msgid "Move sketch off its plane"
@@ -7213,6 +7246,7 @@ msgstr "Move sketch point"
 msgid "Move the camera closer to or farther from the model."
 msgstr "Move the camera closer to or farther from the model."
 
+#: src/tools/MovePointTool.ts
 #: src/tools/MoveTool.ts
 msgid "Move the cursor the way it should go, or lock an axis with an arrow key, then type the distance."
 msgstr "Move the cursor the way it should go, or lock an axis with an arrow key, then type the distance."
@@ -8746,6 +8780,10 @@ msgstr "Plugins"
 #: src/palette/registry.ts
 msgid "png"
 msgstr "png"
+
+#: src/palette/registry.ts
+msgid "point"
+msgstr "point"
 
 #: src/shop/ScanSheet.tsx
 msgid "Point the camera at the QR code on the desktop."
@@ -12685,6 +12723,10 @@ msgstr "This path can't be swept in reverse from here — it either only closes 
 #: src/tools/FollowMeTool.ts
 msgid "This path is closed, so a full sweep can’t take a twist or an end size. Drag along it for a partial sweep, or press Esc to clear the option."
 msgstr "This path is closed, so a full sweep can’t take a twist or an end size. Drag along it for a partial sweep, or press Esc to clear the option."
+
+#: src/tools/MovePointTool.ts
+msgid "This placement cannot move those points."
+msgstr "This placement cannot move those points."
 
 #: src/kernelErrors.ts
 msgid "This profile can't be extruded into a valid solid. Simplify the shape and try again."

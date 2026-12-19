@@ -17,6 +17,7 @@ mod blend;
 mod boolean;
 mod build;
 mod geom2d;
+mod move_points;
 mod offset3d;
 mod rederive;
 mod retrace;

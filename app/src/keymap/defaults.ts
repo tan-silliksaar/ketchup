@@ -57,6 +57,8 @@ function allDefaultBindings({ isMac, isDesktop }: KeymapPlatform): Bindings {
     'tool-fillet': ['Shift+F'],
     'tool-eraser': ['E'],
     'tool-move': ['M', '4', ...mac('Mod+0')],
+    // Move Point has no SketchUp key; Shift+M sits beside Move's M.
+    'tool-move-point': ['Shift+M'],
     'tool-rotate': ['Q', '5', ...mac('Mod+8')],
     'tool-scale': ['S', '6', ...mac('Mod+9')],
     'tool-tape-measure': ['T', ...mac('Mod+D')],

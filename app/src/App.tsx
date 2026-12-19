@@ -410,6 +410,7 @@ export const TOOL_MENU_IDS: Record<string, string> = {
   Paint: 'tool-paint',
   'Position Texture': 'tool-position-texture',
   Move: 'tool-move',
+  'Move Point': 'tool-move-point',
   Rotate: 'tool-rotate',
   Scale: 'tool-scale',
   Flip: 'tool-flip',
@@ -8437,6 +8438,7 @@ export default function App() {
       case 'tool-paint':
       case 'tool-position-texture':
       case 'tool-move':
+      case 'tool-move-point':
       case 'tool-rotate':
       case 'tool-scale':
       case 'tool-flip':

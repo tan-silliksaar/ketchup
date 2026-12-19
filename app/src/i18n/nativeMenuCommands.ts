@@ -89,6 +89,7 @@ export const NATIVE_MENU_COMMANDS: Readonly<Record<string, string>> = {
   'tool-paint': 'tool-paint',
   'tool-position-texture': 'tool-position-texture',
   'tool-move': 'tool-move',
+  'tool-move-point': 'tool-move-point',
   'tool-rotate': 'tool-rotate',
   'tool-scale': 'tool-scale',
   'tool-flip': 'tool-flip',

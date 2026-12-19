@@ -52,6 +52,11 @@ describe('default bindings', () => {
     expect(b['tool-eraser']).toEqual(['E'])
   })
 
+  it('keeps the Move Point shortcut Shift+M', () => {
+    const b = effective({ isMac: false, isDesktop: false })
+    expect(b['tool-move-point']).toEqual(['Shift+M'])
+  })
+
   it('keeps the shortcuts the hand-written handlers dispatched (Windows/Linux/web)', () => {
     const b = effective({ isMac: false, isDesktop: false })
     expect(b['tool-select']).toEqual(['Space', '1'])

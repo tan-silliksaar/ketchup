@@ -1447,6 +1447,10 @@ fn sketch_vertex_id(handle: u64) -> kernel::SketchVertexId {
     kernel::SketchVertexId::from(KeyData::from_ffi(handle))
 }
 
+fn vertex_id(handle: u64) -> kernel::VertexId {
+    kernel::VertexId::from(KeyData::from_ffi(handle))
+}
+
 fn object_id(handle: u64) -> ObjectId {
     ObjectId::from(KeyData::from_ffi(handle))
 }
@@ -7368,6 +7372,96 @@ impl Scene {
             p: [x, y, z],
         });
         Ok(())
+    }
+
+    /// Move `vertices` of `object` by `(dx, dy, dz)` in the object's frame.
+    /// One undo step. Faces the move warps split so the solid stays planar
+    /// and watertight.
+    ///
+    /// # Errors
+    /// `UnknownObject`, `ShapeNeedsSolid`, `AmountOutOfRange`,
+    /// `ShapeDegenerate`, or `SelfIntersecting`.
+    pub fn move_object_points(
+        &mut self,
+        object: u64,
+        vertices: Vec<u64>,
+        dx: f64,
+        dy: f64,
+        dz: f64,
+    ) -> Result<(), ApiError> {
+        self.ensure_not_busy()?;
+        let ids: Vec<kernel::VertexId> = vertices.iter().copied().map(vertex_id).collect();
+        let change = self
+            .doc
+            .move_object_points(object_id(object), &ids, kernel::Vec3::new(dx, dy, dz))
+            .map_err(doc_err)?;
+        self.reconcile(&change);
+        recording::record(recording::RecordedCall::MoveObjectPoints {
+            object,
+            vertices,
+            delta: [dx, dy, dz],
+        });
+        Ok(())
+    }
+
+    /// What [`Scene::move_object_points`] would make of `object`, without
+    /// changing the document.
+    pub fn move_object_points_preview(
+        &self,
+        object: u64,
+        vertices: Vec<u64>,
+        dx: f64,
+        dy: f64,
+        dz: f64,
+    ) -> Result<MeshJs, ApiError> {
+        let ids: Vec<kernel::VertexId> = vertices.iter().copied().map(vertex_id).collect();
+        let obj = self
+            .doc
+            .move_object_points_preview(object_id(object), &ids, kernel::Vec3::new(dx, dy, dz))
+            .map_err(doc_err)?;
+        let mesh = tessellate(&obj, self.doc.materials()).map_err(|e| api_err(&e, &e))?;
+        Ok(MeshJs {
+            mesh,
+            watertight: obj.watertight() == kernel::WatertightState::Watertight,
+        })
+    }
+
+    /// World or definition-local position of `vertex` on `object`, as
+    /// `[x, y, z]`. Empty when the handle is stale.
+    pub fn object_vertex_position(&self, object: u64, vertex: u64) -> Vec<f64> {
+        let Some(obj) = self.doc.object(object_id(object)) else {
+            return Vec::new();
+        };
+        match obj.vertices().get(vertex_id(vertex)) {
+            Some(v) => vec![v.position.x, v.position.y, v.position.z],
+            None => Vec::new(),
+        }
+    }
+
+    /// Positions of the vertices joined to `vertex` by an edge, as packed
+    /// `[x, y, z, …]` in the object's frame. Empty when the handle is stale.
+    pub fn object_vertex_neighbors(&self, object: u64, vertex: u64) -> Vec<f64> {
+        let Some(obj) = self.doc.object(object_id(object)) else {
+            return Vec::new();
+        };
+        let vid = vertex_id(vertex);
+        if !obj.vertices().contains_key(vid) {
+            return Vec::new();
+        }
+        let mut seen = std::collections::BTreeSet::new();
+        let mut out = Vec::new();
+        for he in obj.half_edges().values() {
+            if he.origin != vid {
+                continue;
+            }
+            let dest = obj.half_edges()[he.next].origin;
+            if !seen.insert(dest) {
+                continue;
+            }
+            let p = obj.vertices()[dest].position;
+            out.extend_from_slice(&[p.x, p.y, p.z]);
+        }
+        out
     }
 
     /// Deep-clone a node — Move+Option "copy" — placing the copy under the
@@ -16362,6 +16456,13 @@ impl Scene {
                 }
                 MoveSketchVertex { sketch, vertex, p } => {
                     self.move_sketch_vertex(sketch, vertex, p[0], p[1], p[2])?;
+                }
+                MoveObjectPoints {
+                    object,
+                    vertices,
+                    delta,
+                } => {
+                    self.move_object_points(object, vertices, delta[0], delta[1], delta[2])?;
                 }
                 Ungroup { group } => {
                     self.ungroup(group)?;
@@ -25503,6 +25604,38 @@ mod tests {
                 .pick_sketch_vertex(1.0, 1.0, 5.0, 0.0, 0.0, -1.0)
                 .is_some()
         );
+    }
+
+    #[test]
+    fn move_object_points_moves_a_solid_corner_and_undoes() {
+        let mut scene = Scene::new();
+        let (sketch, region) = ground_unit_square(&mut scene);
+        let obj = scene.extrude_region(sketch, region, 1.0).unwrap();
+        let snap = scene
+            .snap(
+                1.0, 1.0, 3.0, 0.0, 0.0, -1.0, 0.05, None, None, None, None, None, None, None,
+                None, None, None,
+            )
+            .unwrap()
+            .expect("the top corner snaps");
+        assert_eq!(snap.element_kind().as_deref(), Some("vertex"));
+        let vertex = snap.element().expect("a solid corner names its vertex");
+        let before = scene.object_vertex_position(obj, vertex);
+        assert_eq!(before.len(), 3);
+        scene
+            .move_object_points(obj, vec![vertex], 0.2, 0.0, 0.3)
+            .unwrap();
+        assert!(scene.object_watertight(obj).unwrap());
+        scene.scene_undo().unwrap();
+        assert!(scene.object_watertight(obj).unwrap());
+        let restored = scene
+            .snap(
+                1.0, 1.0, 3.0, 0.0, 0.0, -1.0, 0.05, None, None, None, None, None, None, None,
+                None, None, None,
+            )
+            .unwrap()
+            .expect("undo restores the corner");
+        assert_eq!(restored.element_kind().as_deref(), Some("vertex"));
     }
 
     #[test]
