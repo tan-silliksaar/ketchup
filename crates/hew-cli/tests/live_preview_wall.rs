@@ -173,7 +173,7 @@ impl Scenario {
                 .unwrap()
                 .as_nanos()
         ));
-        std::fs::create_dir_all(dir.join("hew")).unwrap();
+        std::fs::create_dir_all(dir.join("ketchup")).unwrap();
         // SAFETY: the lock held in `_lock` serializes every use of the
         // variable in this test binary.
         unsafe {
@@ -185,7 +185,7 @@ impl Scenario {
         let body = json!({ "socket": socket.to_str().unwrap(), "token": "wall-token",
                            "pid": std::process::id(), "version": "0.5.0" });
         std::fs::write(
-            dir.join("hew")
+            dir.join("ketchup")
                 .join(format!("instance-{}.json", std::process::id())),
             serde_json::to_vec(&body).unwrap(),
         )

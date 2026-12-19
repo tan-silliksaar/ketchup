@@ -13,7 +13,7 @@ use std::os::unix::net::UnixListener;
 #[test]
 fn live_snapshot_with_a_path_is_written_once_from_the_hosts_bytes() {
     let dir = std::env::temp_dir().join(format!("hew-cli-live-snap-{}", std::process::id()));
-    std::fs::create_dir_all(dir.join("hew")).unwrap();
+    std::fs::create_dir_all(dir.join("ketchup")).unwrap();
     // SAFETY: the only test in this binary.
     unsafe {
         std::env::set_var("HEW_RUNTIME_DIR", &dir);
@@ -24,7 +24,7 @@ fn live_snapshot_with_a_path_is_written_once_from_the_hosts_bytes() {
     let listener = UnixListener::bind(&socket).unwrap();
     let pid = std::process::id();
     std::fs::write(
-        dir.join("hew").join(format!("instance-{pid}.json")),
+        dir.join("ketchup").join(format!("instance-{pid}.json")),
         serde_json::to_vec(&json!({
             "socket": socket.to_str().unwrap(), "token": "t", "pid": pid, "version": "0.5.0"
         }))

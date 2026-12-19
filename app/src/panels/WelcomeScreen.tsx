@@ -28,6 +28,7 @@ import { formatRelativeTime } from '../io/relativeTime'
 import { LENGTH_FORMAT_OPTIONS, type LengthFormat } from '../settings/units'
 import { isComposingKey } from '../input/keyboard'
 import { appVersionString, isBetaBuild } from '../buildInfo'
+import { APP_NAME } from '../branding'
 import { useBusyReason } from './busyReason'
 
 /** One bundled sample: the asset file under `samples/` plus display copy.
@@ -97,18 +98,16 @@ interface WelcomeScreenProps {
 }
 
 /**
- * The Hew logo lockup — the open-cube mark plus the "Hew" wordmark, inlined
- * from `brand/hew-lockup-outlined.svg` (the wordmark is Hanken Grotesk
- * ExtraBold as vector outlines, since the font is deliberately not bundled
- * into the app UI — see docs/dev/BRAND.md). The mark keeps its brand Terracotta;
- * the wordmark is `currentColor` so the rail can theme it (cream on the dark
- * rail, charcoal on the light one).
+ * The ketchup lockup — the open-cube mark plus the app wordmark. The mark
+ * is the upstream Hew cube; the wordmark is live text so the fork name
+ * does not depend on outlined "Hew" letterforms. The mark keeps Terracotta;
+ * the wordmark is `currentColor` so the rail can theme it.
  */
 function HewLockup({ className }: { className?: string }) {
   return (
     <svg
       className={className}
-      viewBox="20 20 400 160"
+      viewBox="20 20 500 160"
       aria-hidden="true"
       focusable="false"
     >
@@ -126,10 +125,16 @@ function HewLockup({ className }: { className?: string }) {
           <line x1="0" y1="0" x2="29.44" y2="-17" />
         </g>
       </g>
-      <path
+      <text
+        x="188"
+        y="116"
         fill="currentColor"
-        d="M216.55 136.24L216.55 63.76L231.42 63.76L231.42 92.04L261.17 92.04L261.17 63.76L276.04 63.76L276.04 136.24L261.17 136.24L261.17 105.67L231.42 105.67L231.42 136.24ZM308.92 137.28L308.92 137.28Q302.06 137.28 297.12 135.10Q292.18 132.92 289.11 129.17Q286.04 125.43 284.64 120.70Q283.23 115.96 283.23 110.87L283.23 110.87Q283.23 105.98 284.64 101.20Q286.04 96.41 288.95 92.51Q291.86 88.61 296.65 86.27Q301.43 83.93 308.09 83.93L308.09 83.93Q314.02 83.93 318.54 85.96Q323.06 87.99 326.08 91.58Q329.10 95.16 330.60 100.05Q332.11 104.94 332.11 110.56L332.11 110.56Q332.11 111.49 332.06 112.74Q332.01 113.99 331.80 115.55L331.80 115.55L297.48 115.55Q298.10 120.33 301.54 122.67Q304.97 125.01 309.75 125.01L309.75 125.01Q313.60 125.01 317.45 123.66Q321.30 122.31 324.21 119.81L324.21 119.81L330.76 129.80Q326.91 132.50 323.64 134.16Q320.36 135.83 316.88 136.56Q313.39 137.28 308.92 137.28ZM297.27 104.94L318.59 104.94Q318.59 102.96 317.86 101.30L317.86 101.30Q317.03 99.64 315.68 98.39Q314.33 97.14 312.46 96.46Q310.58 95.79 308.30 95.79L308.30 95.79Q304.66 95.79 302.32 97.19Q299.98 98.60 298.78 100.68Q297.58 102.76 297.27 104.94L297.27 104.94ZM362.60 136.24L349.70 136.24L333.69 84.97L348.87 84.97L356.88 114.30L365.20 84.97L377.37 84.97L385.69 114.09L393.80 84.97L409.09 84.97L392.97 136.24L380.28 136.24L371.34 105.36L362.60 136.24Z"
-      />
+        fontSize="52"
+        fontWeight="800"
+        fontFamily="system-ui, sans-serif"
+      >
+        {APP_NAME}
+      </text>
     </svg>
   )
 }
@@ -179,7 +184,7 @@ const WELCOME_CSS = `
 /* The logo lockup: terracotta mark (baked in) + wordmark via currentColor.
    Cream on the dark rail, charcoal on the light one — both brand colors. */
 .hw-welcome__lockup {
-  width: 210px;
+  width: 260px;
   height: auto;
   color: #f3ede3;
   filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.28));

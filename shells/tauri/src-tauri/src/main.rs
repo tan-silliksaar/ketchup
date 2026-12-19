@@ -1331,7 +1331,7 @@ async fn create_document_window(
     const CASCADE: f64 = 28.0;
     let builder =
         tauri::WebviewWindowBuilder::new(app, &label, tauri::WebviewUrl::App("index.html".into()))
-            .title("Hew")
+            .title("Ketchup")
             .focused(focus);
     let builder = match window {
         Some(window) => {

@@ -491,7 +491,7 @@ mod tests {
         assert_eq!(flat.plan.mode, "notifyOnly");
         assert_eq!(
             flat.plan.command.as_deref(),
-            Some("flatpak update com.hew3d.Hew")
+            Some("flatpak update app.ketchup.Ketchup")
         );
         assert!(flat.read_only);
         let other = build_info(

@@ -7,7 +7,7 @@
 use std::path::{Path, PathBuf};
 
 /// The library folder's config file name, inside the platform app-config
-/// directory for bundle identifier `com.hew3d.Hew`
+/// directory for bundle identifier `app.ketchup.Ketchup`
 /// (`shells/tauri/src-tauri/tauri.conf.json`'s `identifier`).
 const CONFIG_FILE: &str = "library.json";
 
@@ -29,11 +29,11 @@ impl LibraryDir {
     /// 2. `over`, if given (an explicit override the caller already has —
     ///    e.g. a future `--library-dir` CLI flag).
     /// 3. The desktop shell's own `library.json` (`{"dir": "..."}`) in the
-    ///    platform app-config directory for `com.hew3d.Hew`:
-    ///    - macOS: `~/Library/Application Support/com.hew3d.Hew`
-    ///    - Linux: `$XDG_CONFIG_HOME` (else `~/.config`) `/com.hew3d.Hew`
-    ///    - Windows: `%APPDATA%\com.hew3d.Hew`
-    /// 4. `$HOME/Hew Library` — the shell's own default when nothing has
+    ///    platform app-config directory for `app.ketchup.Ketchup`:
+    ///    - macOS: `~/Library/Application Support/app.ketchup.Ketchup`
+    ///    - Linux: `$XDG_CONFIG_HOME` (else `~/.config`) `/app.ketchup.Ketchup`
+    ///    - Windows: `%APPDATA%\app.ketchup.Ketchup`
+    /// 4. `$HOME/Ketchup Library` — the shell's own default when nothing has
     ///    ever been configured.
     ///
     /// Never creates any of these paths — a missing config file or a
@@ -78,7 +78,7 @@ pub fn config_path() -> Option<PathBuf> {
     Some(app_config_dir()?.join(CONFIG_FILE))
 }
 
-/// The platform app-config directory for `com.hew3d.Hew` — mirrors Tauri's
+/// The platform app-config directory for `app.ketchup.Ketchup` — mirrors Tauri's
 /// own `app_config_dir()` resolution for this bundle identifier exactly
 /// (both must agree, since they read/write the same `library.json`), without
 /// a dependency on `tauri` itself (this crate is host-agnostic — used by
@@ -90,20 +90,20 @@ fn app_config_dir() -> Option<PathBuf> {
         Some(
             home.join("Library")
                 .join("Application Support")
-                .join("com.hew3d.Hew"),
+                .join("app.ketchup.Ketchup"),
         )
     }
     #[cfg(target_os = "windows")]
     {
         let appdata = std::env::var_os("APPDATA").map(PathBuf::from)?;
-        Some(appdata.join("com.hew3d.Hew"))
+        Some(appdata.join("app.ketchup.Ketchup"))
     }
     #[cfg(all(unix, not(target_os = "macos")))]
     {
         let base = std::env::var_os("XDG_CONFIG_HOME")
             .map(PathBuf::from)
             .or_else(|| std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".config")))?;
-        Some(base.join("com.hew3d.Hew"))
+        Some(base.join("app.ketchup.Ketchup"))
     }
     #[cfg(not(any(target_os = "macos", target_os = "windows", unix)))]
     {
@@ -126,7 +126,7 @@ fn load_configured_dir() -> Option<PathBuf> {
     Some(PathBuf::from(dir))
 }
 
-/// `$HOME/Hew Library` — the shell's own default (`main.rs`'s
+/// `$HOME/Ketchup Library` — the shell's own default (`main.rs`'s
 /// `resolved_library_dir`), reached via `$HOME` directly rather than
 /// `dirs`/`tauri::path` (no extra dependency for one env var — see this
 /// crate's module doc). Windows has no `$HOME` by convention, but the CI
@@ -140,7 +140,7 @@ fn default_library_dir() -> PathBuf {
         .or_else(|| std::env::var_os("USERPROFILE"))
         .map(PathBuf::from)
         .unwrap_or_else(|| PathBuf::from("."));
-    home.join("Hew Library")
+    home.join("Ketchup Library")
 }
 
 #[cfg(test)]
@@ -215,7 +215,7 @@ mod tests {
             std::env::set_var("XDG_CONFIG_HOME", &scratch);
             std::env::set_var("APPDATA", &scratch);
         }
-        let default_dir = scratch.join("Hew Library");
+        let default_dir = scratch.join("Ketchup Library");
         let config_path = config_path().expect("HOME is set");
         assert!(
             config_path.starts_with(&scratch),

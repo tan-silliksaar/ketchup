@@ -242,11 +242,11 @@ fn discovery_and_dispatch_live_work_through_hew_runtime_dir_end_to_end() {
     //    validate-then-use contract.
     const DEAD_PID: u32 = 999_999;
     let stale_file = fixture_dir
-        .join("hew")
+        .join("ketchup")
         .join(format!("instance-{DEAD_PID}.json"));
-    std::fs::create_dir_all(fixture_dir.join("hew")).unwrap();
+    std::fs::create_dir_all(fixture_dir.join("ketchup")).unwrap();
     write_instance_file(
-        &fixture_dir.join("hew"),
+        &fixture_dir.join("ketchup"),
         DEAD_PID,
         "/tmp/nonexistent.sock",
         "dead-tok",
@@ -260,7 +260,7 @@ fn discovery_and_dispatch_live_work_through_hew_runtime_dir_end_to_end() {
     let own_socket = short_socket_path("own");
     let own_server = spawn_attach_gated_fake_instance(own_socket.clone(), "fixture-token");
     write_instance_file(
-        &fixture_dir.join("hew"),
+        &fixture_dir.join("ketchup"),
         std::process::id(),
         own_socket.to_str().unwrap(),
         "fixture-token",
@@ -275,7 +275,7 @@ fn discovery_and_dispatch_live_work_through_hew_runtime_dir_end_to_end() {
     // ambiguity is decided from discovery alone, before any connection
     // attempt — so it does not need a listener behind it.
     write_instance_file(
-        &fixture_dir.join("hew"),
+        &fixture_dir.join("ketchup"),
         child_pid,
         "/tmp/hew-live-cli-test-unused.sock",
         "other-token",
@@ -338,7 +338,7 @@ fn discovery_and_dispatch_live_work_through_hew_runtime_dir_end_to_end() {
     let mcp_server_thread =
         spawn_attach_gated_fake_instance(mcp_socket.clone(), "fixture-token-mcp");
     write_instance_file(
-        &fixture_dir.join("hew"),
+        &fixture_dir.join("ketchup"),
         std::process::id(),
         mcp_socket.to_str().unwrap(),
         "fixture-token-mcp",
@@ -385,7 +385,7 @@ fn discovery_and_dispatch_live_work_through_hew_runtime_dir_end_to_end() {
     let refusing_server =
         spawn_attach_refusing_fake_instance(refusing_socket.clone(), "refuse-token");
     write_instance_file(
-        &fixture_dir.join("hew"),
+        &fixture_dir.join("ketchup"),
         child_pid,
         refusing_socket.to_str().unwrap(),
         "refuse-token",
@@ -440,7 +440,7 @@ fn a_live_script_writes_the_bytes_a_save_hands_back() {
             .unwrap()
             .as_nanos()
     ));
-    std::fs::create_dir_all(fixture_dir.join("hew")).unwrap();
+    std::fs::create_dir_all(fixture_dir.join("ketchup")).unwrap();
     // SAFETY: see `RUNTIME_DIR_LOCK` — held for this whole scenario.
     let _env = RUNTIME_DIR_LOCK.lock().unwrap_or_else(|e| e.into_inner());
     unsafe {
@@ -450,7 +450,7 @@ fn a_live_script_writes_the_bytes_a_save_hands_back() {
     let socket = short_socket_path("live-save");
     let handle = spawn_attach_gated_fake_instance(socket.clone(), "save-token");
     write_instance_file(
-        &fixture_dir.join("hew"),
+        &fixture_dir.join("ketchup"),
         std::process::id(),
         socket.to_str().unwrap(),
         "save-token",

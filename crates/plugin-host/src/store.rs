@@ -51,7 +51,7 @@ use std::io::Read;
 use std::path::{Path, PathBuf};
 
 /// The app's identifier, the folder name its data lives under.
-const APP_IDENTIFIER: &str = "com.hew3d.Hew";
+const APP_IDENTIFIER: &str = "app.ketchup.Ketchup";
 /// The store's folder name inside the app's data folder.
 const STORE_FOLDER: &str = "plugins";
 /// Where installs are written before they are renamed into place.

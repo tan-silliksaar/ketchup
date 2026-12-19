@@ -4,6 +4,7 @@ import { lingui } from '@lingui/vite-plugin'
 import { VitePWA } from 'vite-plugin-pwa'
 import { readFileSync } from 'node:fs'
 import type { Plugin } from 'vite'
+import { APP_NAME, APP_NAME_BETA } from './src/branding'
 import { resolveBuildStamp } from './src/buildVersion'
 import { parsePreviewFlag } from './src/preview/parseFlag'
 import { readDerivedVersion } from '../scripts/dev-version.mjs'
@@ -119,8 +120,8 @@ function stripPreviewRegistry(): Plugin {
         injectRegister: null,
 
         manifest: {
-          name: isBeta ? 'Hew Beta' : 'Hew',
-          short_name: isBeta ? 'Hew Beta' : 'Hew',
+          name: isBeta ? APP_NAME_BETA : APP_NAME,
+          short_name: isBeta ? APP_NAME_BETA : APP_NAME,
           description: 'A solids-first 3D modeler',
           // Brand "Charcoal" (Hew Brand Sheet v1) — the PWA splash / OS chrome color.
           theme_color: '#1b1a17',

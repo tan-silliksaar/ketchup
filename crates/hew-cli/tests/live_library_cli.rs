@@ -245,7 +245,7 @@ fn insert_pre_resolves_item_to_bytes_before_forwarding() {
     }
 
     let fixture_dir = scratch_dir("insert-runtime");
-    std::fs::create_dir_all(fixture_dir.join("hew")).unwrap();
+    std::fs::create_dir_all(fixture_dir.join("ketchup")).unwrap();
     unsafe {
         std::env::set_var("HEW_RUNTIME_DIR", &fixture_dir);
     }
@@ -274,7 +274,7 @@ fn insert_pre_resolves_item_to_bytes_before_forwarding() {
         }),
     );
     write_instance_file(
-        &fixture_dir.join("hew"),
+        &fixture_dir.join("ketchup"),
         std::process::id(),
         socket.to_str().unwrap(),
         "insert-token",
@@ -316,7 +316,7 @@ fn save_forces_return_bytes_and_writes_the_item_locally() {
     }
 
     let fixture_dir = scratch_dir("save-runtime");
-    std::fs::create_dir_all(fixture_dir.join("hew")).unwrap();
+    std::fs::create_dir_all(fixture_dir.join("ketchup")).unwrap();
     unsafe {
         std::env::set_var("HEW_RUNTIME_DIR", &fixture_dir);
     }
@@ -344,7 +344,7 @@ fn save_forces_return_bytes_and_writes_the_item_locally() {
         }),
     );
     write_instance_file(
-        &fixture_dir.join("hew"),
+        &fixture_dir.join("ketchup"),
         std::process::id(),
         socket.to_str().unwrap(),
         "save-token",

@@ -33,8 +33,8 @@ interface Frame {
 /** The discovery file of the app under test: the newest instance whose
  * process is the desktop binary this run launched. */
 function discover(): { socket: string; token: string } {
-  const runtime = process.env.HEW_RUNTIME_DIR ?? process.env.XDG_RUNTIME_DIR ?? `/tmp/hew-run-${process.getuid?.()}`
-  const dir = join(runtime, 'hew')
+  const runtime = process.env.HEW_RUNTIME_DIR ?? process.env.XDG_RUNTIME_DIR ?? `/tmp/ketchup-run-${process.getuid?.()}`
+  const dir = join(runtime, 'ketchup')
   const app = process.env.HEW_DESKTOP_BIN
   const candidates = readdirSync(dir)
     .filter((f) => /^instance-\d+\.json$/.test(f))

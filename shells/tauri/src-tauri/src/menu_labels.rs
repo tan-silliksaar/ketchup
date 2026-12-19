@@ -44,7 +44,21 @@ pub struct MenuLabels {
 }
 
 fn parse(json: &str) -> HashMap<String, String> {
-    serde_json::from_str::<HashMap<String, String>>(json).unwrap_or_default()
+    serde_json::from_str::<HashMap<String, String>>(json)
+        .unwrap_or_default()
+        .into_iter()
+        .map(|(key, value)| (key, brand_label(value)))
+        .collect()
+}
+
+/// User-facing menu copy uses the fork name. Catalog JSON stays upstream
+/// so rebases from Hew stay small.
+fn brand_label(value: String) -> String {
+    value
+        .replace("Hew Beta", "Ketchup Beta")
+        .replace("Hew's", "Ketchup's")
+        .replace("Hew’s", "Ketchup’s")
+        .replace("Hew", "Ketchup")
 }
 
 fn file_for(locale: &str) -> Option<&'static str> {
@@ -130,7 +144,7 @@ mod tests {
         assert_eq!(l.locale(), "en");
         assert_eq!(l.get("submenu:file"), "File");
         assert_eq!(l.get("file-new"), "New");
-        assert_eq!(l.get("predefined:quit"), "Quit Hew");
+        assert_eq!(l.get("predefined:quit"), "Quit Ketchup");
     }
 
     #[test]

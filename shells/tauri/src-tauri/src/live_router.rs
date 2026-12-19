@@ -1437,7 +1437,7 @@ fn names_opened_file(title: &str, path: &str, before: &str) -> bool {
     let name = p.file_name().and_then(|n| n.to_str()).unwrap_or_default();
     let stem = p.file_stem().and_then(|n| n.to_str()).unwrap_or_default();
     let apart = |c: Option<char>| c.is_none_or(|c| !c.is_alphanumeric() && !"-_.".contains(c));
-    let placeholder = ["Hew", "Untitled", "Preview"]
+    let placeholder = ["Hew", "Ketchup", "Untitled", "Preview"]
         .iter()
         .any(|w| w.eq_ignore_ascii_case(stem));
     title.contains(name)

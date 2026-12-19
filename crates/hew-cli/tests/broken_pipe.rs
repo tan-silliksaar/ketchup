@@ -410,7 +410,7 @@ mod live {
         /// hangs up first: only the client ending the session ends it.
         fn start(tag: &str, result: fn(&str) -> Value) -> FakeApp {
             let runtime = scratch_dir(tag);
-            std::fs::create_dir_all(runtime.join("hew")).unwrap();
+            std::fs::create_dir_all(runtime.join("ketchup")).unwrap();
             // Directly under /tmp: AF_UNIX paths are length-capped.
             let socket =
                 PathBuf::from("/tmp").join(format!("hew-pipe-{tag}-{}.sock", std::process::id()));
@@ -418,7 +418,7 @@ mod live {
             let listener = UnixListener::bind(&socket).expect("bind the fake app");
             std::fs::write(
                 runtime
-                    .join("hew")
+                    .join("ketchup")
                     .join(format!("instance-{}.json", std::process::id())),
                 json!({ "socket": socket.to_str().unwrap(), "token": "t",
                         "pid": std::process::id(), "version": "1.3.0" })

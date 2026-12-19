@@ -196,7 +196,7 @@ pub fn plan_for(channel: InstallChannel) -> UpdatePlan {
         }
         InstallChannel::Flatpak => (
             UpdateMode::NotifyOnly,
-            Some("flatpak update com.hew3d.Hew"),
+            Some("flatpak update app.ketchup.Ketchup"),
             "#flatpak",
         ),
         // Arch does not support partial upgrades, so the command is the
@@ -812,7 +812,7 @@ mod tests {
         }
         assert_eq!(
             plan_for(Flatpak).command.as_deref(),
-            Some("flatpak update com.hew3d.Hew")
+            Some("flatpak update app.ketchup.Ketchup")
         );
         assert_eq!(
             plan_for(Pacman).command.as_deref(),

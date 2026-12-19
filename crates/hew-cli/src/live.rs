@@ -142,7 +142,7 @@ fn platform_runtime_dir() -> PathBuf {
     let home = std::env::var_os("HOME")
         .map(PathBuf::from)
         .unwrap_or_else(|| PathBuf::from("/"));
-    home.join("Library/Application Support/Hew/run")
+    home.join("Library/Application Support/Ketchup/run")
 }
 
 #[cfg(target_os = "windows")]
@@ -150,7 +150,7 @@ fn platform_runtime_dir() -> PathBuf {
     let local = std::env::var_os("LOCALAPPDATA")
         .map(PathBuf::from)
         .unwrap_or_else(|| PathBuf::from("."));
-    local.join("Hew").join("run")
+    local.join("Ketchup").join("run")
 }
 
 #[cfg(all(unix, not(target_os = "macos")))]
@@ -165,7 +165,7 @@ fn platform_runtime_dir() -> PathBuf {
             // own socket, and every envelope this client forwards would go
             // to them. The fallback is per-uid, and `owned_by_us` rejects
             // a directory or file that is not ours regardless.
-            PathBuf::from(format!("/tmp/hew-run-{}", current_uid()))
+            PathBuf::from(format!("/tmp/ketchup-run-{}", current_uid()))
         })
 }
 
@@ -287,7 +287,7 @@ fn owned_by_us(_path: &Path) -> bool {
 /// `<runtime-dir>/hew`, the directory discovery files actually live in
 /// (docs/agents/HEW_API.md §11.2).
 fn instances_dir() -> PathBuf {
-    runtime_dir().join("hew")
+    runtime_dir().join("ketchup")
 }
 
 /// Enumerates every `instance-*.json` file under [`instances_dir`],
@@ -1698,12 +1698,12 @@ fn spawn_app() -> Result<(), LiveError> {
     #[cfg(target_os = "macos")]
     {
         let status = std::process::Command::new("open")
-            .args(["-a", "Hew"])
+            .args(["-a", "Ketchup"])
             .status()
-            .map_err(|e| LiveError::LaunchFailed(format!("\"open -a Hew\": {e}")))?;
+            .map_err(|e| LiveError::LaunchFailed(format!("\"open -a Ketchup\": {e}")))?;
         if !status.success() {
             return Err(LiveError::LaunchFailed(
-                "\"open -a Hew\" failed — is Hew installed? Set HEW_APP to override the launch command.".to_string(),
+                "\"open -a Ketchup\" failed — is Ketchup installed? Set HEW_APP to override the launch command.".to_string(),
             ));
         }
         Ok(())

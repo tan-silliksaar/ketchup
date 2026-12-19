@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Hew",
-  "identifier": "com.hew3d.Hew",
+  "productName": "Ketchup",
+  "identifier": "app.ketchup.Ketchup",
   "version": "1.5.2",
   "build": {
     "beforeDevCommand": "pnpm --dir ../../app dev",
@@ -13,7 +13,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "Hew",
+        "title": "Ketchup",
         "width": 1280,
         "height": 800,
         "resizable": true,
@@ -27,9 +27,7 @@
   "plugins": {
     "updater": {
       "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEI3NTcwRjI1NjhCMDFBN0QKUldSOUdyQm9KUTlYdDl4NDhvOUN5V212bkM1cUVKK0ZOTkZENnRpN25Fek1pR3lxWFpGV3pOcloK",
-      "endpoints": [
-        "https://github.com/hew3d/hew/releases/latest/download/latest.json"
-      ]
+      "endpoints": []
     }
   },
   "bundle": {
@@ -46,8 +44,8 @@
     "fileAssociations": [
       {
         "ext": ["hew"],
-        "name": "Hew Model",
-        "description": "Hew 3D model file",
+        "name": "Ketchup Model",
+        "description": "Ketchup 3D model file",
         "role": "Editor",
         "mimeType": "application/x-hew"
       }
@@ -59,6 +57,6 @@
     },
     "category": "GraphicsAndDesign",
     "shortDescription": "3D modeler with SketchUp's interaction model on a solids-first kernel",
-    "longDescription": "Hew is a cross-platform 3D modeler: draw on faces, push and pull them, and let inference snapping do the aiming. Every closed extrusion is a discrete, watertight object, and combining objects is always an explicit choice."
+    "longDescription": "Ketchup is a cross-platform 3D modeler: draw on faces, push and pull them, and let inference snapping do the aiming. Every closed extrusion is a discrete, watertight object, and combining objects is always an explicit choice."
   }
 }

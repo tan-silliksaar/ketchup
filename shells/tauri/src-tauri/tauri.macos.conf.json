@@ -4,8 +4,8 @@
     "fileAssociations": [
       {
         "ext": ["hew"],
-        "name": "Hew Model",
-        "description": "Hew 3D model file",
+        "name": "Ketchup Model",
+        "description": "Ketchup 3D model file",
         "role": "Editor",
         "mimeType": "application/x-hew"
       },

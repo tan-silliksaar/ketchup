@@ -574,7 +574,7 @@ fn platform_runtime_dir() -> PathBuf {
     let home = std::env::var_os("HOME")
         .map(PathBuf::from)
         .unwrap_or_else(|| PathBuf::from("/"));
-    home.join("Library/Application Support/Hew/run")
+    home.join("Library/Application Support/Ketchup/run")
 }
 
 #[cfg(all(unix, not(target_os = "macos")))]
@@ -590,7 +590,7 @@ fn platform_runtime_dir() -> PathBuf {
             // it can drive a document" guarantee. The fallback is therefore
             // per-uid, and `ensure_owned_dir` still verifies ownership and
             // mode before anything is written into it.
-            PathBuf::from(format!("/tmp/hew-run-{}", current_uid()))
+            PathBuf::from(format!("/tmp/ketchup-run-{}", current_uid()))
         })
 }
 
@@ -635,7 +635,7 @@ fn ensure_owned_dir(dir: &Path) -> std::io::Result<()> {
 
 #[cfg(unix)]
 fn instances_dir() -> PathBuf {
-    runtime_dir().join("hew")
+    runtime_dir().join("ketchup")
 }
 
 /// 256 bits of randomness from `/dev/urandom`, hex-encoded — the discovery
@@ -1271,11 +1271,11 @@ mod windows {
         let local = std::env::var_os("LOCALAPPDATA")
             .map(PathBuf::from)
             .unwrap_or_else(|| PathBuf::from("."));
-        local.join("Hew").join("run")
+        local.join("Ketchup").join("run")
     }
 
     fn instances_dir() -> PathBuf {
-        runtime_dir().join("hew")
+        runtime_dir().join("ketchup")
     }
 
     /// 256 bits of randomness from `BCryptGenRandom` with the system's

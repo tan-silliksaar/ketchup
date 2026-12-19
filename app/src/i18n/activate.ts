@@ -17,6 +17,7 @@
  */
 
 import { i18n } from '@lingui/core'
+import { brandMessages } from '../branding'
 import { isTauri } from '../io/fileHost'
 import { getDebugMode, subscribe as subscribeDebugMode } from '../settings/debugMode'
 import { messages as englishMessages } from '../locales/en/messages.po'
@@ -33,7 +34,7 @@ let latestRequest = 0
 
 function ensureEnglish(): void {
   if (loaded.has(SOURCE_LOCALE)) return
-  i18n.load(SOURCE_LOCALE, englishMessages)
+  i18n.load(SOURCE_LOCALE, brandMessages(englishMessages))
   loaded.add(SOURCE_LOCALE)
 }
 
@@ -46,7 +47,7 @@ async function loadCatalog(locale: Locale): Promise<void> {
   // The extension is mandatory: it is what routes the import through the
   // Lingui Vite plugin.
   const { messages } = await import(`../locales/${locale}/messages.po`)
-  i18n.load(locale, messages)
+  i18n.load(locale, brandMessages(messages))
   loaded.add(locale)
 }
 
