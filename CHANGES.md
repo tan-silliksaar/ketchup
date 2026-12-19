@@ -22,7 +22,8 @@ The running app is named **Ketchup**.
 
 - `app/src/branding.ts` is the display-name source. It rewrites user-facing
   `Hew` to `Ketchup` and leaves `.hew`, `hew-cli`, and similar identifiers
-  alone.
+  alone. The rewrite uses `split`/`join` so the production typecheck, which
+  still targets ES2020, accepts it.
 - `app/src/i18n/activate.ts` brands each catalog as it loads, so window
   titles, menus, settings, and other UI copy say Ketchup.
 - `app/index.html` title is `Ketchup`.
@@ -196,7 +197,8 @@ A push to `ketchup` builds the production web app — the installable PWA —
 and uploads `shells/web/dist` to Bunny Storage at
 `https://storage.bunnycdn.com/ketchup`. The workflow reads the storage
 zone password from the GitHub secret `BUNNY_KEY`. `main` stays the Hew
-mirror and is not deployed.
+mirror and is not deployed. When no `v*` release tag is reachable, the
+build keeps the version in `app/package.json`.
 
 Touched files:
 

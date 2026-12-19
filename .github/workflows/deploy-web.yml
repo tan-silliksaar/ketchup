@@ -63,9 +63,17 @@ jobs:
       - name: Build web shell
         run: |
           unset HEW_PREVIEW
-          version="$(node scripts/dev-version.mjs)"
-          echo "VERSION=$version" >> "$GITHUB_ENV"
-          HEW_DERIVED_VERSION="$version" pnpm --dir shells/web build
+          # ketchup has no v* release tags on GitHub, so derivation can fail.
+          # The app build then keeps package.json's version.
+          if version="$(node scripts/dev-version.mjs)"; then
+            echo "VERSION=$version" >> "$GITHUB_ENV"
+            HEW_DERIVED_VERSION="$version" pnpm --dir shells/web build
+          else
+            version="$(node -p "require('./app/package.json').version")"
+            echo "VERSION=$version" >> "$GITHUB_ENV"
+            echo "::notice::No release tag is reachable; building with the file version $version."
+            pnpm --dir shells/web build
+          fi
 
       - name: Check the production web artifacts
         run: >

@@ -14,9 +14,9 @@ export const UPSTREAM_APP_NAME = 'Hew'
 /** Rewrite a user-facing string from the upstream app name to Ketchup. */
 export function brandText(text: string): string {
   return text
-    .replaceAll(`${UPSTREAM_APP_NAME} Beta`, APP_NAME_BETA)
-    .replaceAll(`${UPSTREAM_APP_NAME}'s`, `${APP_NAME}'s`)
-    .replaceAll(`${UPSTREAM_APP_NAME}’s`, `${APP_NAME}’s`)
+    .split(`${UPSTREAM_APP_NAME} Beta`).join(APP_NAME_BETA)
+    .split(`${UPSTREAM_APP_NAME}'s`).join(`${APP_NAME}'s`)
+    .split(`${UPSTREAM_APP_NAME}’s`).join(`${APP_NAME}’s`)
     .replace(/\bHew\b/g, APP_NAME)
 }
 
