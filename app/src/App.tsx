@@ -5056,7 +5056,7 @@ export default function App() {
         return stillSaved(scene, identityAtSave, savePoint, atSavedMark)
       } catch (err: unknown) {
         lastSaveErrorRef.current = friendlyErrorText(err)
-        handleToast(t`Save failed: ${ph({ reason: friendlyErrorText(err) })}`)
+        handleToast(t`Save failed: ${ph({ reason: friendlyErrorText(err) })}`, undefined, { persistent: true })
         return false
       } finally {
         endSave()
@@ -5105,7 +5105,7 @@ export default function App() {
         format = saveFormatFrom(pick)
         target = pick.path
       } catch (err: unknown) {
-        handleToast(t`Save As failed: ${ph({ reason: friendlyErrorText(err) })}`)
+        handleToast(t`Save As failed: ${ph({ reason: friendlyErrorText(err) })}`, undefined, { persistent: true })
         return false
       }
     } else {
@@ -5185,7 +5185,7 @@ export default function App() {
       noteSkpSimplified(simplified, writerNotes, true)
       return stillSaved(scene, identityAtSave, savePoint, atSavedMark)
     } catch (err: unknown) {
-      handleToast(t`Save As failed: ${ph({ reason: friendlyErrorText(err) })}`)
+      handleToast(t`Save As failed: ${ph({ reason: friendlyErrorText(err) })}`, undefined, { persistent: true })
       return false
     } finally {
       endSave()
@@ -5211,7 +5211,7 @@ export default function App() {
         LogStore.log.info('app', `Saved a .hew copy: ${copy.name}`)
       }
     } catch (err: unknown) {
-      handleToast(t`Save a .hew copy failed: ${ph({ reason: friendlyErrorText(err) })}`)
+      handleToast(t`Save a .hew copy failed: ${ph({ reason: friendlyErrorText(err) })}`, undefined, { persistent: true })
     }
   }, [handleToast, pushCameraStateToScene, reportDocumentId])
 
@@ -6873,7 +6873,7 @@ export default function App() {
               reconcileRef.current()
               setDocSession((prev) => markNonUndoableDirty(prev, NON_UNDOABLE_REASON.libraryMetadata, Date.now()))
               setDocRev((r) => r + 1)
-              handleToast(t`Save failed: ${ph({ reason: friendlyErrorText(err) })}`)
+              handleToast(t`Save failed: ${ph({ reason: friendlyErrorText(err) })}`, undefined, { persistent: true })
             }
             // A failed stamp itself only costs the badge.
           }

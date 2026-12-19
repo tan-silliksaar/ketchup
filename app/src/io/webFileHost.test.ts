@@ -295,6 +295,37 @@ describe('WebFileHost saveAs with the File System Access API', () => {
   })
 })
 
+describe('WebFileHost saveAs in Electron', () => {
+  const originalUA = navigator.userAgent
+  const captured: Array<{ download: string }> = []
+
+  beforeEach(() => {
+    Object.defineProperty(navigator, 'userAgent', {
+      configurable: true,
+      value: `${originalUA} Electron/43.8.9`,
+    })
+    ;(HTMLAnchorElement.prototype as { click?: unknown }).click = function (this: HTMLAnchorElement) {
+      captured.push({ download: this.download })
+    }
+  })
+
+  afterEach(() => {
+    Object.defineProperty(navigator, 'userAgent', { configurable: true, value: originalUA })
+    delete (window as { showSaveFilePicker?: unknown }).showSaveFilePicker
+    delete (HTMLAnchorElement.prototype as { click?: unknown }).click
+    captured.length = 0
+  })
+
+  it('downloads the bytes instead of opening a picker that would leave a 0-byte file', async () => {
+    const picker = vi.fn()
+    ;(window as unknown as { showSaveFilePicker: unknown }).showSaveFilePicker = picker
+    const ref = await new WebFileHost().saveAs(new Uint8Array([1, 2, 3]), 'patareikate', 'hew')
+    expect(picker).not.toHaveBeenCalled()
+    expect(captured.map((c) => c.download)).toEqual(['patareikate.hew'])
+    expect(ref).toEqual({ name: 'patareikate.hew', format: 'hew', handle: null })
+  })
+})
+
 describe('WebFileHost save/saveAs without the File System Access API (format-aware fallback)', () => {
   const captured: Array<{ download: string }> = []
 

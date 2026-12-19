@@ -74,6 +74,24 @@ function hasFSAA(): boolean {
   return typeof window !== 'undefined' && 'showSaveFilePicker' in window
 }
 
+/**
+ * True when a picked handle can actually be written.
+ *
+ * Electron exposes `showSaveFilePicker`, and confirming it creates the
+ * destination file, but `createWritable()` then throws NotAllowedError
+ * unless the host granted the `fileSystem` permission. The write never
+ * happens and the picker leaves a 0-byte file. Cursor's browser is one
+ * such host. A download still writes the bytes, so Electron takes that
+ * path instead of the picker.
+ */
+function canFsaaWrite(): boolean {
+  return hasFSAA() && !isElectron()
+}
+
+function isElectron(): boolean {
+  return typeof navigator !== 'undefined' && /\bElectron\//.test(navigator.userAgent)
+}
+
 // Why coarse-pointer gates the `accept` filter (see each call site): iOS
 // Files greys out any file whose extension maps to no registered UTI, and
 // `.hew` (like several import formats) maps to none, so an `accept` list
@@ -238,7 +256,7 @@ export class WebFileHost implements FileHost {
     const format = ref.format
 
     // FSAA in-place overwrite: ref.handle is a FileSystemFileHandle
-    if (hasFSAA() && ref.handle instanceof Object && 'createWritable' in (ref.handle as object)) {
+    if (canFsaaWrite() && ref.handle instanceof Object && 'createWritable' in (ref.handle as object)) {
       const handle = ref.handle as FileSystemFileHandle
       // Verify readwrite permission before writing.  Chrome auto-grants;
       // Brave keeps the handle at 'prompt' and needs an explicit request.
@@ -262,7 +280,7 @@ export class WebFileHost implements FileHost {
     // place: ask where, rather than silently downloading a copy on every
     // Save. (A `.hew` ref without a handle keeps the long-standing
     // anchor-download.)
-    if (hasFSAA() && format !== 'hew') {
+    if (canFsaaWrite() && format !== 'hew') {
       return this.saveAs(bytes, ref.name, format)
     }
 
@@ -272,7 +290,7 @@ export class WebFileHost implements FileHost {
   }
 
   async saveAs(bytes: Uint8Array, suggestedName: string, format: DocFormat = 'hew'): Promise<FileRef | null> {
-    if (hasFSAA()) {
+    if (canFsaaWrite()) {
       let handle: FileSystemFileHandle
       try {
         handle = await showSaveFilePicker({
@@ -317,7 +335,7 @@ export class WebFileHost implements FileHost {
   ): Promise<string | null> {
     const dotExt = '.' + fileType.ext
     const name = suggestedName.endsWith(dotExt) ? suggestedName : suggestedName + dotExt
-    if (hasFSAA()) {
+    if (canFsaaWrite()) {
       let handle: FileSystemFileHandle
       try {
         handle = await showSaveFilePicker({

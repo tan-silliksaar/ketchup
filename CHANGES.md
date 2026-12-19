@@ -148,6 +148,20 @@ Touched files:
 - `crates/wasm-api/src/lib.rs` and `recording.rs`
 - Native Tools menu in `shells/tauri/src-tauri/src/main.rs`
 
+## Save in Electron browsers
+
+Hew’s web save uses the File System Access picker. In an Electron browser
+such as Cursor’s, that picker creates the destination file and then
+`createWritable()` is refused, so Save As left a 0-byte `.hew` and a
+short-lived error. Ketchup skips that picker in Electron and downloads
+the bytes instead, which writes a real file to the browser’s download
+folder. A save failure stays on screen until it is dismissed.
+
+Touched files:
+
+- `app/src/io/webFileHost.ts` and its tests
+- `app/src/App.tsx`
+
 ## Icon
 
 Ketchup uses `ketchup.svg` as its mark: a red `#D2232A` wireframe bottle
