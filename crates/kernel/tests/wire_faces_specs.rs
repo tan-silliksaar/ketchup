@@ -591,6 +591,201 @@ fn a_box_edge_closes_a_face_on_a_plane_it_has_no_face_on() {
     reopens(&doc);
 }
 
+/// Two ordinary lines from a box's top corners to a point above them close
+/// the gable on the box's side plane, using the box's top edge, and leave
+/// the box untouched. The same loop with the first line homed on another
+/// plane still closes.
+#[test]
+fn an_ordinary_gable_closes_against_a_box_side() {
+    let mut doc = Document::new();
+    doc.set_torture_mode(true);
+    let s = draw(&mut doc, ground(), &ring(&[A, B, C, D])).sketches[0];
+    let region = doc.extrudable_regions(s).unwrap()[0];
+    let (bx, _) = doc.extrude_region(s, region, 1.0).unwrap();
+    let box_hash = doc.object(bx).unwrap().clone();
+    let top = |q: Point3| p(q.x, q.y, 1.);
+    let apex = p(0., 0.5, 2.);
+    line(&mut doc, top(A), apex);
+    let before = doc.state_hash();
+    let r = line(&mut doc, apex, top(D));
+    assert!(
+        face_with(&doc, &[top(A), top(D), apex]).is_some(),
+        "the gable closes on the box side: faces_closed={:?} faces={:?}",
+        r.faces_closed,
+        faces(&doc)
+    );
+    let now = doc.object(bx).unwrap();
+    assert_eq!(now.faces().len(), box_hash.faces().len());
+    assert_eq!(now.edges().len(), box_hash.edges().len());
+    one_step(&mut doc, before);
+    reopens(&doc);
+}
+
+#[test]
+fn an_ordinary_gable_closes_when_its_first_line_is_homed_off_the_side() {
+    let mut doc = Document::new();
+    doc.set_torture_mode(true);
+    let s = draw(&mut doc, ground(), &ring(&[A, B, C, D])).sketches[0];
+    let region = doc.extrudable_regions(s).unwrap()[0];
+    doc.extrude_region(s, region, 1.0).unwrap();
+    let top = |q: Point3| p(q.x, q.y, 1.);
+    let apex = p(0., 0., 2.);
+    // A vertical line does not pick the side plane: home it on a view-like
+    // plane that still holds the line.
+    line_on(&mut doc, top(A), apex, Vec3::new(-0.64, 0.77, 0.));
+    let r = line_on(&mut doc, apex, top(D), Vec3::new(1., 0., 0.));
+    assert!(
+        face_with(&doc, &[top(A), top(D), apex]).is_some(),
+        "the gable closes across planes: faces_closed={:?} faces={:?}",
+        r.faces_closed,
+        faces(&doc)
+    );
+    reopens(&doc);
+}
+
+/// One line on its own sketch, recorded with no close pass: a loop whose
+/// face an older drawing never formed.
+fn raw_line(doc: &mut Document, on: Plane, a: Point3, b: Point3) -> SketchId {
+    let s = doc.add_sketch(on);
+    doc.begin_sketch_gesture(s).unwrap();
+    doc.sketch_mut(s).unwrap().add_segment(a, b).unwrap();
+    doc.end_sketch_gesture(s).unwrap();
+    s
+}
+
+/// A closed polygon as one raw sketch gesture (no close pass, no cells).
+fn raw_face(doc: &mut Document, corners: &[Point3]) -> SketchId {
+    let on = Plane::from_polygon(corners).unwrap();
+    let s = doc.add_sketch(on);
+    doc.begin_sketch_gesture(s).unwrap();
+    let sk = doc.sketch_mut(s).unwrap();
+    for i in 0..corners.len() {
+        sk.add_segment(corners[i], corners[(i + 1) % corners.len()])
+            .unwrap();
+    }
+    doc.end_sketch_gesture(s).unwrap();
+    s
+}
+
+/// The leftover roof: three faced sides, the x = 0 gable's two lines held
+/// by those faces, the box's top edge closing the loop, and no face on
+/// x = 0. Drawing that gable on the side plane, or drawing any further
+/// line of the roof, has to close the face and make the solid.
+fn leftover_roof(doc: &mut Document) -> (Point3, Point3, Point3, Point3, Point3) {
+    let s = draw(doc, ground(), &ring(&[A, B, C, D])).sketches[0];
+    let region = doc.extrudable_regions(s).unwrap()[0];
+    doc.extrude_region(s, region, 1.0).unwrap();
+    let top = |q: Point3| p(q.x, q.y, 1.);
+    let apex = p(0., 1., 2.);
+    raw_face(doc, &[top(D), top(C), apex]);
+    raw_face(doc, &[apex, top(A), top(B)]);
+    raw_face(doc, &[top(C), apex, top(B)]);
+    (top(A), top(B), top(C), top(D), apex)
+}
+
+#[test]
+fn drawing_the_open_gable_on_its_side_closes_the_face_and_the_solid() {
+    let mut doc = Document::new();
+    doc.set_torture_mode(true);
+    let (ta, _tb, _tc, td, apex) = leftover_roof(&mut doc);
+    assert!(
+        face_with(&doc, &[td, apex, ta]).is_none(),
+        "the leftover gable starts open"
+    );
+    let before = doc.state_hash();
+    let r = draw(
+        &mut doc,
+        plane(td, Vec3::new(-1., 0., 0.)),
+        &[(td, apex), (apex, ta)],
+    );
+    assert_eq!(
+        doc.visible_object_ids().len(),
+        1,
+        "the closed roof grows the box: objects={:?} cells={:?} faces={:?}",
+        doc.visible_object_ids(),
+        r.cells,
+        faces(&doc)
+    );
+    let grown = doc.visible_object_ids()[0];
+    let obj = doc.object(grown).unwrap();
+    assert!(
+        obj.faces().len() > 6,
+        "the grown solid holds the roof: faces={}",
+        obj.faces().len()
+    );
+    assert!(matches!(
+        r.cells.as_slice(),
+        [kernel::CellOutcome::Grew { .. }]
+    ));
+    one_step(&mut doc, before);
+    reopens(&doc);
+}
+
+#[test]
+fn a_later_roof_line_closes_a_gable_left_open() {
+    let mut doc = Document::new();
+    doc.set_torture_mode(true);
+    let s = draw(&mut doc, ground(), &ring(&[A, B, C, D])).sketches[0];
+    let region = doc.extrudable_regions(s).unwrap()[0];
+    doc.extrude_region(s, region, 1.0).unwrap();
+    let top = |q: Point3| p(q.x, q.y, 1.);
+    let apex = p(0., 1., 2.);
+    raw_line(&mut doc, plane(top(D), Vec3::new(0., 1., 0.)), top(D), apex);
+    raw_line(
+        &mut doc,
+        Plane::from_polygon(&[apex, top(A), top(B)]).unwrap(),
+        apex,
+        top(A),
+    );
+    assert!(
+        face_with(&doc, &[top(D), apex, top(A)]).is_none(),
+        "the leftover gable starts open"
+    );
+    let before = doc.state_hash();
+    let r = line(&mut doc, top(C), apex);
+    assert!(
+        face_with(&doc, &[top(D), apex, top(A)]).is_some(),
+        "the leftover gable closes when a later roof line is drawn: faces_closed={:?} faces={:?}",
+        r.faces_closed,
+        faces(&doc)
+    );
+    one_step(&mut doc, before);
+    reopens(&doc);
+}
+
+#[test]
+fn drawing_the_open_gable_as_a_raw_gesture_closes_the_face_and_the_solid() {
+    let mut doc = Document::new();
+    doc.set_torture_mode(true);
+    let (ta, _tb, _tc, td, apex) = leftover_roof(&mut doc);
+    let before = doc.state_hash();
+    let s = doc.add_sketch(plane(td, Vec3::new(-1., 0., 0.)));
+    doc.begin_sketch_gesture(s).unwrap();
+    {
+        let sk = doc.sketch_mut(s).unwrap();
+        sk.add_segment(td, apex).unwrap();
+        sk.add_segment(apex, ta).unwrap();
+    }
+    let (_, closed, cells) = doc.end_sketch_gesture_closing_faces(s).unwrap();
+    assert_eq!(
+        doc.visible_object_ids().len(),
+        1,
+        "a raw gesture on the open side closes the gable and grows the box: closed={closed:?} faces={:?} objects={:?} cells={cells:?}",
+        faces(&doc),
+        doc.visible_object_ids()
+    );
+    assert!(
+        doc.object(doc.visible_object_ids()[0])
+            .unwrap()
+            .faces()
+            .len()
+            > 6,
+        "the grown solid holds the roof"
+    );
+    one_step(&mut doc, before);
+    reopens(&doc);
+}
+
 /// A listed edge that another plane's line crosses names every piece of it
 /// in a draft: the listing does not gather foreign edges (§4.4), the
 /// draft's lift does and splits the edge where the line crosses, so the

@@ -123,16 +123,15 @@ describe('Line — a snap to a named point is that point', () => {
     expect(log.segments).toEqual([[1, 0, 0, 0, 0, 1]])
   })
 
-  it('an on-edge snap at height still drops onto the ground and says projected', () => {
+  it('an on-edge snap at height keeps the height and leaves the ground', () => {
     const { scene, log } = makeScene()
     const tool = lineTool(scene)
     click(tool, snap(CORNER))
     const edge = snap([1, 1, 1], 'on-edge')
     tool.onPointerMove(edge, rayThrough([1, 1, 1]))
-    expect(tool.snapProjected()).toBe(true)
+    expect(tool.snapProjected()).toBe(false)
     tool.onPointerDown(edge, rayThrough([1, 1, 1]))
-    expect(log.segments).toEqual([[0, 0, 0, 1, 1, 0]])
-    expect(log.begins).toHaveLength(1)
+    expect(log.segments).toEqual([[0, 0, 0, 1, 1, 1]])
   })
 
   it('a named point a float hair off the ground commits exactly z = 0 on the ground, as Rectangle and Circle do', () => {

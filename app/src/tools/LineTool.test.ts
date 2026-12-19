@@ -476,20 +476,23 @@ describe('LineTool — the second point of a face chain decides the face', () =>
     // Hover a point on the TOP face (z = 0.5, x > 0): off the west plane.
     tool.onPointerMove(makeSnap({ x: 0.6, y: 0.5, z: 0.5, kind: 'on-face' }), rayThrough(0.6, 0.5))
     tool.onPointerDown(makeSnap({ x: 0.6, y: 0.5, z: 0.5, kind: 'on-face' }), rayThrough(0.6, 0.5))
-    // From the second segment on, the chain is held to the top face.
-    expect(constraint(tool)?.constraintPlane?.normal).toEqual([0, 0, 1])
+    // The chain moved onto the top face, and stays free of a default lock.
+    expect(constraint(tool)?.constraintPlane).toBeUndefined()
+    expect(constraint(tool)?.offPlanePoints).toBe(true)
   })
 
-  it('a second point on neither face is projected onto the adopted face', () => {
+  it('a second point on neither face is kept, and the chain leaves the face', () => {
     const scene = makeScene([3n, 9n])
     const { tool, onToast } = makeTool(scene)
     tool.onPointerDown(makeSnap({ x: 0, y: 0.5, z: 0.5, kind: 'midpoint' }), rayThrough(0, 0.5))
-    // A point on neither plane (x = 0.3, z = 0.2), seen along a ray that
-    // crosses the west face: the click lands on the west face instead.
     const ray: Ray = { origin: [2, 0.8, 0.2], direction: [-1, 0, 0] }
+    tool.onPointerMove(makeSnap({ x: 0.3, y: 0.8, z: 0.2, kind: 'endpoint' }), ray)
+    expect(tool.snapProjected()).toBe(false)
     tool.onPointerDown(makeSnap({ x: 0.3, y: 0.8, z: 0.2, kind: 'endpoint' }), ray)
     expect(onToast).not.toHaveBeenCalled()
-    expect(constraint(tool)?.constraintPlane?.normal).toEqual([-1, 0, 0])
+    const segs = (scene.draft_add_segment as ReturnType<typeof vi.fn>).mock.calls.map((c) => c.slice(1, 7) as number[])
+    expect(segs.at(-1)).toEqual([0, 0.5, 0.5, 0.3, 0.8, 0.2])
+    expect(constraint(tool)?.constraintPlane?.normal).not.toEqual([-1, 0, 0])
   })
 })
 
@@ -899,10 +902,9 @@ describe('LineTool — X-ray: a hidden snap off the face chain drops onto it, di
   const segs = (scene: WasmScene) =>
     (scene.draft_add_segment as ReturnType<typeof vi.fn>).mock.calls.map((c) => c.slice(1, 7) as number[])
 
-  it('a later segment lands on the hidden point dropped onto the face, with the "projected" cue', () => {
+  it('a later segment keeps a hidden off-face point instead of dropping it', () => {
     const scene = makeWasmScene({ pick: () => makePick(7n, 3n) })
     const { tool } = makeTool(scene)
-    // The idle hover over the face opts in only in X-ray.
     setPickRenderMode('xray')
     try {
       expect(tool.snapConstraint(down(0, 0))?.seeThroughPoints).toBe(true)
@@ -911,25 +913,25 @@ describe('LineTool — X-ray: a hidden snap off the face chain drops onto it, di
     }
     tool.onPointerDown(makeSnap({ x: 0, y: 0, z: 1, kind: 'on-face' }), down(0, 0))
     tool.onPointerDown(makeSnap({ x: 1, y: 0, z: 1, kind: 'on-face' }), down(1, 0))
-    expect(tool.snapConstraint(down(1, 0))?.seeThroughPoints).toBe(true)
+    expect(tool.snapConstraint(down(1, 0))?.offPlanePoints).toBe(true)
     tool.onPointerMove(makeSnap({ x: 1, y: 0.4, z: 1, kind: 'on-face' }), down(1, 0.4))
     expect(tool.snapProjected()).toBe(false)
     const hidden = makeSnap({ x: 1, y: 0.5, z: 0.6, kind: 'midpoint' })
     tool.onPointerMove(hidden, down(1.2, 0.5))
-    expect(tool.snapProjected()).toBe(true)
+    expect(tool.snapProjected()).toBe(false)
     tool.onPointerDown(hidden, down(1.2, 0.5))
     const last = segs(scene).at(-1)!
-    expect(last.slice(3, 6).map((v) => Number(v.toFixed(12)))).toEqual([1, 0.5, 1])
+    expect(last.slice(3, 6).map((v) => Number(v.toFixed(12)))).toEqual([1, 0.5, 0.6])
   })
 
-  it('the first segment discloses the ray hit that replaces an off-face snap', () => {
+  it('the first segment keeps an off-face snap instead of replacing it with the ray hit', () => {
     const scene = makeWasmScene({ pick: () => makePick(7n, 3n) })
     const { tool } = makeTool(scene)
     tool.onPointerDown(makeSnap({ x: 0, y: 0, z: 1, kind: 'on-face' }), down(0, 0))
     tool.onPointerMove(makeSnap({ x: 1, y: 0.5, z: 1, kind: 'on-face' }), down(1, 0.5))
     expect(tool.snapProjected()).toBe(false)
     tool.onPointerMove(makeSnap({ x: 1, y: 0.5, z: 0.6, kind: 'midpoint' }), down(1.2, 0.5))
-    expect(tool.snapProjected()).toBe(true)
+    expect(tool.snapProjected()).toBe(false)
   })
 })
 
@@ -967,7 +969,7 @@ describe('LineTool — a hidden point that is no part of the face, clicked first
     }
   })
 
-  it('after a ground chain closes on an off-plane click, the idle hover is not "projected"', () => {
+  it('after a ground chain closes, the idle hover is not "projected"', () => {
     const scene = {
       ...makeWasmScene(),
       ...draftMock({ regionsCreated: (n) => (n === 2 ? [1n] : []) }).members,
@@ -977,12 +979,7 @@ describe('LineTool — a hidden point that is no part of the face, clicked first
     tool.onPointerDown(ground(0, 0), down(0, 0))
     tool.onPointerDown(ground(1, 0), down(1, 0))
     tool.onPointerDown(ground(1, 1), down(1, 1))
-    // The closing click snaps a point above the start: its height drops.
-    // An edge point, not a named point (a named point would keep its height).
-    const above = makeSnap({ x: 0, y: 0, z: 0.5, kind: 'on-edge' })
-    tool.onPointerMove(above, down(0, 0))
-    expect(tool.snapProjected()).toBe(true)
-    tool.onPointerDown(above, down(0, 0))
+    tool.onPointerDown(ground(0, 0), down(0, 0))
     expect(tool.snapProjected(), 'the chain closed: idle').toBe(false)
     // The close itself clears the verdict, not only the idle gate in front
     // of it: nothing stale is left for the next chain's first read.

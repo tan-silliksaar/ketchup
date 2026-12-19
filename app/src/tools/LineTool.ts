@@ -60,9 +60,10 @@
  * Face mode (an eligible Object face is under the cursor):
  *   1. Idle: snapConstraint picks the hovered eligible face and returns its
  *      plane, so the first point lands on the plane.
- *   2. Each click accumulates a point on that (now-locked) face plane.
- *   3. Rubber-band preview: a line from the last point to the cursor,
- *      projected onto the plane.
+ *   2. Each click takes the snapped point. On the face it stays on the
+ *      face; off the face the chain leaves onto a plane through the
+ *      segment, unless an arrow lock or a held plane is active.
+ *   3. Rubber-band preview: a line from the last point to the cursor.
  *   4. Each click after the first commits ONE segment as its own draft on
  *      the face (`draft_begin_face`, one undo step), exactly like plane
  *      mode: the engine lowers it into face topology where it separates
@@ -702,9 +703,9 @@ export class LineTool implements Tool {
    *   anchor touches the circle", the true-curves design). With an
    *   axis locked, additionally include `lockAxis` so the snap collapses
    *   onto the locked line.
-   * - Face-anchored: ALSO return the known face plane's `constraintPlane`
-   *   (unconditionally — independent of any axis lock) so subsequent snaps
-   *   stay on that plane.
+   * - Face-anchored: the face plane constrains snaps only while an arrow-key
+   *   lock or a held plane is active. Otherwise off-plane points are offered
+   *   and the chain leaves the face.
    * - Plane-anchored on a NON-ground plane (sketch mode): same —
    *   `constraintPlane` from the frozen plane. Ground-anchored keeps
    *   today's unconstrained behavior (just the axis lock, if any).
@@ -736,25 +737,22 @@ export class LineTool implements Tool {
     }
 
     if (live && this.faceStage.kind === 'anchored') {
-      // The FIRST segment of a face chain is not held to the adopted face:
-      // the anchor sits on an edge two faces share as often as not, and
-      // which of them the user means is only known from where the second
-      // point goes (`_faceCursor` re-adopts the face that holds both).
-      // A lock decides that instead (`_readoptFaceForLock`), and from the
-      // second segment on the chain stays on its face.
-      if (this.faceStage.points.length === 1 && this.lockAxis === null) {
-        return Object.keys(lockPart).length > 0 ? lockPart : null
+      // A held plane or an arrow-key axis lock keeps the chain on the
+      // adopted face. Otherwise the chain is free: a point off the face is
+      // that point, and the segment leaves the face (`_appendFacePoint`).
+      if (this._planeHeld() || this.lockAxis !== null) {
+        return {
+          ...lockPart,
+          constraintPlane: {
+            point: this.faceStage.planePoint,
+            normal: this.faceStage.normal,
+          },
+          seeThroughPoints: true,
+        }
       }
-      return {
-        ...lockPart,
-        constraintPlane: {
-          point: this.faceStage.planePoint,
-          normal: this.faceStage.normal,
-        },
-        // Dropped onto the face and disclosed (`_faceCursor`), so X-ray and
-        // Wireframe may offer hidden points through it.
-        seeThroughPoints: true,
-      }
+      return Object.keys(lockPart).length > 0
+        ? { ...lockPart, offPlanePoints: true }
+        : { offPlanePoints: true }
     }
 
     if (live && this.planeStage.kind === 'anchored') {
@@ -1107,16 +1105,10 @@ export class LineTool implements Tool {
    *  as "the same point". Kept whole, it re-homes onto a vertical plane
    *  through `_commitPlaneSegment` exactly like the up-arrow lock.
    *
-   *  On the ground plane, anchored, with NO lock and no held plane, a snap to
-   *  a NAMED point (endpoint, midpoint, center, quadrant, intersection — a
-   *  guide point is an endpoint) keeps its height too: a snap to a point is
-   *  that point (wireframe-faces-and-solids design §2.2), and the chain
-   *  re-homes onto the plane through it exactly as it does on any other
-   *  plane. `_isStraightOverAnchor` is the special case of that which also
-   *  covers the non-point Blue-axis inference. Every other off-plane snap
-   *  (on an edge, on a face, on an axis) still drops onto the ground and
-   *  says "projected", and so does every snap when the user holds the plane
-   *  (Shift pin or arrow-key plane lock): a held plane never re-homes.
+   *  On the ground plane, anchored, with NO lock and no held plane, any
+   *  snap with height keeps that height: the chain re-homes onto the plane
+   *  through it. A held plane (Shift pin or arrow-key plane lock) still
+   *  drops every snap onto itself.
    *
    *  On any OTHER (non-ground) plane: the snap (already plane-constrained
    *  via `snapConstraint`) if present, else ray∩plane; a held plane drops an
@@ -1129,10 +1121,9 @@ export class LineTool implements Tool {
         return [snap.x, snap.y, snap.z]
       }
       // Records whether the z about to be discarded was actually carrying
-      // information — see `snapProjected`. A named point within
-      // `FACE_PLANE_EPS_M` of the ground is on it: its float noise is no
-      // projection.
-      this._snapProjected = snap.z !== 0 && !(isNamedPointSnap(snap) && Math.abs(snap.z) <= FACE_PLANE_EPS_M)
+      // information — see `snapProjected`. A snap within `FACE_PLANE_EPS_M`
+      // of the ground is on it: its float noise is no projection.
+      this._snapProjected = Math.abs(snap.z) > FACE_PLANE_EPS_M
       return [snap.x, snap.y, 0]
     }
     // A plane the user holds (Shift pin or arrow lock) does not re-home: a
@@ -1163,18 +1154,15 @@ export class LineTool implements Tool {
   }
 
   /** Whether an anchored ground chain keeps `snap`'s height instead of
-   *  dropping it onto the ground: a named point (a snap to a point is that
-   *  point, wireframe-faces-and-solids design §2.2) unless the plane is held,
-   *  or a snap straight over the anchor (`_isStraightOverAnchor`). The first
-   *  click of a chain never gets here with a named point in the air: the
-   *  picker has already put its plane through the point. A named point
-   *  within `FACE_PLANE_EPS_M` of the ground is on it: it drops to exactly
-   *  z = 0, as Rectangle and Circle drop it (`namedPointLeavesPlane`), so
-   *  float noise never re-homes the chain onto a skewed plane. */
+   *  dropping it onto the ground: any snap with height, unless the plane is
+   *  held, or a snap straight over the anchor (`_isStraightOverAnchor`).
+   *  A snap within `FACE_PLANE_EPS_M` of the ground is on it: it drops to
+   *  exactly z = 0 so float noise never re-homes the chain onto a skewed
+   *  plane. */
   private _keepsOffPlaneSnap(snap: Snap): boolean {
     if (this.planeStage.kind !== 'anchored') return false
     if (this._isStraightOverAnchor(snap)) return true
-    return !this._planeHeld() && isNamedPointSnap(snap) && Math.abs(snap.z) > FACE_PLANE_EPS_M
+    return !this._planeHeld() && Math.abs(snap.z) > FACE_PLANE_EPS_M
   }
 
   /** See `Tool.snapProjected`. Set by `_planeCursor` and `_faceCursor`,
@@ -1424,31 +1412,20 @@ export class LineTool implements Tool {
     if (snap === null) return rayPlaneIntersect(ray.origin, ray.direction, planePoint, normal)
     const p: V3 = [snap.x, snap.y, snap.z]
     if (this.lockAxis !== null) return p
-    if (this.faceStage.points.length !== 1) {
-      // Later segments stay on the face (a face chain cannot re-home). The
-      // snap is held to it, except where a non-occluding render mode
-      // (X-ray, Wireframe) offers hidden geometry through it: that point
-      // drops onto the face, and the cue says "projected".
+    if (this._planeHeld()) {
       const at = cursorOnFrozenPlane(snap, ray, planePoint, normal)
       this._snapProjected = at?.projected ?? false
       return at?.point ?? null
     }
-    // First segment, unlocked: the snap was not held to the adopted face
-    // (`snapConstraint`). On that face's plane it is simply the cursor. Off
-    // it, the point may be on the neighbouring face the anchor also lies on
-    // — the face the user is actually drawing across — in which case the
-    // chain moves there. Anything else (a corner of another object, empty
-    // ground) is projected onto the adopted face along the ray, exactly as
-    // the constraint would have placed it.
+    // Unlocked and unheld: the snap is the point, on the face or off it.
+    // An off-face first point may still move the chain onto a neighbouring
+    // face that holds both ends; otherwise the chain leaves the face.
     const anchor = this.faceStage.points[0]
     if (Math.abs(dotV3(normal, [p[0] - anchor[0], p[1] - anchor[1], p[2] - anchor[2]])) <= ANCHOR_ON_PLANE_EPS_M) {
       return p
     }
-    if (this._readoptFaceForPoint(p, ray, snap)) return p
-    // The snapped point is not used (it is off the face); say so, as the
-    // later segments do, rather than let the cue claim it.
-    this._snapProjected = true
-    return rayPlaneIntersect(ray.origin, ray.direction, planePoint, normal)
+    if (this.faceStage.points.length === 1 && this._readoptFaceForPoint(p, ray, snap)) return p
+    return p
   }
 
   /**
@@ -2632,13 +2609,11 @@ export class LineTool implements Tool {
       return false
     }
 
-    // A locked first segment that leaves the face, where no face holding the
-    // lock was in view to move onto (`_readoptFaceForLock`): the anchor is a
-    // point like any other, and the chain leaves the face as a plane chain's
-    // locked segment leaves its plane (`_commitPlaneSegment` re-homes it).
-    // Inside an entered Object drawing stays on its faces, and the kernel's
-    // refusal says so.
-    if (points.length === 1 && this._activeContext === null && !this._onFacePlane(point)) {
+    // A segment that leaves the face: the chain leaves as a plane chain's
+    // off-plane segment does (`_commitPlaneSegment` re-homes it). Inside an
+    // entered Object drawing stays on its faces, and the kernel's refusal
+    // says so. A held plane keeps the chain on the face.
+    if (this._activeContext === null && !this._planeHeld() && !this._onFacePlane(point)) {
       return this._leaveFaceForPlane(point)
     }
 
@@ -2700,7 +2675,7 @@ export class LineTool implements Tool {
   private _leaveFaceForPlane(point: V3): boolean {
     if (this.faceStage.kind !== 'anchored') return false
     const face = this.faceStage
-    const anchor = face.points[0]
+    const anchor = face.points[face.points.length - 1]
     const basis = facePlaneBasis(face.normal)
     if (basis === null) return false
     const plane: DrawPlane = {

@@ -185,7 +185,9 @@ enum Gather {
     /// regions.
     No,
     /// A plane draft: edges of the frame's ordinary free sketches on other
-    /// planes, and objects' edges bounding no face on the plane (§16 R2).
+    /// planes, objects' edges bounding no face on the plane (§16 R2), and
+    /// objects' edges whose two ends are both vertices of the drawing being
+    /// closed, even when they bound a face on the plane.
     Plane,
     /// A detached shape's own context: edges of the frame's other detached
     /// sketches (off its plane), and objects' edges ending, both ends, on
@@ -1394,7 +1396,11 @@ impl Document {
     ///   (top-level in the world, or the definition's member) lying in the
     ///   plane that bounds no face on the plane's geometric plane, facing
     ///   either way — a box standing on the ground lends the ground nothing
-    ///   (§16 R2);
+    ///   (§16 R2) — and every such edge whose two ends are both vertices of
+    ///   the ordinary drawing being closed, even when it bounds a face on
+    ///   the plane: a gable's two lines, ending on a box's top corners,
+    ///   close against the box's top edge, while a rectangle drawn around
+    ///   the box's footprint shares no vertex with it;
     /// - [`Gather::Detached`] and [`Gather::DetachedClose`]: every edge of a
     ///   visible object of the frame lying in the plane whose two ends are
     ///   both vertices of the detached shape being closed (§16 R8, Option Z
@@ -1513,6 +1519,29 @@ impl Document {
                     break shape;
                 }
             }
+        } else if gather == Gather::Plane {
+            // Ordinary drawing: an object edge that bounds a face here still
+            // closes a loop whose two ends are already vertices of that
+            // drawing (the gable against a box side).
+            let mut shape: Vec<Point3> = match own {
+                Some(pts) => pts.iter().copied().filter(|&p| on(p)).collect(),
+                None => lifted
+                    .iter()
+                    .flat_map(|&s| self.sketches[s].vertices().values().map(|v| v.position))
+                    .filter(|&p| on(p))
+                    .collect(),
+            };
+            for &(a, b, home) in &candidates {
+                if home.is_none() {
+                    continue;
+                }
+                for p in [a, b] {
+                    if !shape.iter().any(|&q| q.approx_eq(p, tol::POINT_MERGE)) {
+                        shape.push(p);
+                    }
+                }
+            }
+            shape
         } else {
             Vec::new()
         };
@@ -1568,7 +1597,7 @@ impl Document {
                         let f = obj.loops()[obj.half_edges()[h].loop_id].face;
                         face_on_plane_either(obj, f, plane)
                     });
-                if !bounds_face_here {
+                if !bounds_face_here || (of_shape(a) && of_shape(b)) {
                     candidates.push((a, b, None));
                 }
             }
@@ -2046,14 +2075,29 @@ impl Document {
             Some((l, w)) => (l, w),
             None => (&pending.lifted, &pending.work),
         };
+        // An ordinary draft writes a loop the lift already closed with
+        // foreign lines or a solid's edge, even when the gesture retraces
+        // those lines and adds none: the face was never stored, so the
+        // plane's arrangement is the person's drawing all the same.
+        let wall = self.draft_session_scope(lifted.frame);
+        let force = if lifted.detached {
+            BTreeSet::new()
+        } else {
+            self.ordinary_regions_to_write(lifted, work, None, wall.as_ref())
+        };
         let Lowered {
             mut report,
             actions,
-            seeds,
-            ..
-        } = self.lower_lifted(lifted, work, &BTreeSet::new())?;
+            mut seeds,
+            on_plane,
+        } = self.lower_lifted(lifted, work, &force)?;
         if actions.is_empty() {
             return Ok((report, DocChange::default()));
+        }
+        if seeds.is_empty() && !lifted.detached {
+            for &s in &on_plane {
+                seeds.extend(self.sketch_edges_new_since(s, None));
+            }
         }
         let frame = pending.lifted.frame;
         self.undo.push(DocAction::Compound {
@@ -2068,7 +2112,12 @@ impl Document {
         // A detached draft that drew (not a vertex drag, §13) closes on its
         // own plane too (§16 R24).
         let detached_home = lifted.detached && lifted.gather == Gather::Detached;
-        let pass = self.close_faces_followups_with(&seeds, frame, false, detached_home);
+        // An ordinary draft drops its own plane because the lift already
+        // arranged it — except that an object edge whose two ends become
+        // vertices only as the segment lands is gathered only after the
+        // edit, so the close pass looks at that plane too.
+        let keep_home = !lifted.detached;
+        let pass = self.close_faces_followups_with(&seeds, frame, keep_home, detached_home);
         self.debug_validate();
 
         let mut sketches_touched = report.sketches.clone();
@@ -3362,11 +3411,12 @@ impl Document {
     ///    facing; H dropped.
     /// 2. Each candidate Q is lifted as a draft lifts it, foreign edges
     ///    included (`e` is one there), and its regions traced.
-    /// 3. Every region whose ring runs along `e` and holds a foreign edge,
-    ///    whose interior no object's face on Q (either facing) covers, and
-    ///    which no free sketch of the kind on Q already holds as a faced
-    ///    region, is written into Q's free sketch by the materialization
-    ///    path, with take ([`DraftReport::faces_closed`]). For a detached
+    /// 3. Every region whose ring runs along `e` and holds a foreign edge
+    ///    or a solid's edge, whose interior no object's face on Q (either
+    ///    facing) covers, and which no free sketch of the kind on Q already
+    ///    holds as a faced region, is written into Q's free sketch by the
+    ///    materialization path, with take ([`DraftReport::faces_closed`]).
+    ///    For a detached
     ///    seed (§16 R24) its own plane H is a candidate as well, and every
     ///    region the seeds' connected set bounds is written, whether or not
     ///    `e` runs along it, unless a detached loop on Q already holds it
@@ -3471,6 +3521,20 @@ impl Document {
         keep_home: bool,
         detached_home: bool,
     ) -> ClosePass {
+        // A loop left open by an earlier drawing still closes when a later
+        // line of the same ordinary shape is drawn: the pass seeds every
+        // edge of the sketches that share a corner with the edit, not only
+        // the edges the edit added.
+        let connected;
+        let seeds = if seeds
+            .first()
+            .is_some_and(|&(s, _, _)| self.sketches.get(s).is_some_and(|sk| !sk.detached()))
+        {
+            connected = self.connected_ordinary_edges(seeds, frame);
+            connected.as_slice()
+        } else {
+            seeds
+        };
         let mut pass = self.close_faces_pass(seeds, frame, keep_home, detached_home);
         let rows = std::mem::take(&mut pass.actions);
         self.append_followups(rows);
@@ -3561,7 +3625,8 @@ impl Document {
             return ClosePass::default();
         };
         let frame = self.def_sketches.get(&s).copied();
-        self.close_faces_followups(seeds, frame, false)
+        let keep_home = self.sketches.get(s).is_some_and(|sk| !sk.detached());
+        self.close_faces_followups(seeds, frame, keep_home)
     }
 
     /// The pass itself ([`Document::close_faces_through`]): writes, and
@@ -3834,22 +3899,98 @@ impl Document {
         canonical_facing(q)
     }
 
+    /// Edges of ordinary free sketches that share a corner with `seeds`,
+    /// walked until the connected drawing stops growing. The close pass
+    /// after an ordinary edit uses these as seeds too, so a loop whose
+    /// lines were drawn earlier still closes.
+    fn connected_ordinary_edges(
+        &self,
+        seeds: &[ClosingEdge],
+        frame: Option<ComponentId>,
+    ) -> Vec<ClosingEdge> {
+        let wall = self.draft_session_scope(frame);
+        let mut points: Vec<Point3> = seeds.iter().flat_map(|&(_, a, b)| [a, b]).collect();
+        let mut sketches: BTreeSet<SketchId> = seeds.iter().map(|&(s, _, _)| s).collect();
+        loop {
+            let mut grew = false;
+            for (s, sk) in self.sketches.iter() {
+                if sketches.contains(&s)
+                    || sk.detached()
+                    || !self.sketch_takes_part(s, frame)
+                    || !SessionScope::holds_sketch(wall.as_ref(), s)
+                {
+                    continue;
+                }
+                let touches = sk.vertices().values().any(|v| {
+                    points
+                        .iter()
+                        .any(|&p| p.approx_eq(v.position, tol::POINT_MERGE))
+                });
+                if !touches {
+                    continue;
+                }
+                sketches.insert(s);
+                for v in sk.vertices().values() {
+                    if !points
+                        .iter()
+                        .any(|&p| p.approx_eq(v.position, tol::POINT_MERGE))
+                    {
+                        points.push(v.position);
+                    }
+                }
+                grew = true;
+            }
+            if !grew {
+                break;
+            }
+        }
+        let mut out = seeds.to_vec();
+        let mut seen: BTreeSet<SegKey> = seeds.iter().map(|&(_, a, b)| seg_key(a, b)).collect();
+        for s in sketches {
+            let Some(sk) = self.sketches.get(s) else {
+                continue;
+            };
+            for e in sk.edges().values() {
+                let (a, b) = (sk.vertices()[e.from].position, sk.vertices()[e.to].position);
+                if seen.insert(seg_key(a, b)) {
+                    out.push((s, a, b));
+                }
+            }
+        }
+        out
+    }
+
     /// The regions of an ordinary candidate plane's `lift` the close pass
     /// writes (step 3 of [`Document::close_faces_through`]): a ring running
-    /// along one of `through` and holding a foreign edge, over no object's
-    /// face on the plane (either facing), and not already a faced region of
-    /// an ordinary free sketch on the plane (either facing). A detached
-    /// plane's are [`Document::detached_regions_to_close`]. Objects and
-    /// sketches are those inside `wall` (D1).
+    /// along one of `through` and holding a foreign edge or a solid's edge,
+    /// over no object's face on the plane (either facing), and not already
+    /// a faced region of an ordinary free sketch on the plane (either
+    /// facing). A detached plane's are
+    /// [`Document::detached_regions_to_close`]. Objects and sketches are
+    /// those inside `wall` (D1).
     fn regions_to_close(
         &self,
         lift: &Lifted,
         through: &[(Point3, Point3)],
         wall: Option<&SessionScope>,
     ) -> BTreeSet<SketchRegionId> {
+        self.ordinary_regions_to_write(lift, &lift.before, Some(through), wall)
+    }
+
+    /// Ordinary regions of `work` (the lift, or a draft's edit of it) that
+    /// no free sketch on the plane already holds as a face: closed with a
+    /// foreign line or a solid's edge, and over no object's face. `through`
+    /// when given keeps only rings that run along one of those edges.
+    fn ordinary_regions_to_write(
+        &self,
+        lift: &Lifted,
+        work: &Sketch,
+        through: Option<&[(Point3, Point3)]>,
+        wall: Option<&SessionScope>,
+    ) -> BTreeSet<SketchRegionId> {
         let plane = lift.plane;
         let frame = lift.frame;
-        let w = &lift.before;
+        let w = work;
         let pos = |v: SketchVertexId| w.vertices()[v].position;
         let solids: Vec<ObjectId> = self
             .drawable_objects_on_plane(plane, frame)
@@ -3896,13 +4037,21 @@ impl Document {
                         .collect::<Vec<_>>()
                 })
                 .collect();
-            let runs_along_e = segs
-                .iter()
-                .any(|&(c, d)| through.iter().any(|&(a, b)| along(c, d, a, b)));
+            let runs_along_e = through.is_none_or(|through| {
+                segs.iter()
+                    .any(|&(c, d)| through.iter().any(|&(a, b)| along(c, d, a, b)))
+            });
             let holds_foreign = segs
                 .iter()
                 .any(|&(c, d)| lift.foreign.iter().any(|f| along(c, d, f.a, f.b)));
-            if !runs_along_e || !holds_foreign {
+            // A solid's boundary edge is fixed on the lift and is not
+            // always a stored topo edge: a face's outer rim is fixed
+            // drawing, not a seam between two faces on the plane.
+            let holds_object = segs.iter().any(|&(c, d)| {
+                lift.fixed.iter().any(|&(a, b)| along(c, d, a, b))
+                    && !lift.foreign.iter().any(|f| along(c, d, f.a, f.b))
+            });
+            if !runs_along_e || !(holds_foreign || holds_object) {
                 continue;
             }
             let Some(sample) = interior_point_of_loops(&outer, &holes, plane.normal()) else {

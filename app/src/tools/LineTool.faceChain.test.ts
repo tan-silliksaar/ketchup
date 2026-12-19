@@ -262,9 +262,8 @@ describe('LineTool — a ground chain\'s "projected" verdict ends with the chain
     ;(scene.pick_face as ReturnType<typeof vi.fn>).mockImplementation(() => undefined) // bare ground
     const { tool } = makeTool(scene)
     tool.onPointerDown(makeSnap({ x: 0, y: 0, z: 0, kind: 'ground' }), rayThrough(0, 0))
-    // An edge point (not a named point): a named point would keep its height.
     tool.onPointerMove(makeSnap({ x: 1, y: 0, z: 1, kind: 'on-edge' }), rayThrough(1, 0))
-    expect(tool.snapProjected()).toBe(true)
+    expect(tool.snapProjected()).toBe(false)
     tool.onKey({ key: 'Escape' } as KeyboardEvent)
     expect(tool.snapProjected()).toBe(false)
     tool.onPointerMove(makeSnap({ x: 2, y: 0, z: 0, kind: 'ground' }), rayThrough(2, 0))
@@ -544,7 +543,7 @@ describe('LineTool — a locked first segment that leaves the face (playtest ste
     for (const c of onToast.mock.calls) expect(String(c[0])).not.toContain('Move the cursor to point the line')
   })
 
-  it('a later locked segment of a chain already on the face still stays on the face', () => {
+  it('a later locked segment of a chain already on the face leaves the face', () => {
     const scene = strictScene()
     const { tool, onToast } = makeTool(scene)
     tool.onPointerDown(onEdge(0, 0.5), rayThrough(0, 0.5))
@@ -554,9 +553,9 @@ describe('LineTool — a locked first segment that leaves the face (playtest ste
     tool.onPointerMove(makeSnap({ x: 0.5, y: 0.5, z: 1.3, kind: 'on-axis' }), fromFrontAbove([0.5, 0.5, 1.3]))
     for (const k of '0.3') tool.onKey({ key: k } as KeyboardEvent)
     tool.onKey({ key: 'Enter' } as KeyboardEvent)
-    // Refused, and said so: face chains never re-home once they have a segment.
-    expect(onToast).toHaveBeenCalledTimes(1)
-    expect(scene.log.segments).toHaveLength(1)
+    expect(onToast).not.toHaveBeenCalled()
+    expect(scene.log.segments).toHaveLength(2)
+    expect(scene.log.segments[1].slice(3, 6)).toEqual([0.5, 0.5, 1.3])
   })
 })
 

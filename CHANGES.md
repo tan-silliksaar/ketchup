@@ -98,6 +98,30 @@ Touched files:
 - `app/src/App.tsx` and `app/src/shop/ShopApp.tsx`
 - `app/src/tools/LineTool.ts` (comment only)
 
+## Drawing: no default lock or projection
+
+Line drawing does not lock to a face, a plane, or an axis unless an arrow
+key (or a held plane) asks for it. A snapped point is that point, including
+a diagonal to an endpoint off the current face. Arrow keys still lock X, Y,
+and Z.
+
+A closed loop that uses a solid’s edge forms a face even when that edge
+bounds a face of the solid on the same plane, so two lines from a box’s
+top corners up to an apex make the wall. The solid itself is left
+untouched. When those faces enclose a space, the solid is made in the same
+step.
+
+If that loop was already drawn and the face never formed, drawing the
+missing side again, or drawing any later line of the same shape, closes
+the face. When the faces then enclose a space against the solid, the
+solid is made in the same step.
+
+Touched files:
+
+- `app/src/tools/LineTool.ts` and its tests
+- `crates/kernel/src/document/draft.rs`
+- `crates/kernel/tests/wire_faces_specs.rs`
+
 ## Icon
 
 Ketchup uses `ketchup.svg` as its mark: a red `#D2232A` wireframe bottle
