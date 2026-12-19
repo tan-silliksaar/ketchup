@@ -1,0 +1,114 @@
+# Ketchup changes from Hew
+
+This file lists every way Ketchup differs from [Hew](https://github.com/hew3d/hew).
+Update it in the same change that alters the fork.
+
+Ketchup is based on Hew `main`. Compare with `git diff main...ketchup`.
+
+## Unchanged on purpose
+
+These stay as in Hew so upstream updates remain mergeable and files stay
+compatible:
+
+- Native document format: `.hew`
+- Internal crate names, including `hew-cli`
+- Environment variables named `HEW_*`
+- Live-protocol method names such as `hew.meta.hello`
+- Source strings and translation catalogs, which still say Hew
+
+## Display name
+
+The running app is named **Ketchup**.
+
+- `app/src/branding.ts` is the display-name source. It rewrites user-facing
+  `Hew` to `Ketchup` and leaves `.hew`, `hew-cli`, and similar identifiers
+  alone.
+- `app/src/i18n/activate.ts` brands each catalog as it loads, so window
+  titles, menus, settings, and other UI copy say Ketchup.
+- `app/index.html` title is `Ketchup`.
+- `app/vite.config.ts` PWA name and short name are `Ketchup` / `Ketchup Beta`.
+- The welcome screen keeps the cube mark and draws the word **Ketchup** as
+  text instead of the outlined Hew wordmark (`app/src/panels/WelcomeScreen.tsx`).
+- Desktop native menus rewrite Hew labels to Ketchup when the JSON is
+  parsed (`shells/tauri/src-tauri/src/menu_labels.rs`). The generated
+  `menu.*.json` files stay as upstream wrote them.
+- `app/src/branding.test.ts` covers the rewrite rules.
+
+## Desktop identity
+
+Ketchup installs beside Hew and does not share Hew’s app identity.
+
+| Hew | Ketchup |
+| --- | --- |
+| Product name `Hew` | `Ketchup` |
+| Bundle id `com.hew3d.Hew` | `app.ketchup.Ketchup` |
+| Window title `Hew` | `Ketchup` |
+| File association `Hew Model` | `Ketchup Model` |
+| Default library `~/Hew Library` | `~/Ketchup Library` |
+
+Touched files:
+
+- `shells/tauri/src-tauri/tauri.conf.json`
+- `shells/tauri/src-tauri/tauri.macos.conf.json`
+- `shells/tauri/src-tauri/src/main.rs`
+- `crates/library/src/dir.rs`
+- `crates/plugin-host/src/store.rs` and `crates/plugin-host/tests/store.rs`
+- Flatpak update commands in `shells/tauri/src-tauri/src/install_channel.rs`
+  and `shells/tauri/src-tauri/src/update_state.rs`
+
+`.hew` remains the file extension. The association name and description
+are the parts that say Ketchup.
+
+## Live session folders
+
+The desktop shell and `hew-cli` look for each other in Ketchup-specific
+runtime folders, so a running Hew session is left alone.
+
+- macOS: `~/Library/Application Support/Ketchup/run`
+- Windows: `%LOCALAPPDATA%\Ketchup\run`
+- Linux fallback: `/tmp/ketchup-run-<uid>`
+- Discovery files live under `.../ketchup/` instead of `.../hew/`
+- macOS launch uses `open -a Ketchup`
+
+Touched files:
+
+- `crates/hew-cli/src/live.rs` and its live tests
+- `shells/tauri/src-tauri/src/live.rs`
+- `shells/tauri/e2e/specs/lifecycle-events.e2e.ts`
+- `shells/tauri/src-tauri/src/live_router.rs` treats `Ketchup` as a
+  placeholder window title, the same way Hew treated `Hew`
+
+## Drawing: same shortcut starts a new gesture
+
+While a draw is under way, pressing that tool’s shortcut again ends the
+current gesture and starts a fresh one, the same as Escape then the
+shortcut. In Hew, Line keeps adding segments until Escape; L is ignored.
+
+This applies to every tool whose shortcut currently dies mid-gesture
+because the tool holds the keyboard (Line, Rectangle, Circle, Polygon,
+Arc, and the other tools that capture keys while a gesture is anchored).
+A typed measurement still owns its keys: digits stay with the entry, and
+a unit letter such as `c` stays with Circle once a length is being typed.
+
+Touched files:
+
+- `app/src/keymap/toolRestart.ts` and `toolRestart.test.ts`
+- `app/src/keymap/dispatch.ts`, `dispatch.test.ts`, and `useKeymap.ts`
+- `app/src/viewport/Viewport.tsx`
+- `app/src/App.tsx` and `app/src/shop/ShopApp.tsx`
+- `app/src/tools/LineTool.ts` (comment only)
+
+## Updates
+
+The official Hew updater endpoint is cleared in
+`shells/tauri/src-tauri/tauri.conf.json`. A Ketchup build will not install
+a Hew release over itself.
+
+## Fork maintenance files
+
+These files exist only in Ketchup:
+
+- `KETCHUP.md` — remotes, branches, and how to take a Hew update
+- `CHANGES.md` — this inventory
+- `scripts/update-from-hew.sh` — fetch Hew into `main` and rebase `ketchup`
+- `.cursor/rules/ketchup-changes.mdc` — keep this file current

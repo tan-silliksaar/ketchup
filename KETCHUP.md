@@ -40,17 +40,13 @@ git rebase main
 
 ## What this fork changes
 
-- Display name: window titles, welcome screen, menus, and UI copy say
-  Ketchup. Catalogs still contain Hew; the app rewrites the name at load
-  (`app/src/branding.ts`).
-- Desktop identity: product name `Ketchup`, bundle id `app.ketchup.Ketchup`,
-  library folder `~/Ketchup Library`.
-- Updates: the official Hew updater endpoint is cleared so this build
-  cannot install a Hew release over itself.
+The full inventory is in [CHANGES.md](CHANGES.md). Keep that file current
+whenever Ketchup changes.
 
 ## Add another local change
 
 1. Work on `ketchup`.
-2. Commit the change.
-3. Next Hew update: run `scripts/update-from-hew.sh` and resolve conflicts
+2. Describe the change in `CHANGES.md`.
+3. Commit the change.
+4. Next Hew update: run `scripts/update-from-hew.sh` and resolve conflicts
    only in the files ketchup actually changed.

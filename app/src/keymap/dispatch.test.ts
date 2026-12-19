@@ -61,6 +61,36 @@ describe('resolveKeydown', () => {
     expect(resolveKeydown(ev({ key: 'z', code: 'KeyZ', ctrlKey: true }), typing)).toEqual({ kind: 'run', id: 'undo' })
   })
 
+  it('restarts the active tool on its own shortcut even while the tool holds the keyboard', () => {
+    const drawing = ctx({
+      toolCapturesKey: () => true,
+      activeToolName: () => 'Line',
+      toolHasTypedEntry: () => false,
+    })
+    expect(resolveKeydown(ev({ key: 'l', code: 'KeyL' }), drawing)).toEqual({ kind: 'run', id: 'tool-line' })
+    expect(resolveKeydown(ev({ key: 'r', code: 'KeyR' }), drawing)).toEqual({ kind: 'ignore' })
+  })
+
+  it('keeps a unit letter with a typed measurement, and still restarts on a letter the entry does not use', () => {
+    const typingCircle = ctx({
+      toolCapturesKey: () => true,
+      activeToolName: () => 'Circle',
+      toolHasTypedEntry: () => true,
+    })
+    expect(resolveKeydown(ev({ key: 'c', code: 'KeyC' }), typingCircle)).toEqual({ kind: 'ignore' })
+    const typingLine = ctx({
+      toolCapturesKey: () => true,
+      activeToolName: () => 'Line',
+      toolHasTypedEntry: () => true,
+    })
+    expect(resolveKeydown(ev({ key: 'l', code: 'KeyL' }), typingLine)).toEqual({ kind: 'run', id: 'tool-line' })
+    expect(resolveKeydown(ev({ key: '2', code: 'Digit2' }), ctx({
+      toolCapturesKey: () => true,
+      activeToolName: () => 'Rectangle',
+      toolHasTypedEntry: () => false,
+    }))).toEqual({ kind: 'ignore' })
+  })
+
   it('keeps bare keys out while a dialog owns the keyboard', () => {
     const dialog = ctx({ dialogOpen: () => true })
     expect(resolveKeydown(ev({ key: 'r', code: 'KeyR' }), dialog)).toEqual({ kind: 'ignore' })

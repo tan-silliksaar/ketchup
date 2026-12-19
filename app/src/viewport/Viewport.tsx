@@ -23,6 +23,7 @@ import { plural, t } from '@lingui/core/macro'
 import { isComposingKey } from '../input/keyboard'
 import { chordFromEvent, chordToString } from '../keymap/chord'
 import { commandForChord } from '../keymap/keymap'
+import { sameToolShortcutRestarts, toolHasTypedEntry } from '../keymap/toolRestart'
 import { isTextFieldFocused } from '../clipboard/textFieldPaste'
 import { shownAnnotationIds } from './shownAnnotations'
 import { guideSpanOf } from './guideWindow'
@@ -989,6 +990,12 @@ export interface ViewportApi {
    * — Move's armed array window owns its buffer keys but never Space.
    */
   isCapturingInput: (key?: string) => boolean
+  /**
+   * True while the active tool (or the host / FOV buffer) holds a typed
+   * measurement, so the keymap can keep a unit letter with that entry
+   * instead of restarting the tool.
+   */
+  hasTypedEntry?: () => boolean
   /**
    * The document changed: tell the active tool, which ends a post-commit
    * retype window that another write made stale (lost-actions D37 b). The
@@ -8587,6 +8594,11 @@ export default function Viewport({
         }
         return 'capturingInput' in t && (t as { capturingInput(): boolean }).capturingInput()
       }
+      const hasTypedEntry = (): boolean => {
+        if (fovEntryBuffer !== null) return true
+        if (hostBuffer !== '') return true
+        return toolHasTypedEntry(toolController.activeTool)
+      }
       // 3D Text (docs/design/3d-text.md): the dialog resolves parameters and
       // lays out the glyph run app-side, then hands the result here to arm
       // a one-shot TextPlaceTool — mirrors `makeFollowMeTool`'s group/face
@@ -8729,6 +8741,7 @@ export default function Viewport({
         return isolation === null ? null : [...isolation.targets]
       }, collectAnnotationDrawing: () => sceneRenderer.collectAnnotationDrawing(), worldToScreen: worldToScreenPx, getDrawPlaneCue: () => drawPlaneCueLayer.current, getFaceCue: () => faceCueLayer.current, getDrawPlaneState, pipClick, pipEnabled, pipWillRelease, subscribeDrawPlaneState, getHoverHighlight: () => sceneRenderer.getHoverHighlight(), rayAtCanvasPoint, frameCount: () => renderScheduler.frameCount, getCamera, getCameraState, applyCameraState, tweenCameraState, cancelCameraTween, setSectionPlane, setHomeFraming, goHomeView, setHidden, selectAll, invertSelection, setAxesVisible, setPartAxesVisible, getPartAxesInfo, setGridVisible, setViewStyle, getBackdropInfo, setRenderMode, getRenderMode: () => sceneRenderer.getRenderMode(), setGuidesVisible, setTangentEdgesVisible, getTangentEdgeInfo: () => sceneRenderer.getTangentEdgeInfo(), deleteAllGuides, resetAxes, commitAnnotationEditorText, cancelAnnotationEditor, getAnnotationLabel, getInstanceRenderedInherited: (id: bigint) => sceneRenderer.debugInstanceInherited(id), getAnnotationTextWorldPosition, toggleSectionActive, getSectionState, getSectionRenderInfo, exportGlb, exportStl, export3mf, exportUsdz, toggleProjection, getProjection: () => rig.projection, setFov, armTextPlacement, armLibraryPlacement, armImagePlacement, clearSnapHold: () => snapService.clearHold(), setFlyLatched, toggleFlyLatched: () => setFlyLatched(!flyLatched), getFlyState: () => ({ ...flyState }) }
       apiRefRef.current.current.getCageOverlayInfo = () => sceneRenderer.getCageOverlayInfo()
+      apiRefRef.current.current.hasTypedEntry = hasTypedEntry
     }
 
     // ------------------------------------------------------------------ tool factories (Viewport-local tools)
@@ -12494,7 +12507,18 @@ export default function Viewport({
           ? (activeTool as { capturesKey(key: string): boolean }).capturesKey(ev.key)
           : 'capturingInput' in activeTool &&
             (activeTool as { capturingInput(): boolean }).capturingInput()
-        if (captures) {
+        // The active tool's own shortcut restarts it even mid-gesture
+        // (keymap `sameToolShortcutRestarts`): do not feed that key to the
+        // tool; the dispatcher runs the restart.
+        const chord = chordFromEvent(ev, isMac)
+        const command = chord === null ? undefined : commandForChord(chordToString(chord))
+        const restarts = sameToolShortcutRestarts({
+          commandId: command,
+          activeToolName: toolController.activeToolName,
+          key: ev.key,
+          typedEntryOpen: fovEntryBuffer !== null || hostBuffer !== '' || toolHasTypedEntry(activeTool),
+        })
+        if (captures && !restarts) {
           activeTool.onKey(ev)
           ev.preventDefault()
           scheduleRender()

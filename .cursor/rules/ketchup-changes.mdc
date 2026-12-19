@@ -1,0 +1,18 @@
+---
+description: Record every Ketchup-vs-Hew change in CHANGES.md
+alwaysApply: true
+---
+
+# Keep CHANGES.md current
+
+`CHANGES.md` is the inventory of every way Ketchup differs from Hew.
+
+Whenever a requested change adds, removes, or alters a fork difference:
+
+1. Update `CHANGES.md` in the same change.
+2. Describe the user-visible or behavioral difference, and name the files
+   that carry it.
+3. If a difference is reverted, remove or rewrite that entry so the file
+   still matches `git diff main...ketchup`.
+
+Do not leave `CHANGES.md` stale after a Ketchup change.

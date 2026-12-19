@@ -19,6 +19,10 @@ export interface KeymapDispatchOptions {
   /** Read on every keydown: the active tool claims `key` for its typed
    *  measurement. */
   toolCapturesKey?: (key: string) => boolean
+  /** Read on every keydown: the tool that is active now. */
+  activeToolName?: () => string | undefined
+  /** Read on every keydown: a typed measurement is in the tool's buffer. */
+  toolHasTypedEntry?: () => boolean
   /** A plugin command holds the document; read on every keydown. Defaults
    *  to the busy store. */
   busyNow?: () => boolean
@@ -42,6 +46,8 @@ export function dispatchContext(o: KeymapDispatchOptions): DispatchContext {
     nativeMenu: o.nativeMenu,
     welcomeOpen: o.welcomeOpen?.() ?? false,
     toolCapturesKey: (key) => o.toolCapturesKey?.(key) ?? false,
+    activeToolName: () => o.activeToolName?.(),
+    toolHasTypedEntry: () => o.toolHasTypedEntry?.() ?? false,
     dialogOpen: dialogOwnsKeyboard,
     commandForChord,
     nativeChord,

@@ -2135,9 +2135,10 @@ export class LineTool implements Tool {
 
   /**
    * A new/loaded document replaced the Scene, so reset to idle. The Viewport calls this from `notifyLoaded`.
-   * Re-pressing the Line shortcut while Line is already active does NOT
-   * recreate the tool, so this hook — not tool re-instantiation — is what
-   * clears the stale handles.
+   * Re-pressing the Line shortcut while Line is already active recreates
+   * the tool (`toolActivationSeq`), which cancels an open chain the way
+   * Escape does. This hook still clears stale handles when the Scene itself
+   * is replaced.
    */
   onDocumentReset(): void {
     this._dropHeld()

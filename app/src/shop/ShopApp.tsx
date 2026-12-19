@@ -697,6 +697,8 @@ export function ShopApp() {
     },
     allow: (id) => SHOP_TOOL_BY_COMMAND[id] !== undefined,
     toolCapturesKey: (key) => viewportApi.current?.isCapturingInput?.(key) ?? false,
+    activeToolName: () => activeTool,
+    toolHasTypedEntry: () => viewportApi.current?.hasTypedEntry?.() ?? false,
   })
   const handleInternalToolChange = useCallback((name: string) => {
     // Defense-in-depth allowlist (see `SHOP_TOOL_NAMES`'s own doc comment) —

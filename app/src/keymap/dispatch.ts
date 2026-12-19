@@ -17,7 +17,8 @@
  * 5. A chord with no Cmd/Ctrl/Option — a bare or shifted key — stays out of
  *    the commands while an open dialog owns the keyboard, or while the active
  *    tool is typing a measurement ("1cm", "5' 2-1/4\"": letters are unit
- *    suffixes there, digits are the value).
+ *    suffixes there, digits are the value). The active tool's own shortcut
+ *    still restarts that tool, unless the key is part of the typed entry.
  * 6. On the macOS desktop a chord the native menu carries is left to it
  *    (`nativeMenu.ts`), unless a plugin command holds the document and the
  *    command is blocked (`busy/commandClass.ts`).
@@ -26,6 +27,7 @@
 import { isComposingKey } from '../input/keyboard'
 import { chordFromEvent, chordToString, hasCommandModifier } from './chord'
 import { JS_FIRST } from './nativeMenu'
+import { sameToolShortcutRestarts } from './toolRestart'
 
 export interface DispatchContext {
   isMac: boolean
@@ -34,6 +36,10 @@ export interface DispatchContext {
   welcomeOpen: boolean
   /** The active tool claims this key for its typed measurement. */
   toolCapturesKey: (key: string) => boolean
+  /** The tool that is active now, so its own shortcut can restart it. */
+  activeToolName?: () => string | undefined
+  /** A typed measurement is in the active tool's buffer. */
+  toolHasTypedEntry?: () => boolean
   /** A dialog that owns the keyboard is open. */
   dialogOpen: () => boolean
   commandForChord: (chord: string) => string | undefined
@@ -75,12 +81,22 @@ export function resolveKeydown(ev: KeydownFields, ctx: DispatchContext): Resolut
   }
   if (typing) return { kind: 'ignore' }
 
-  if (!commandChord && (ctx.dialogOpen() || ctx.toolCapturesKey(ev.key))) {
-    return backspace ? { kind: 'swallow' } : { kind: 'ignore' }
-  }
-
   const text = chordToString(chord)
   const id = ctx.commandForChord(text)
+
+  if (!commandChord && ctx.dialogOpen()) {
+    return backspace ? { kind: 'swallow' } : { kind: 'ignore' }
+  }
+  if (!commandChord && ctx.toolCapturesKey(ev.key)) {
+    const restart = sameToolShortcutRestarts({
+      commandId: id,
+      activeToolName: ctx.activeToolName?.(),
+      key: ev.key,
+      typedEntryOpen: ctx.toolHasTypedEntry?.() ?? false,
+    })
+    if (!restart) return backspace ? { kind: 'swallow' } : { kind: 'ignore' }
+  }
+
   if (id === undefined) return backspace ? { kind: 'swallow' } : { kind: 'ignore' }
 
   // The native item carries exactly this chord: let the menu fire it. A
