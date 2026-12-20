@@ -23,7 +23,7 @@ import { plural, t } from '@lingui/core/macro'
 import { isComposingKey } from '../input/keyboard'
 import { chordFromEvent, chordToString } from '../keymap/chord'
 import { commandForChord } from '../keymap/keymap'
-import { sameToolShortcutRestarts, toolHasTypedEntry } from '../keymap/toolRestart'
+import { capturingToolYieldsToShortcut, toolHasTypedEntry } from '../keymap/toolRestart'
 import { isTextFieldFocused } from '../clipboard/textFieldPaste'
 import { shownAnnotationIds } from './shownAnnotations'
 import { guideSpanOf } from './guideWindow'
@@ -8841,6 +8841,18 @@ export default function Viewport({
       if (active !== null) active.reg.dispose?.(active.tool)
     }
 
+    /** Cancel and dispose a tool parked for Orbit, Pan, or Zoom. */
+    function discardSuspendedRegisteredTool(): void {
+      const suspended = toolController.suspendedTool
+      if (suspended === null) return
+      const reg = registrationOfTool.get(suspended)
+      reg?.dispose?.(suspended)
+      toolController.discardSuspended()
+    }
+
+    // oxlint-disable-next-line lingui/no-unlocalized-strings -- tool names are identifiers
+    const VIEW_BORROW_TOOLS = new Set(['Orbit', 'Pan', 'Zoom'])
+
     function makePaintTool(): PaintTool {
       const tool = new PaintTool(
         wasmScene,
@@ -9615,9 +9627,22 @@ export default function Viewport({
       multiClick.reset()
       // A Smooth object shows its cage whenever a tool other than Select is active.
       sceneRenderer.setCageOverlay(toolName !== 'Select')
-      // The outgoing tool (if registered) releases what it holds.
-      disposeActiveRegisteredTool()
-      switch (toolName) {
+      const resumeSuspended = toolController.suspendedTool?.name === toolName
+      const borrowingView = VIEW_BORROW_TOOLS.has(toolName)
+      const keepParked = borrowingView && (
+        toolController.suspendedTool !== null || toolController.activeToolName !== 'Select'
+      )
+      if (resumeSuspended) {
+        cameraModeRef.current = false
+        controls.mouseButtons.LEFT = null
+        toolController.resumeIfSuspended(toolName)
+        reResolveAtHeldPointer()
+      } else {
+        if (!keepParked) {
+          discardSuspendedRegisteredTool()
+          disposeActiveRegisteredTool()
+        }
+        switch (toolName) {
         case 'Paint': {
           cameraModeRef.current = false
           controls.mouseButtons.LEFT = null
@@ -9712,17 +9737,17 @@ export default function Viewport({
         case 'Orbit':
           cameraModeRef.current = true
           controls.mouseButtons.LEFT = THREE.MOUSE.ROTATE
-          toolController.resetToSelect()
+          if (!toolController.parkForView()) toolController.resetToSelect()
           break
         case 'Pan':
           cameraModeRef.current = true
           controls.mouseButtons.LEFT = THREE.MOUSE.PAN
-          toolController.resetToSelect()
+          if (!toolController.parkForView()) toolController.resetToSelect()
           break
         case 'Zoom':
           cameraModeRef.current = true
           controls.mouseButtons.LEFT = THREE.MOUSE.DOLLY
-          toolController.resetToSelect()
+          if (!toolController.parkForView()) toolController.resetToSelect()
           break
         case 'Zoom Window':
           // NOT cameraModeRef — this mode owns left-drag itself (a one-shot
@@ -9739,6 +9764,7 @@ export default function Viewport({
           controls.mouseButtons.LEFT = null
           // Registered tools (tools/registrations/) are built from the table.
           if (!activateRegisteredTool(toolName)) toolController.resetToSelect()
+        }
       }
       // Reflect the REQUESTED tool name immediately so the status bar doesn't
       // lag until the next pointer-move. Camera tools (Orbit/Pan/Zoom) call
@@ -12507,18 +12533,19 @@ export default function Viewport({
           ? (activeTool as { capturesKey(key: string): boolean }).capturesKey(ev.key)
           : 'capturingInput' in activeTool &&
             (activeTool as { capturingInput(): boolean }).capturingInput()
-        // The active tool's own shortcut restarts it even mid-gesture
-        // (keymap `sameToolShortcutRestarts`): do not feed that key to the
-        // tool; the dispatcher runs the restart.
+        // The active tool's own shortcut restarts it even mid-gesture, and
+        // another tool's shortcut switches (keymap
+        // `capturingToolYieldsToShortcut`): do not feed that key to the
+        // tool; the dispatcher runs the command.
         const chord = chordFromEvent(ev, isMac)
         const command = chord === null ? undefined : commandForChord(chordToString(chord))
-        const restarts = sameToolShortcutRestarts({
+        const yields = capturingToolYieldsToShortcut({
           commandId: command,
           activeToolName: toolController.activeToolName,
           key: ev.key,
           typedEntryOpen: fovEntryBuffer !== null || hostBuffer !== '' || toolHasTypedEntry(activeTool),
         })
-        if (captures && !restarts) {
+        if (captures && !yields) {
           activeTool.onKey(ev)
           ev.preventDefault()
           scheduleRender()

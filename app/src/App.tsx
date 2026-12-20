@@ -9266,8 +9266,9 @@ export default function App() {
     run: (id) => {
       // A tool's key restarts the tool even when it is already active
       // (SketchUp's habit): it drops a sticky idle plane lock or a half-made
-      // gesture. A tool mid-measurement keeps the letters that entry needs
-      // (`sameToolShortcutRestarts`), so this never cuts a typed value short.
+      // gesture. Another tool's key switches even mid-gesture. A tool
+      // mid-measurement keeps the letters that entry needs
+      // (`capturingToolYieldsToShortcut`), so this never cuts a typed value short.
       if (isToolAction(id) && !busyBlocks(id, heldNow())) setToolActivationSeq((s) => s + 1)
       menuActionRef.current(id)
     },

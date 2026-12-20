@@ -254,6 +254,9 @@ export interface Tool {
   onKey(ev: KeyboardEvent): void
   /** Full reset — clear all preview / ephemeral state */
   cancel(): void
+  /** Hide the live preview while a view tool borrows the camera. The
+   *  gesture itself stays, so the tool can resume afterwards. */
+  park?(): void
   /** Human-readable name shown in the status bar */
   readonly name: string
 

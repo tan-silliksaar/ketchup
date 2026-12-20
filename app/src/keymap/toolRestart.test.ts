@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { sameToolShortcutRestarts, toolHasTypedEntry } from './toolRestart'
+import { capturingToolYieldsToShortcut, sameToolShortcutRestarts, toolHasTypedEntry } from './toolRestart'
 
 describe('sameToolShortcutRestarts', () => {
   it('restarts Line on L while that tool is active', () => {
@@ -51,6 +51,41 @@ describe('sameToolShortcutRestarts', () => {
       key: 'l',
       typedEntryOpen: true,
     })).toBe(true)
+  })
+})
+
+describe('capturingToolYieldsToShortcut', () => {
+  it('lets another tool shortcut through while Line holds the keyboard', () => {
+    expect(capturingToolYieldsToShortcut({
+      commandId: 'tool-circle',
+      activeToolName: 'Line',
+      key: 'c',
+      typedEntryOpen: false,
+    })).toBe(true)
+    expect(capturingToolYieldsToShortcut({
+      commandId: 'tool-orbit',
+      activeToolName: 'Line',
+      key: 'o',
+      typedEntryOpen: false,
+    })).toBe(true)
+  })
+
+  it('keeps a digit with a measurement instead of switching tools', () => {
+    expect(capturingToolYieldsToShortcut({
+      commandId: 'tool-rectangle',
+      activeToolName: 'Line',
+      key: '2',
+      typedEntryOpen: false,
+    })).toBe(false)
+  })
+
+  it('keeps C with a typed Circle length', () => {
+    expect(capturingToolYieldsToShortcut({
+      commandId: 'tool-circle',
+      activeToolName: 'Circle',
+      key: 'c',
+      typedEntryOpen: true,
+    })).toBe(false)
   })
 })
 

@@ -1639,6 +1639,10 @@ export class CircleTool implements Tool {
     return this.sep.on || faceDrawsDetached(this.wasmScene, object)
   }
 
+  park(): void {
+    this._clearPreview()
+  }
+
   private _clearPreview(): void {
     this.preview.traverse((child) => {
       disposeFatSegments(child)

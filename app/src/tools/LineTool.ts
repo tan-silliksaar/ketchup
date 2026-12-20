@@ -2944,6 +2944,11 @@ export class LineTool implements Tool {
     }
   }
 
+  /** Hide the rubber band while Orbit or Pan borrows the camera. */
+  park(): void {
+    this._clearPreview()
+  }
+
   private _clearPreview(): void {
     this.endOn.hide(this.preview)
     this.preview.traverse((child) => {

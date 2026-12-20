@@ -93,13 +93,23 @@ Arc, and the other tools that capture keys while a gesture is anchored).
 A typed measurement still owns its keys: digits stay with the entry, and
 a unit letter such as `c` stays with Circle once a length is being typed.
 
+Another tool’s shortcut also works mid-gesture: Line then C starts Circle
+without Escape first. Orbit (`O`), Pan (`H`), and Zoom (`Z`) borrow the
+view without cancelling the unfinished drawing. Pressing that drawing
+tool’s shortcut again, or choosing it from the rail, returns to the same
+gesture. Choosing Select or a different model tool drops the parked
+gesture.
+
 Touched files:
 
 - `app/src/keymap/toolRestart.ts` and `toolRestart.test.ts`
 - `app/src/keymap/dispatch.ts`, `dispatch.test.ts`, and `useKeymap.ts`
 - `app/src/viewport/Viewport.tsx`
 - `app/src/App.tsx` and `app/src/shop/ShopApp.tsx`
-- `app/src/tools/LineTool.ts` (comment only)
+- `app/src/tools/ToolController.ts` and `ToolController.test.ts`
+- `app/src/tools/types.ts`
+- `app/src/tools/LineTool.ts`, `RectangleTool.ts`, `CircleTool.ts`,
+  `PolygonTool.ts`, and `ArcTool.ts`
 
 ## Drawing: no default lock or projection
 

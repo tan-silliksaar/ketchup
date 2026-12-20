@@ -18,7 +18,8 @@
  *    the commands while an open dialog owns the keyboard, or while the active
  *    tool is typing a measurement ("1cm", "5' 2-1/4\"": letters are unit
  *    suffixes there, digits are the value). The active tool's own shortcut
- *    still restarts that tool, unless the key is part of the typed entry.
+ *    still restarts that tool, and another tool's shortcut still switches,
+ *    unless the key is part of the typed entry.
  * 6. On the macOS desktop a chord the native menu carries is left to it
  *    (`nativeMenu.ts`), unless a plugin command holds the document and the
  *    command is blocked (`busy/commandClass.ts`).
@@ -27,7 +28,7 @@
 import { isComposingKey } from '../input/keyboard'
 import { chordFromEvent, chordToString, hasCommandModifier } from './chord'
 import { JS_FIRST } from './nativeMenu'
-import { sameToolShortcutRestarts } from './toolRestart'
+import { capturingToolYieldsToShortcut } from './toolRestart'
 
 export interface DispatchContext {
   isMac: boolean
@@ -88,13 +89,13 @@ export function resolveKeydown(ev: KeydownFields, ctx: DispatchContext): Resolut
     return backspace ? { kind: 'swallow' } : { kind: 'ignore' }
   }
   if (!commandChord && ctx.toolCapturesKey(ev.key)) {
-    const restart = sameToolShortcutRestarts({
+    const yields = capturingToolYieldsToShortcut({
       commandId: id,
       activeToolName: ctx.activeToolName?.(),
       key: ev.key,
       typedEntryOpen: ctx.toolHasTypedEntry?.() ?? false,
     })
-    if (!restart) return backspace ? { kind: 'swallow' } : { kind: 'ignore' }
+    if (!yields) return backspace ? { kind: 'swallow' } : { kind: 'ignore' }
   }
 
   if (id === undefined) return backspace ? { kind: 'swallow' } : { kind: 'ignore' }

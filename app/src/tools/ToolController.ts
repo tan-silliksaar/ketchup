@@ -16,6 +16,8 @@ export type ToolChangeListener = (toolName: string) => void
 
 export class ToolController {
   private _activeTool: Tool
+  /** The model tool parked while Orbit, Pan, or Zoom borrows the camera. */
+  private _suspended: Tool | null = null
   private _listeners: ToolChangeListener[] = []
   private _wasmScene: WasmScene
   private _onSelect: OnSelect
@@ -35,7 +37,12 @@ export class ToolController {
     return this._activeTool.name
   }
 
+  get suspendedTool(): Tool | null {
+    return this._suspended
+  }
+
   setTool(tool: Tool): void {
+    this.discardSuspended()
     this._activeTool.cancel()
     this._activeTool = tool
     // Let a tool draw its at-rest overlay AFTER the outgoing tool's cancel()
@@ -51,6 +58,46 @@ export class ToolController {
 
   resetToSelect(): void {
     this.setTool(new SelectTool(this._wasmScene, this._onSelect))
+  }
+
+  /** Park the current model tool without cancelling it, and put Select
+   *  under the camera. Returns false when there is nothing to park. */
+  parkForView(): boolean {
+    if (this._suspended !== null) {
+      if (this._activeTool.name !== 'Select') {
+        this._activeTool.cancel()
+        this._activeTool = new SelectTool(this._wasmScene, this._onSelect)
+        this._notifyListeners()
+      }
+      return true
+    }
+    if (this._activeTool.name === 'Select') return false
+    this._suspended = this._activeTool
+    this._suspended.park?.()
+    this._activeTool = new SelectTool(this._wasmScene, this._onSelect)
+    this._notifyListeners()
+    return true
+  }
+
+  /** Restore the parked tool when `name` is that tool. */
+  resumeIfSuspended(name: string): boolean {
+    if (this._suspended === null || this._suspended.name !== name) return false
+    const tool = this._suspended
+    this._suspended = null
+    this._activeTool.cancel()
+    this._activeTool = tool
+    if ('activate' in tool && typeof (tool as { activate?: unknown }).activate === 'function') {
+      (tool as { activate(): void }).activate()
+    }
+    this._notifyListeners()
+    return true
+  }
+
+  /** Drop a parked tool, cancelling its unfinished gesture. */
+  discardSuspended(): void {
+    if (this._suspended === null) return
+    this._suspended.cancel()
+    this._suspended = null
   }
 
   onToolChange(listener: ToolChangeListener): () => void {

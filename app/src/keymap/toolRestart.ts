@@ -1,8 +1,10 @@
 /**
- * Same-key tool restart: pressing the active tool's shortcut again starts
- * that tool over, even mid-gesture (Esc then the same key). Drawing tools
- * keep the whole keyboard while a chain or shape is anchored, so the
- * shortcut would otherwise never reach the keymap.
+ * Mid-gesture tool shortcuts: pressing the active tool's shortcut again
+ * starts that tool over (Esc then the same key), and another tool's
+ * shortcut switches to that tool. Drawing tools keep the whole keyboard
+ * while a chain or shape is anchored, so those shortcuts would otherwise
+ * never reach the keymap. Orbit, Pan, and Zoom borrow the view without
+ * cancelling the parked drawing; that tool's shortcut then resumes it.
  *
  * A typed measurement still owns its keys: a digit always starts or
  * continues the entry, and once something is in the buffer a unit letter
@@ -37,6 +39,25 @@ export function sameToolShortcutRestarts(opts: {
   if (opts.commandId === undefined || opts.activeToolName === undefined) return false
   const action = toolActionFor(opts.commandId)
   if (action === undefined || action.tool !== opts.activeToolName) return false
+  if (shortcutStartsMeasurement(opts.key)) return false
+  if (opts.typedEntryOpen && shortcutContinuesMeasurement(opts.key)) return false
+  return true
+}
+
+/** True when a capturing tool should let `key` reach the keymap: its own
+ *  shortcut (restart), or another tool's shortcut (switch). Digits stay
+ *  with a measurement, and so does a unit letter once typing has begun. */
+export function capturingToolYieldsToShortcut(opts: {
+  commandId: string | undefined
+  activeToolName: string | undefined
+  key: string
+  typedEntryOpen: boolean
+}): boolean {
+  if (sameToolShortcutRestarts(opts)) return true
+  if (opts.commandId === undefined) return false
+  const action = toolActionFor(opts.commandId)
+  if (action === undefined) return false
+  if (opts.activeToolName !== undefined && action.tool === opts.activeToolName) return false
   if (shortcutStartsMeasurement(opts.key)) return false
   if (opts.typedEntryOpen && shortcutContinuesMeasurement(opts.key)) return false
   return true

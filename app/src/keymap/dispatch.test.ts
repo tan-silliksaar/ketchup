@@ -54,11 +54,16 @@ describe('resolveKeydown', () => {
     expect(resolveKeydown(ev({ key: 'Backspace', code: 'Backspace', target: { tagName: 'DIV', isContentEditable: true } }), ctx())).toEqual({ kind: 'ignore' })
   })
 
-  it('keeps bare keys out while a tool types a measurement, but not Cmd/Ctrl chords', () => {
-    const typing = ctx({ toolCapturesKey: () => true })
-    expect(resolveKeydown(ev({ key: 'm', code: 'KeyM' }), typing)).toEqual({ kind: 'ignore' })
-    expect(resolveKeydown(ev({ key: '4', code: 'Digit4' }), typing)).toEqual({ kind: 'ignore' })
-    expect(resolveKeydown(ev({ key: 'z', code: 'KeyZ', ctrlKey: true }), typing)).toEqual({ kind: 'run', id: 'undo' })
+  it('keeps unbound keys and measurement digits out while a tool holds the keyboard, but not other tool shortcuts or Cmd/Ctrl chords', () => {
+    const drawing = ctx({
+      toolCapturesKey: () => true,
+      activeToolName: () => 'Line',
+      toolHasTypedEntry: () => false,
+    })
+    expect(resolveKeydown(ev({ key: 'k', code: 'KeyK' }), drawing)).toEqual({ kind: 'ignore' })
+    expect(resolveKeydown(ev({ key: '4', code: 'Digit4' }), drawing)).toEqual({ kind: 'ignore' })
+    expect(resolveKeydown(ev({ key: 'm', code: 'KeyM' }), drawing)).toEqual({ kind: 'run', id: 'tool-move' })
+    expect(resolveKeydown(ev({ key: 'z', code: 'KeyZ', ctrlKey: true }), drawing)).toEqual({ kind: 'run', id: 'undo' })
   })
 
   it('restarts the active tool on its own shortcut even while the tool holds the keyboard', () => {
@@ -68,7 +73,10 @@ describe('resolveKeydown', () => {
       toolHasTypedEntry: () => false,
     })
     expect(resolveKeydown(ev({ key: 'l', code: 'KeyL' }), drawing)).toEqual({ kind: 'run', id: 'tool-line' })
-    expect(resolveKeydown(ev({ key: 'r', code: 'KeyR' }), drawing)).toEqual({ kind: 'ignore' })
+    expect(resolveKeydown(ev({ key: 'r', code: 'KeyR' }), drawing)).toEqual({ kind: 'run', id: 'tool-rectangle' })
+    expect(resolveKeydown(ev({ key: 'c', code: 'KeyC' }), drawing)).toEqual({ kind: 'run', id: 'tool-circle' })
+    expect(resolveKeydown(ev({ key: 'o', code: 'KeyO' }), drawing)).toEqual({ kind: 'run', id: 'tool-orbit' })
+    expect(resolveKeydown(ev({ key: 'h', code: 'KeyH' }), drawing)).toEqual({ kind: 'run', id: 'tool-pan' })
   })
 
   it('keeps a unit letter with a typed measurement, and still restarts on a letter the entry does not use', () => {

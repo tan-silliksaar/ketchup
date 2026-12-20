@@ -48,3 +48,52 @@ describe('ToolController.setTool activation ordering', () => {
     expect(calls).toEqual(['A.cancel']) // no activate; just the outgoing cancel
   })
 })
+
+describe('ToolController view borrow', () => {
+  const wasmScene = {} as never
+  const onSelect = vi.fn()
+
+  it('parks a drawing tool without cancelling it, then resumes the same instance', () => {
+    const calls: string[] = []
+    const controller = new ToolController(wasmScene, onSelect)
+    const line = makeStubTool('Line', calls, true)
+    line.park = () => calls.push('Line.park')
+    controller.setTool(line)
+    calls.length = 0
+
+    expect(controller.parkForView()).toBe(true)
+    expect(controller.activeToolName).toBe('Select')
+    expect(controller.suspendedTool).toBe(line)
+    expect(calls).toEqual(['Line.park'])
+
+    expect(controller.resumeIfSuspended('Line')).toBe(true)
+    expect(controller.activeTool).toBe(line)
+    expect(controller.suspendedTool).toBeNull()
+    expect(calls).toEqual(['Line.park', 'Line.activate'])
+  })
+
+  it('discards a parked tool when another model tool takes over', () => {
+    const calls: string[] = []
+    const controller = new ToolController(wasmScene, onSelect)
+    const line = makeStubTool('Line', calls, false)
+    controller.setTool(line)
+    controller.parkForView()
+    calls.length = 0
+
+    controller.setTool(makeStubTool('Circle', calls, false))
+    expect(controller.suspendedTool).toBeNull()
+    expect(calls).toEqual(['Line.cancel'])
+    expect(controller.activeToolName).toBe('Circle')
+  })
+
+  it('keeps the parked tool when the view tool changes', () => {
+    const calls: string[] = []
+    const controller = new ToolController(wasmScene, onSelect)
+    const line = makeStubTool('Line', calls, false)
+    controller.setTool(line)
+    controller.parkForView()
+    expect(controller.parkForView()).toBe(true)
+    expect(controller.suspendedTool).toBe(line)
+    expect(controller.activeToolName).toBe('Select')
+  })
+})
