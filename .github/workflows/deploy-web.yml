@@ -47,6 +47,7 @@ jobs:
           unset HEW_PREVIEW
           scripts/wasm-flavors.sh build production web
           scripts/wasm-flavors.sh build-viewer
+          scripts/wasm-flavors.sh build-viewer-skp
           scripts/wasm-flavors.sh use production
 
       - name: Optimized kernel fits the precache ceiling (18 MiB)

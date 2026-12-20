@@ -296,7 +296,9 @@ and uploads `shells/web/dist` to Bunny Storage at
 `https://storage.bunnycdn.com/ketchup`. The workflow reads the storage
 zone password from the GitHub secret `BUNNY_KEY`. `main` stays the Hew
 mirror and is not deployed. When no `v*` release tag is reachable, the
-build keeps the version in `app/package.json`.
+build keeps the version in `app/package.json`. The kernel step also
+builds the viewer's SketchUp module, which the production copy now
+requires.
 
 Touched files:
 
