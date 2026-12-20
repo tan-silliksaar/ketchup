@@ -54,12 +54,12 @@ fn start_with(
         std::process::id()
     ));
     let _ = std::fs::remove_file(&socket);
-    std::fs::create_dir_all(dir.join("hew")).unwrap();
+    std::fs::create_dir_all(dir.join("ketchup")).unwrap();
     let listener = UnixListener::bind(&socket).unwrap();
     // The test process is alive for as long as the discovery entry matters.
     let pid = std::process::id();
     std::fs::write(
-        dir.join("hew").join(format!("instance-{pid}.json")),
+        dir.join("ketchup").join(format!("instance-{pid}.json")),
         json!({ "socket": socket, "token": "t", "pid": pid, "version": "0.0.0" }).to_string(),
     )
     .unwrap();

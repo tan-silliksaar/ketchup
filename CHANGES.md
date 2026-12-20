@@ -36,6 +36,8 @@ The running app is named **Ketchup**.
   parsed (`shells/tauri/src-tauri/src/menu_labels.rs`). The generated
   `menu.*.json` files stay as upstream wrote them.
 - `app/src/branding.test.ts` covers the rewrite rules.
+- Browser dirty-state checks read the branded window title
+  (`app/e2e/dirty-state.spec.ts`).
 
 ## Desktop identity
 
@@ -75,7 +77,8 @@ runtime folders, so a running Hew session is left alone.
 
 Touched files:
 
-- `crates/hew-cli/src/live.rs` and its live tests
+- `crates/hew-cli/src/live.rs` and its live tests, including
+  `crates/hew-cli/tests/live_mcp_handshake.rs`
 - `shells/tauri/src-tauri/src/live.rs`
 - `shells/tauri/e2e/specs/lifecycle-events.e2e.ts`
 - `shells/tauri/src-tauri/src/live_router.rs` treats `Ketchup` as a
@@ -133,6 +136,11 @@ That close runs only when lines are drawn. Deleting or erasing a line,
 moving drawing, and drawing a hole outline on a face do not close leftover
 loops, raise walls, or make a solid.
 
+When a draw snaps onto a solid’s edge, the kernel rebuilds the plane’s
+regions. Ketchup rematches the loops it meant to close onto that rebuilt
+sketch, so a circle across a face corner leaves only the crescent past
+the edge as free drawing.
+
 Touched files:
 
 - `app/src/tools/LineTool.ts` and its tests
@@ -152,6 +160,7 @@ Touched files:
 
 - `app/src/tools/strayLines.ts` and `strayLines.wasm.test.ts`
 - `app/src/panels/MenuBar.tsx` and `MenuBar.test.tsx`
+- `app/src/preview/__snapshots__/sharedUiUnchanged.test.tsx.snap`
 - `app/src/viewport/Viewport.tsx`, `app/src/App.tsx`
 - `app/src/keymap/defaults.ts`, `app/src/palette/registry.ts`
 - Native menu wiring in `shells/tauri/src-tauri/src/main.rs`
@@ -218,7 +227,6 @@ Touched files:
   `og-default.png`, and `site/public/brand/`
 - `site/src/components/Hero.astro`, `FeatureCard.astro`,
   `site/src/pages/404.astro`
-- `README.md` lockup (`brand/ketchup-lockup.svg`)
 - `tools/docs-videos/capture-lib.mjs` watermark
 - `brand/README.md` and `docs/dev/BRAND.md`
 
@@ -313,11 +321,35 @@ The official Hew updater endpoint is cleared in
 `shells/tauri/src-tauri/tauri.conf.json`. A Ketchup build will not install
 a Hew release over itself.
 
+## README
+
+GitHub shows a Ketchup README. The top is the ketchup lockup and a
+pointer to this file. Hew’s README follows unchanged, including Hew’s
+own lockup, links, and wording.
+
+`README.ketchup.md` holds only the Ketchup header. `README.md` is that
+header, a marker, and `main:README.md`. A Hew update therefore replaces
+the Hew half without rewriting the header.
+`scripts/refresh-ketchup-readme.sh` rebuilds `README.md`.
+`scripts/update-from-hew.sh` runs that rebuild, and a merge driver in
+`.gitattributes` does the same if `README.md` conflicts during the rebase.
+
+Touched files:
+
+- `README.md`
+- `README.ketchup.md`
+- `.gitattributes`
+- `scripts/refresh-ketchup-readme.sh`
+- `scripts/merge-ketchup-readme.sh`
+- `scripts/update-from-hew.sh`
+
 ## Fork maintenance files
 
 These files exist only in Ketchup:
 
 - `KETCHUP.md` — remotes, branches, and how to take a Hew update
 - `CHANGES.md` — this inventory
+- `README.ketchup.md` — the Ketchup header prepended to Hew’s README
 - `scripts/update-from-hew.sh` — fetch Hew into `main` and rebase `ketchup`
+- `scripts/refresh-ketchup-readme.sh` — rebuild `README.md` after a Hew update
 - `.cursor/rules/ketchup-changes.mdc` — keep this file current

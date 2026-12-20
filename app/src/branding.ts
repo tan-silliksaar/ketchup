@@ -7,6 +7,7 @@
  * as they are.
  */
 
+/* oxlint-disable lingui/no-unlocalized-strings -- brand names used to rewrite Hew catalogs; not UI copy */
 export const APP_NAME = 'Ketchup'
 export const APP_NAME_BETA = 'Ketchup Beta'
 export const UPSTREAM_APP_NAME = 'Hew'

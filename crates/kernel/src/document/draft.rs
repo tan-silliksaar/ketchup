@@ -669,6 +669,48 @@ fn same_ring(a: &[Point3], b: &[Point3]) -> bool {
             .all(|&q| cb.iter().any(|&p| p.approx_eq(q, tol::POINT_MERGE)))
 }
 
+/// Forced region ids name regions of `work`. [`Document::lower_lifted`] may
+/// heal or snap `work` and rebuild the sketch, which renumbers regions.
+/// Match each forced ring on the rebuilt sketch so the force still names
+/// the same loop.
+fn remap_forced_regions(
+    work: &Sketch,
+    after: &Sketch,
+    force: &BTreeSet<SketchRegionId>,
+) -> BTreeSet<SketchRegionId> {
+    if std::ptr::eq(work, after) {
+        return force.clone();
+    }
+    let ring_of = |sk: &Sketch, r: &crate::sketch::SketchRegion| {
+        let at = |v: SketchVertexId| sk.vertices()[v].position;
+        (
+            r.outer.iter().map(|&v| at(v)).collect::<Vec<_>>(),
+            r.holes
+                .iter()
+                .map(|h| h.iter().map(|&v| at(v)).collect::<Vec<_>>())
+                .collect::<Vec<_>>(),
+        )
+    };
+    let mut out = BTreeSet::new();
+    for &rid in force {
+        let Some(region) = work.regions().get(rid) else {
+            continue;
+        };
+        let (outer, holes) = ring_of(work, region);
+        for (aid, other) in after.regions().iter() {
+            let (aouter, aholes) = ring_of(after, other);
+            if same_ring(&outer, &aouter)
+                && holes.len() == aholes.len()
+                && holes.iter().all(|h| aholes.iter().any(|x| same_ring(h, x)))
+            {
+                out.insert(aid);
+                break;
+            }
+        }
+    }
+    out
+}
+
 /// The region of `w` whose key ([`crate::unit_key::region_key`] of its outer
 /// ring) is `key`.
 fn region_by_key(w: &Sketch, key: u64) -> Option<crate::sketch::SketchRegionId> {
@@ -2395,6 +2437,9 @@ impl Document {
     /// itself, unedited — whose fixed ring edges are materialized whatever
     /// they lie over and whatever their rings hold: how the close pass
     /// writes a face nobody drew on its plane (wireframe faces §4.2).
+    /// Healing or snapping `work` may rebuild the sketch and renumber
+    /// regions; the forced rings are then matched again on the rebuilt
+    /// sketch.
     ///
     /// A materialized foreign edge from a free sketch in which it bounds no
     /// region is TAKEN: removed there in the same step, so a loose line that
@@ -2451,6 +2496,8 @@ impl Document {
         let base = healed.as_ref().unwrap_or(work);
         let snapped = snap_onto_fixed(base, before, &carriers);
         let after = snapped.as_ref().unwrap_or(base);
+        let remapped_force = remap_forced_regions(work, after, force);
+        let force = &remapped_force;
         let pos = |v: SketchVertexId| after.vertices()[v].position;
 
         // ---- gate: every fixed edge still drawn, end to end ----

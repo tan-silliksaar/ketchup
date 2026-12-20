@@ -14,3 +14,7 @@ app/src/plugins/boot/boot-1.hash -text
 # line-ending conversion.
 corpus/determinism/** text eol=lf
 corpus/curves/** text eol=lf
+
+# Ketchup rebuilds README.md from README.ketchup.md plus Hew's README on
+# main, so a Hew README update does not fight the fork header.
+README.md merge=ketchup-readme

@@ -625,6 +625,12 @@ exports[`with no contributed props > the menu bar with Edit open 1`] = `
 <span style="width: 12px;" aria-hidden="true">
 </span>Delete Guide Lines</span>
 </div>
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 5px 16px; font-size: var(--font-size-menu-item, 13px); color: var(--text-secondary, #ddd); cursor: pointer; font-family: var(--font-family-ui); gap: 32px; white-space: nowrap; background: none;">
+<span style="display: flex; align-items: center; gap: 6px;">
+<span style="width: 12px;" aria-hidden="true">
+</span>Delete Stray Lines</span>
+<span style="font-family: var(--font-family-mono); font-size: var(--font-size-kbd, 11px); color: var(--text-faint, #888); white-space: nowrap; direction: ltr; unicode-bidi: isolate;">Ctrl+Del</span>
+</div>
 </div>
 </div>
 <div style="position: relative; height: 100%;">

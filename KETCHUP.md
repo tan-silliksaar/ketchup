@@ -28,6 +28,11 @@ That fetches Hew, fast-forwards `main`, and rebases `ketchup` onto it. If a
 rebase stops on a conflict, resolve it, `git add` the files, then
 `git rebase --continue`.
 
+`README.md` is the Ketchup header in `README.ketchup.md` plus Hew’s
+README from `main`. The update script rebuilds that file, so a Hew README
+change does not have to be merged by hand. After editing the header, run
+`scripts/refresh-ketchup-readme.sh`.
+
 To do the same steps by hand:
 
 ```sh
@@ -36,6 +41,7 @@ git checkout main
 git merge --ff-only upstream/main
 git checkout ketchup
 git rebase main
+scripts/refresh-ketchup-readme.sh
 ```
 
 ## What this fork changes
