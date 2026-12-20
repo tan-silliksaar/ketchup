@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#F6EFE6"/>
+  <circle cx="210" cy="315" r="250" fill="#D2232A" fill-opacity="0.10"/>
+  <g transform="translate(250,315) scale(4.15)">
+    <g fill="none" stroke="#D2232A" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round">
+      <polyline points="25.98,27.50 25.98,-6.50 10.39,-22.50 10.39,-36.50 0.00,-42.50 -10.39,-36.50 -10.39,-22.50 -25.98,-6.50 -25.98,27.50 0.00,42.50 25.98,27.50"/>
+      <polyline points="0.00,42.50 0.00,8.50 0.00,-16.50 0.00,-30.50"/>
+      <polyline points="25.98,-6.50 0.00,8.50 -25.98,-6.50"/>
+      <polyline points="10.39,-36.50 0.00,-30.50 -10.39,-36.50"/>
+    </g>
+  </g>
+  <text x="470" y="292" font-family="Ubuntu Sans, Noto Sans Display, sans-serif" font-weight="800" font-size="108" letter-spacing="-3" fill="#1B1A17">Ketchup</text>
+  <text x="474" y="368" font-family="Ubuntu Sans, Noto Sans Display, sans-serif" font-weight="600" font-size="36" fill="#5C564C">3D modeling for 3D printing</text>
+</svg>

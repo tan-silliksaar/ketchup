@@ -233,7 +233,9 @@ covers line drawing, closing solids from drawn lines, and Move Point.
 It follows `prefers-color-scheme` and shows one screenshot of a
 ketchup-bottle model, chosen for the current screen size. The main
 button opens `https://app.ketchup.zone`. The footer carries
-`© Tan Silliksaar 2026` and a link to the GitHub source. The web
+`© Tan Silliksaar 2026` and a link to the GitHub source. The page
+has title, description, Open Graph, Twitter, and JSON-LD tags,
+and a 1200×630 social image made from the ketchup mark. The web
 build also publishes `robots.txt` and `llms.txt` at the site root.
 
 Touched files:
