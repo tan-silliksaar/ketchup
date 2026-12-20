@@ -198,7 +198,7 @@ function stripPreviewRegistry(): Plugin {
               handler: 'NetworkOnly',
             },
           ],
-          navigateFallbackDenylist: [/^\/relay(\/|$)/, /^\/report(\/|$)/],
+          navigateFallbackDenylist: [/^\/relay(\/|$)/, /^\/report(\/|$)/, /^\/home(\.html|\/|$)/, /^\/robots\.txt$/, /^\/llms\.txt$/],
         },
 
         // Leave the service worker disabled in dev so `pnpm dev` is unaffected.

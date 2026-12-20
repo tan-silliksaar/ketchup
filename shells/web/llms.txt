@@ -1,0 +1,16 @@
+# Ketchup
+
+> Ketchup is free, open-source 3D modeling software for 3D printing. It runs in the browser. Drawings stay on the user's computer; the app does not upload models.
+
+Ketchup is a fork of Hew. It keeps Hew's solids-first modeler and is licensed under AGPL-3.0. The product site is https://www.ketchup.zone. The app is https://app.ketchup.zone.
+
+## Site
+
+- [Homepage](https://www.ketchup.zone/): What Ketchup is, how it differs from SketchUp and Hew, and a button that opens the app
+- [App](https://app.ketchup.zone/): The browser modeler
+
+## Source
+
+- [GitHub repository](https://github.com/tan-silliksaar/ketchup): Source code, issues, and license
+- [CHANGES.md](https://github.com/tan-silliksaar/ketchup/blob/ketchup/CHANGES.md): How this fork differs from Hew
+- [LICENSE](https://github.com/tan-silliksaar/ketchup/blob/ketchup/LICENSE): GNU Affero General Public License v3

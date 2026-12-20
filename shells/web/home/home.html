@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ketchup — 3D modeling for 3D printing</title>
+    <meta
+      name="description"
+      content="Ketchup is free 3D modeling software for 3D printing. Draw a watertight solid, export the mesh, and print it. No account, and your models stay on your computer."
+    />
+    <link rel="icon" href="/home/mark.svg" type="image/svg+xml" />
+    <link rel="describedby" href="/llms.txt" />
+    <link rel="stylesheet" href="/home/home.css" />
+  </head>
+  <body>
+    <a class="skip" href="#run">Skip to the app</a>
+
+    <header class="top">
+      <a class="brand" href="/home.html">
+        <img src="/home/mark.svg" width="36" height="36" alt="" />
+        <span>Ketchup</span>
+      </a>
+      <a class="top-run" href="https://app.ketchup.zone">Run the app</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">Free · no account · nothing uploaded</p>
+          <h1>Model the part.<br />Export the mesh.</h1>
+          <p class="lede">
+            Ketchup is a 3D modeler for 3D printing. Draw on a face, pull it
+            into a solid, and export a mesh a slicer can use. It runs in the
+            browser.
+          </p>
+          <div class="hero-actions">
+            <a class="run" id="run" href="https://app.ketchup.zone">Run Ketchup</a>
+            <p class="run-note">Opens app.ketchup.zone. Works on a computer, tablet, or phone.</p>
+          </div>
+        </div>
+        <figure class="hero-shot reveal">
+          <picture>
+            <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="/home/screenshots/app-phone-dark.webp" />
+            <source media="(max-width: 640px)" srcset="/home/screenshots/app-phone-light.webp" />
+            <source media="(max-width: 1024px) and (prefers-color-scheme: dark)" srcset="/home/screenshots/app-tablet-dark.webp" />
+            <source media="(max-width: 1024px)" srcset="/home/screenshots/app-tablet-light.webp" />
+            <source media="(prefers-color-scheme: dark)" srcset="/home/screenshots/app-desktop-dark.webp" />
+            <img
+              src="/home/screenshots/app-desktop-light.webp"
+              width="1800"
+              height="1125"
+              alt="Ketchup with a ketchup bottle modeled as a solid, ready to export for printing"
+            />
+          </picture>
+        </figure>
+      </section>
+
+      <section class="strip reveal" aria-label="What stays on your computer">
+        <article>
+          <h2>Free</h2>
+          <p>No subscription, no trial clock, and no paid tier. Open the app and model.</p>
+        </article>
+        <article>
+          <h2>Nothing uploaded</h2>
+          <p>Your drawings stay on this computer. Ketchup does not send the model to a server.</p>
+        </article>
+        <article>
+          <h2>Watertight solids</h2>
+          <p>Every object Ketchup builds is watertight, so an STL or 3MF export is a closed mesh.</p>
+        </article>
+      </section>
+
+      <section class="print reveal">
+        <div class="section-head">
+          <p class="eyebrow">Made for 3D printing</p>
+          <h2>A printed part starts as a closed solid</h2>
+        </div>
+        <ol class="steps">
+          <li>
+            <span>1</span>
+            <h3>Draw and pull</h3>
+            <p>Sketch on the ground or on a face, then push or pull the shape into a solid. Circles, arcs, and Follow Me make bottles, knobs, and round housings.</p>
+          </li>
+          <li>
+            <span>2</span>
+            <h3>Keep it solid</h3>
+            <p>Each extrusion is its own watertight object. Neighbors do not melt together, and a missing face does not quietly turn a solid into a shell.</p>
+          </li>
+          <li>
+            <span>3</span>
+            <h3>Export and slice</h3>
+            <p>Save STL or 3MF when the model is solid. The file is the mesh, not a cloud project.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="compare reveal">
+        <div class="section-head">
+          <p class="eyebrow">Beside SketchUp</p>
+          <h2>The drawing feels familiar. The solid has to stay closed.</h2>
+        </div>
+        <div class="cards">
+          <article>
+            <h3>Free, without a stripped web tier</h3>
+            <p>SketchUp’s free desktop app ended years ago, and the free web app is a reduced product. Ketchup is the full modeler in the browser, at no cost.</p>
+          </article>
+          <article>
+            <h3>Solids that stay solids</h3>
+            <p>SketchUp geometry welds to whatever it touches, and a solid can go hollow if a face disappears. Ketchup keeps each object closed, which is what a slicer needs.</p>
+          </article>
+          <article>
+            <h3>No account in front of the file</h3>
+            <p>Open a SketchUp file if you already have one, model the part, and export. There is no sign-in and no subscription between you and the mesh.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="compare hew reveal">
+        <div class="section-head">
+          <p class="eyebrow">Beside Hew</p>
+          <h2>The same solids. Drawing that finishes the part.</h2>
+          <p class="section-lede">
+            Ketchup comes from Hew and keeps its solids-first modeling.
+            The differences show up while you draw, close a shape, and
+            reshape a corner.
+          </p>
+        </div>
+        <div class="cards">
+          <article>
+            <h3>Lines go where you aim them</h3>
+            <p>A line stays on the point you snap to, including a diagonal off the current face. Nothing locks to X, Y, or Z unless you press an arrow key. Pressing the same tool key again starts a new stroke.</p>
+          </article>
+          <article>
+            <h3>Closed lines become solids</h3>
+            <p>Two lines from a block’s top corners up to an apex make the wall, even when the bottom is an edge of the solid. When the faces enclose a space, the solid is made in the same step.</p>
+          </article>
+          <article>
+            <h3>Move Point</h3>
+            <p>Hew has no way to move a solid’s corner: a line drawn from that corner is not attached. Move Point selects one or more corners and moves them the same way as Move, including axis lock and a typed distance.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="close reveal">
+        <h2>Open the app. Keep the model here.</h2>
+        <p>Ketchup is free. It does not upload your drawing. Press the button and start with a solid.</p>
+        <a class="run" href="https://app.ketchup.zone">Run Ketchup</a>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>Ketchup · free 3D modeling for 3D printing</p>
+      <p>&copy; Tan Silliksaar 2026</p>
+      <p class="foot-links">
+        <a href="https://github.com/tan-silliksaar/ketchup">Source on GitHub</a>
+        <a href="https://app.ketchup.zone">app.ketchup.zone</a>
+      </p>
+    </footer>
+
+    <script src="/home/home.js" defer></script>
+  </body>
+</html>

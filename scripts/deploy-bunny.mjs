@@ -41,6 +41,7 @@ const MIME = {
 
 const LATE = new Set([
   'index.html',
+  'home.html',
   '404.html',
   'manifest.webmanifest',
   'sw.js',
@@ -150,6 +151,15 @@ async function main() {
   if (files.length === 0) throw new Error(`${dist} is empty`)
   if (!files.some(({ rel }) => rel === 'index.html')) {
     throw new Error(`${dist} has no index.html`)
+  }
+  if (!files.some(({ rel }) => rel === 'home.html')) {
+    throw new Error(`${dist} has no home.html`)
+  }
+  if (!files.some(({ rel }) => rel === 'robots.txt')) {
+    throw new Error(`${dist} has no robots.txt`)
+  }
+  if (!files.some(({ rel }) => rel === 'llms.txt')) {
+    throw new Error(`${dist} has no llms.txt`)
   }
   if (!files.some(({ rel }) => rel.endsWith('.wasm'))) {
     throw new Error(`${dist} has no .wasm kernel`)

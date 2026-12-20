@@ -6,6 +6,8 @@
 # Needs the repository secret BUNNY_KEY: the storage zone password for
 # https://storage.bunnycdn.com/ketchup (AccessKey). A pull zone on that
 # storage zone is what serves the site over HTTPS so the PWA can install.
+# The same folder holds index.html for app.ketchup.zone and home.html for
+# www.ketchup.zone.
 
 name: Deploy web
 

@@ -104,7 +104,7 @@ describe('service worker and source requests', () => {
 
   it('keeps the navigation fallback away from /relay and /report (guard)', async () => {
     const { navigateFallbackDenylist } = await workbox()
-    for (const path of ['/relay', '/relay/x', '/report', '/report/x']) {
+    for (const path of ['/relay', '/relay/x', '/report', '/report/x', '/home.html', '/robots.txt', '/llms.txt']) {
       expect(navigateFallbackDenylist.some((re) => re.test(path)), path).toBe(true)
     }
   })

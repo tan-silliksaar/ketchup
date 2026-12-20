@@ -222,6 +222,31 @@ Touched files:
 - `app/src/App.tsx`
 - `app/src/pwaManifest.test.ts`
 
+## Marketing website
+
+`www.ketchup.zone` is a homepage for the browser app. The web build
+writes it as `home.html` beside the app’s `index.html`, so one Bunny
+storage folder can serve both hosts. The page presents Ketchup as a
+free 3D modeling software for 3D printing, compares it with SketchUp
+and Hew, and says that models are not uploaded. The Hew comparison
+covers line drawing, closing solids from drawn lines, and Move Point.
+It follows `prefers-color-scheme` and shows one screenshot of a
+ketchup-bottle model, chosen for the current screen size. The main
+button opens `https://app.ketchup.zone`. The footer carries
+`© Tan Silliksaar 2026` and a link to the GitHub source. The web
+build also publishes `robots.txt` and `llms.txt` at the site root.
+
+Touched files:
+
+- `shells/web/home/`
+- `shells/web/robots.txt`
+- `shells/web/llms.txt`
+- `shells/web/copy-home.mjs`
+- `shells/web/package.json`
+- `scripts/deploy-bunny.mjs`
+- `app/vite.config.ts`
+- `app/src/library/sourcesServiceWorker.test.ts`
+
 ## Web deploy
 
 A push to `ketchup` builds the production web app — the installable PWA —
