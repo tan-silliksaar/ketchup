@@ -1,5 +1,6 @@
-# Nightly deep fuzz — the kernel's structure-and-session fuzz harness at a
-# case count too large for the gate that runs on every change.
+# Deep fuzz, on demand only — the kernel's structure-and-session fuzz
+# harness at a case count too large for the gate that runs on every change.
+# Hew runs this every night. Ketchup does not schedule it.
 #
 # scripts/verify.sh and CI already run crates/kernel/tests/session_fuzz.rs at
 # proptest's default 256 cases on every change. That catches a regression the
@@ -16,9 +17,6 @@
 name: Fuzz
 
 on:
-  schedule:
-    # 11:00 UTC daily, ahead of the 13:00 dependency audit.
-    - cron: '0 11 * * *'
   workflow_dispatch:
     inputs:
       cases:

@@ -273,6 +273,18 @@ Touched files:
 - `.github/workflows/deploy-web.yml`
 - `scripts/deploy-bunny.mjs`
 
+## Scheduled GitHub jobs
+
+Hew runs several GitHub Actions on a timer. Ketchup does not schedule any
+of them. The workflows remain, and a manual dispatch still runs them.
+Audit also still runs on pushes and pull requests.
+
+- Windows nightly: `.github/workflows/windows-nightly.yml`
+- E2E WebKit: `.github/workflows/e2e-webkit.yml`
+- Fuzz: `.github/workflows/fuzz.yml`
+- Audit: `.github/workflows/audit.yml`
+- Relay probe: `.github/workflows/relay-probe.yml`
+
 ## Updates
 
 The official Hew updater endpoint is cleared in

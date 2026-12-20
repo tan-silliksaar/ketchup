@@ -1,4 +1,6 @@
-# Nightly WebKit run of the web E2E suite.
+# WebKit run of the web E2E suite, on demand only.
+#
+# Hew runs this every night. Ketchup does not schedule it.
 #
 # WebKit (WebKitGTK) is the engine closest to the macOS WKWebView. It runs
 # under Xvfb because headless WebKitGTK needs a display + system GL
@@ -20,9 +22,6 @@
 name: E2E WebKit
 
 on:
-  schedule:
-    # 09:00 UTC daily, ahead of the 11:00 fuzz run.
-    - cron: '0 9 * * *'
   workflow_dispatch:
 
 jobs:

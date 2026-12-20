@@ -2,8 +2,9 @@
 #
 # The CI workflow answers "does it build and pass"; Renovate answers "is it
 # current". Neither notices that a crate we already have, at a version we
-# already pinned, picked up an advisory overnight. That is what this runs
-# daily for.
+# already pinned, picked up an advisory overnight. Hew runs this daily for
+# that. Ketchup does not schedule it; pushes, pull requests, and a manual
+# dispatch still run the audit.
 #
 # It also enforces admissibility rather than freshness: the license allow-list
 # and the crates.io-only source restriction in deny.toml, which is the
@@ -15,10 +16,6 @@
 name: Audit
 
 on:
-  schedule:
-    # 13:00 UTC daily — early morning in America/Phoenix, so a finding is
-    # waiting at the start of the day rather than arriving mid-work.
-    - cron: '0 13 * * *'
   workflow_dispatch:
   # Also on pushes, and on pull requests that could alter what we depend on, so
   # a bad dependency is caught in review rather than the next morning.
