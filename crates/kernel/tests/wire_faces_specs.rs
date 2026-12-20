@@ -786,6 +786,284 @@ fn drawing_the_open_gable_as_a_raw_gesture_closes_the_face_and_the_solid() {
     reopens(&doc);
 }
 
+/// Erase one free edge `a–b` on `on`.
+fn erase(doc: &mut Document, on: Plane, a: Point3, b: Point3) -> DraftReport {
+    let objects = doc.drawable_objects_on_plane(on, None);
+    doc.draft(on, None, &objects, "Erase", move |w| {
+        let e = w.edge_at_positions(a, b).expect("the line to erase");
+        w.remove_edge(e).map(|_| ())
+    })
+    .expect("the erase lowers")
+    .0
+}
+
+#[test]
+fn erasing_a_gable_line_does_not_close_the_face_again() {
+    let mut doc = Document::new();
+    doc.set_torture_mode(true);
+    let s = draw(&mut doc, ground(), &ring(&[A, B, C, D])).sketches[0];
+    let region = doc.extrudable_regions(s).unwrap()[0];
+    doc.extrude_region(s, region, 1.0).unwrap();
+    let top = |q: Point3| p(q.x, q.y, 1.);
+    let apex = p(0., 0.5, 2.);
+    line(&mut doc, top(A), apex);
+    line(&mut doc, apex, top(D));
+    assert!(
+        face_with(&doc, &[top(A), top(D), apex]).is_some(),
+        "the gable starts closed"
+    );
+    let side = home_of(top(A), apex);
+    let before = doc.state_hash();
+    let r = erase(&mut doc, side, top(A), apex);
+    assert!(
+        face_with(&doc, &[top(A), top(D), apex]).is_none(),
+        "erasing a gable line leaves the face open: faces_closed={:?} faces={:?} cells={:?}",
+        r.faces_closed,
+        faces(&doc),
+        r.cells
+    );
+    one_step(&mut doc, before);
+    reopens(&doc);
+}
+
+#[test]
+fn erasing_a_line_does_not_close_a_leftover_gable() {
+    let mut doc = Document::new();
+    doc.set_torture_mode(true);
+    let s = draw(&mut doc, ground(), &ring(&[A, B, C, D])).sketches[0];
+    let region = doc.extrudable_regions(s).unwrap()[0];
+    doc.extrude_region(s, region, 1.0).unwrap();
+    let top = |q: Point3| p(q.x, q.y, 1.);
+    let apex = p(0., 1., 2.);
+    raw_line(&mut doc, plane(top(D), Vec3::new(0., 1., 0.)), top(D), apex);
+    raw_line(
+        &mut doc,
+        Plane::from_polygon(&[apex, top(A), top(B)]).unwrap(),
+        apex,
+        top(A),
+    );
+    let spare_a = p(3., 0., 0.);
+    let spare_b = p(4., 0., 0.);
+    let spare_home = home_of(spare_a, spare_b);
+    line(&mut doc, spare_a, spare_b);
+    assert!(
+        face_with(&doc, &[top(D), apex, top(A)]).is_none(),
+        "the leftover gable starts open"
+    );
+    let before = doc.state_hash();
+    let r = erase(&mut doc, spare_home, spare_a, spare_b);
+    assert!(
+        face_with(&doc, &[top(D), apex, top(A)]).is_none(),
+        "erasing an unrelated line does not close the leftover gable: faces_closed={:?} faces={:?} cells={:?}",
+        r.faces_closed,
+        faces(&doc),
+        r.cells
+    );
+    one_step(&mut doc, before);
+    reopens(&doc);
+}
+
+#[test]
+fn drawing_an_unrelated_line_does_not_close_a_leftover_gable() {
+    let mut doc = Document::new();
+    doc.set_torture_mode(true);
+    let s = draw(&mut doc, ground(), &ring(&[A, B, C, D])).sketches[0];
+    let region = doc.extrudable_regions(s).unwrap()[0];
+    doc.extrude_region(s, region, 1.0).unwrap();
+    let top = |q: Point3| p(q.x, q.y, 1.);
+    let apex = p(0., 1., 2.);
+    raw_line(&mut doc, plane(top(D), Vec3::new(0., 1., 0.)), top(D), apex);
+    raw_line(
+        &mut doc,
+        Plane::from_polygon(&[apex, top(A), top(B)]).unwrap(),
+        apex,
+        top(A),
+    );
+    assert!(
+        face_with(&doc, &[top(D), apex, top(A)]).is_none(),
+        "the leftover gable starts open"
+    );
+    let r = line(&mut doc, p(3., 0., 0.), p(4., 0., 0.));
+    assert!(
+        face_with(&doc, &[top(D), apex, top(A)]).is_none(),
+        "an unrelated line does not close the leftover gable: faces_closed={:?} faces={:?}",
+        r.faces_closed,
+        faces(&doc)
+    );
+}
+
+/// The leftover roof sits on one box. Closing the open gable grows that
+/// box, which replaces the object id, so an ungrown leftover still has
+/// the original box and six faces.
+fn assert_leftover_ungrown(
+    doc: &Document,
+    bx: kernel::ObjectId,
+    gable: &[Point3],
+    cells: &[kernel::CellOutcome],
+) {
+    assert_eq!(
+        doc.visible_object_ids(),
+        vec![bx],
+        "the leftover roof does not grow the box: objects={:?} cells={cells:?}",
+        doc.visible_object_ids()
+    );
+    assert_eq!(
+        doc.object(bx).unwrap().faces().len(),
+        6,
+        "the leftover roof leaves the box a box: cells={cells:?}"
+    );
+    assert!(
+        face_with(doc, gable).is_none(),
+        "the leftover gable stays open: faces={:?}",
+        faces(doc)
+    );
+}
+
+#[test]
+fn drawing_a_spare_line_on_the_open_gable_plane_does_not_close_it() {
+    let mut doc = Document::new();
+    doc.set_torture_mode(true);
+    let (ta, _tb, _tc, td, apex) = leftover_roof(&mut doc);
+    let bx = doc.visible_object_ids()[0];
+    let on = plane(td, Vec3::new(-1., 0., 0.));
+    assert!(face_with(&doc, &[td, apex, ta]).is_none());
+    let r = draw(&mut doc, on, &[(p(0., 1.3, 1.1), p(0., 1.5, 1.1))]);
+    assert_leftover_ungrown(&doc, bx, &[td, apex, ta], &r.cells);
+}
+
+#[test]
+fn moving_a_spare_line_does_not_close_the_open_gable() {
+    let mut doc = Document::new();
+    doc.set_torture_mode(true);
+    let (ta, _tb, _tc, td, apex) = leftover_roof(&mut doc);
+    let bx = doc.visible_object_ids()[0];
+    let on = plane(td, Vec3::new(-1., 0., 0.));
+    let spare = raw_line(&mut doc, on, p(0., 1.3, 1.1), p(0., 1.5, 1.1));
+    doc.transform_sketch(spare, &Transform::translation(Vec3::new(0., 0.05, 0.)))
+        .unwrap();
+    assert_leftover_ungrown(&doc, bx, &[td, apex, ta], &[]);
+}
+
+#[test]
+fn erasing_a_spare_line_on_the_open_gable_plane_does_not_close_it() {
+    let mut doc = Document::new();
+    doc.set_torture_mode(true);
+    let (ta, _tb, _tc, td, apex) = leftover_roof(&mut doc);
+    let bx = doc.visible_object_ids()[0];
+    let on = plane(td, Vec3::new(-1., 0., 0.));
+    let spare_a = p(0., 1.3, 1.1);
+    let spare_b = p(0., 1.5, 1.1);
+    raw_line(&mut doc, on, spare_a, spare_b);
+    assert!(
+        face_with(&doc, &[td, apex, ta]).is_none(),
+        "the leftover gable starts open"
+    );
+    let before = doc.state_hash();
+    let r = erase(&mut doc, on, spare_a, spare_b);
+    assert_leftover_ungrown(&doc, bx, &[td, apex, ta], &r.cells);
+    one_step(&mut doc, before);
+    reopens(&doc);
+}
+
+#[test]
+fn erasing_a_line_of_a_leftover_roof_does_not_close_the_open_gable() {
+    let mut doc = Document::new();
+    doc.set_torture_mode(true);
+    let (ta, tb, _tc, _td, apex) = leftover_roof(&mut doc);
+    assert!(
+        face_with(&doc, &[ta, apex, tb]).is_some() || face_with(&doc, &[apex, ta, tb]).is_some(),
+        "the leftover roof holds the x=1 side"
+    );
+    assert!(
+        face_with(&doc, &[ta, apex, _td]).is_none(),
+        "the leftover gable starts open"
+    );
+    let side = Plane::from_polygon(&[apex, ta, tb]).unwrap();
+    let bx = doc.visible_object_ids()[0];
+    let r = erase(&mut doc, side, apex, ta);
+    assert_leftover_ungrown(&doc, bx, &[ta, apex, _td], &r.cells);
+}
+
+#[test]
+fn drawing_a_hole_on_a_face_does_not_raise_walls() {
+    let mut doc = Document::new();
+    doc.set_torture_mode(true);
+    let s = draw(&mut doc, ground(), &ring(&[A, B, C, D])).sketches[0];
+    let region = doc.extrudable_regions(s).unwrap()[0];
+    let (bx, _) = doc.extrude_region(s, region, 1.0).unwrap();
+    let top = plane(p(0., 0., 1.), Vec3::new(0., 0., 1.));
+    let hole = [
+        p(0.25, 0.25, 1.),
+        p(0.75, 0.25, 1.),
+        p(0.75, 0.75, 1.),
+        p(0.25, 0.75, 1.),
+    ];
+    let before_objects = doc.visible_object_ids().len();
+    let faces_before = doc.object(bx).unwrap().faces().len();
+    let r = draw(&mut doc, top, &ring(&hole));
+    assert_eq!(
+        doc.visible_object_ids().len(),
+        before_objects,
+        "drawing a hole outline makes no new solid: objects={:?} cells={:?} faces={:?}",
+        doc.visible_object_ids(),
+        r.cells,
+        faces(&doc)
+    );
+    assert_eq!(doc.visible_object_ids(), vec![bx]);
+    assert!(
+        doc.object(bx).unwrap().faces().len() > faces_before,
+        "drawing a hole outline imprints the face: before={faces_before} after={}",
+        doc.object(bx).unwrap().faces().len()
+    );
+    assert!(
+        face_with(&doc, &hole).is_none(),
+        "drawing a hole outline does not cover it with a free face: faces={:?} faces_closed={:?}",
+        faces(&doc),
+        r.faces_closed
+    );
+    assert!(
+        r.cells.is_empty(),
+        "drawing a hole outline raises no walls: cells={:?}",
+        r.cells
+    );
+}
+
+#[test]
+fn drawing_a_hole_on_a_face_and_erasing_it_does_not_raise_walls() {
+    let mut doc = Document::new();
+    doc.set_torture_mode(true);
+    let s = draw(&mut doc, ground(), &ring(&[A, B, C, D])).sketches[0];
+    let region = doc.extrudable_regions(s).unwrap()[0];
+    let (bx, _) = doc.extrude_region(s, region, 1.0).unwrap();
+    let faces_before = doc.object(bx).unwrap().faces().len();
+    let top = plane(p(0., 0., 1.), Vec3::new(0., 0., 1.));
+    let hole = [
+        p(0.25, 0.25, 1.),
+        p(0.75, 0.25, 1.),
+        p(0.75, 0.75, 1.),
+        p(0.25, 0.75, 1.),
+    ];
+    draw(&mut doc, top, &ring(&hole));
+    let objects_after_draw = doc.visible_object_ids().len();
+    let faces_after_draw = doc.object(bx).unwrap().faces().len();
+    let before = doc.state_hash();
+    let r = erase(&mut doc, top, hole[0], hole[1]);
+    assert_eq!(
+        doc.visible_object_ids().len(),
+        objects_after_draw,
+        "erasing a hole edge makes no new solid: objects={:?} cells={:?}",
+        doc.visible_object_ids(),
+        r.cells
+    );
+    assert!(
+        doc.object(bx).unwrap().faces().len() <= faces_after_draw,
+        "erasing a hole edge does not add faces: before={faces_before} after_draw={faces_after_draw} after_erase={}",
+        doc.object(bx).unwrap().faces().len()
+    );
+    one_step(&mut doc, before);
+    reopens(&doc);
+}
+
 /// A listed edge that another plane's line crosses names every piece of it
 /// in a draft: the listing does not gather foreign edges (§4.4), the
 /// draft's lift does and splits the edge where the line crosses, so the

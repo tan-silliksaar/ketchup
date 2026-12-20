@@ -2075,15 +2075,20 @@ impl Document {
             Some((l, w)) => (l, w),
             None => (&pending.lifted, &pending.work),
         };
-        // An ordinary draft writes a loop the lift already closed with
+        // Drawing a line writes a loop the lift already closed with
         // foreign lines or a solid's edge, even when the gesture retraces
-        // those lines and adds none: the face was never stored, so the
-        // plane's arrangement is the person's drawing all the same.
+        // those lines and adds none. Erase, delete, and a vertex drag do
+        // not: those edits leave leftover loops as they are.
         let wall = self.draft_session_scope(lifted.frame);
-        let force = if lifted.detached {
-            BTreeSet::new()
+        let drawn = newly_drawn_segments(&lifted.before, work);
+        let drawing = !lifted.detached
+            && lifted.gather != Gather::No
+            && draft_keeps_prior_edges(&lifted.before, work);
+        let force = if drawing {
+            let through = (!drawn.is_empty()).then_some(drawn.as_slice());
+            self.ordinary_regions_to_write(lifted, work, through, wall.as_ref())
         } else {
-            self.ordinary_regions_to_write(lifted, work, None, wall.as_ref())
+            BTreeSet::new()
         };
         let Lowered {
             mut report,
@@ -2094,7 +2099,7 @@ impl Document {
         if actions.is_empty() {
             return Ok((report, DocChange::default()));
         }
-        if seeds.is_empty() && !lifted.detached {
+        if drawing && seeds.is_empty() {
             for &s in &on_plane {
                 seeds.extend(self.sketch_edges_new_since(s, None));
             }
@@ -2113,10 +2118,11 @@ impl Document {
         // own plane too (§16 R24).
         let detached_home = lifted.detached && lifted.gather == Gather::Detached;
         // An ordinary draft drops its own plane because the lift already
-        // arranged it — except that an object edge whose two ends become
-        // vertices only as the segment lands is gathered only after the
-        // edit, so the close pass looks at that plane too.
-        let keep_home = !lifted.detached;
+        // arranged it — except that drawing a line can make an object edge
+        // whose two ends become vertices only as the segment lands, so the
+        // close pass looks at that plane too. Erase and delete keep Hew's
+        // narrower pass.
+        let keep_home = drawing;
         let pass = self.close_faces_followups_with(&seeds, frame, keep_home, detached_home);
         self.debug_validate();
 
@@ -3523,12 +3529,14 @@ impl Document {
     ) -> ClosePass {
         // A loop left open by an earlier drawing still closes when a later
         // line of the same ordinary shape is drawn: the pass seeds every
-        // edge of the sketches that share a corner with the edit, not only
-        // the edges the edit added.
+        // edge of the sketches that share a corner with the new lines, not
+        // only the edges the edit added. `keep_home` is that drawing pass;
+        // a move, copy, or erase leaves the seeds as they are.
         let connected;
-        let seeds = if seeds
-            .first()
-            .is_some_and(|&(s, _, _)| self.sketches.get(s).is_some_and(|sk| !sk.detached()))
+        let seeds = if keep_home
+            && seeds
+                .first()
+                .is_some_and(|&(s, _, _)| self.sketches.get(s).is_some_and(|sk| !sk.detached()))
         {
             connected = self.connected_ordinary_edges(seeds, frame);
             connected.as_slice()
@@ -3625,8 +3633,7 @@ impl Document {
             return ClosePass::default();
         };
         let frame = self.def_sketches.get(&s).copied();
-        let keep_home = self.sketches.get(s).is_some_and(|sk| !sk.detached());
-        self.close_faces_followups(seeds, frame, keep_home)
+        self.close_faces_followups(seeds, frame, false)
     }
 
     /// The pass itself ([`Document::close_faces_through`]): writes, and
@@ -4405,6 +4412,35 @@ fn extents_meet(a: impl Iterator<Item = Point3>, b: impl Iterator<Item = Point3>
         && blo.y <= ahi.y + t
         && alo.z <= bhi.z + t
         && blo.z <= ahi.z + t
+}
+
+/// Whether every edge of `before` is still drawn in `after`, possibly
+/// split. Erase and delete fail this; drawing a line, including a retrace
+/// of lines already on the plane, keeps it.
+fn draft_keeps_prior_edges(before: &Sketch, after: &Sketch) -> bool {
+    before.edges().values().all(|e| {
+        covered_by(
+            after,
+            before.vertices()[e.from].position,
+            before.vertices()[e.to].position,
+        )
+    })
+}
+
+/// Edges of `after` that `before` does not already cover. Split pieces of
+/// an edge that was there are not newly drawn.
+fn newly_drawn_segments(before: &Sketch, after: &Sketch) -> Vec<(Point3, Point3)> {
+    after
+        .edges()
+        .values()
+        .map(|e| {
+            (
+                after.vertices()[e.from].position,
+                after.vertices()[e.to].position,
+            )
+        })
+        .filter(|&(a, b)| !covered_by(before, a, b))
+        .collect()
 }
 
 /// Whether rewriting sketch `before` as `after` drew into it: `after`

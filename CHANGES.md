@@ -129,6 +129,10 @@ missing side again, or drawing any later line of the same shape, closes
 the face. When the faces then enclose a space against the solid, the
 solid is made in the same step.
 
+That close runs only when lines are drawn. Deleting or erasing a line,
+moving drawing, and drawing a hole outline on a face do not close leftover
+loops, raise walls, or make a solid.
+
 Touched files:
 
 - `app/src/tools/LineTool.ts` and its tests
