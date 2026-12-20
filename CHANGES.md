@@ -29,7 +29,9 @@ The running app is named **Ketchup**.
 - `app/index.html` title is `Ketchup`.
 - `app/vite.config.ts` PWA name and short name are `Ketchup` / `Ketchup Beta`.
 - The welcome screen draws the word **Ketchup** as text instead of the
-  outlined Hew wordmark (`app/src/panels/WelcomeScreen.tsx`).
+  outlined Hew wordmark (`app/src/panels/WelcomeScreen.tsx`). The lockup
+  viewBox is tall enough for the ketchup mark, so the bottle is not
+  clipped on the startup rail.
 - Desktop native menus rewrite Hew labels to Ketchup when the JSON is
   parsed (`shells/tauri/src-tauri/src/menu_labels.rs`). The generated
   `menu.*.json` files stay as upstream wrote them.
@@ -190,6 +192,35 @@ Touched files:
 
 Hew’s `brand/hew-*` sources stay in the tree so upstream brand updates
 still merge. Shipped icons are regenerated from the ketchup sources.
+
+## Welcome screen install
+
+The welcome screen offers **Install Ketchup** when the site is not
+already running as an installed app. Chrome and Edge open the browser
+install dialog. Safari shows the Add to Home Screen or Add to Dock
+steps. Firefox is told to use a browser that can install the app. The
+offer is hidden in the desktop shell and in an already installed window.
+
+Touched files:
+
+- `app/src/io/pwaInstall.ts` and its tests
+- `app/src/panels/WelcomeScreen.tsx` and its tests
+- `app/src/main.tsx`
+
+## PWA file handlers
+
+The installable web app declares `.hew` and `.skp` file handlers. On
+desktop Chrome and Edge, installing Ketchup registers those extensions
+with the OS, and opening such a file launches the app and loads the
+document.
+
+Touched files:
+
+- `app/vite.config.ts`
+- `app/src/io/pwaFileLaunch.ts` and its tests
+- `app/src/main.tsx`
+- `app/src/App.tsx`
+- `app/src/pwaManifest.test.ts`
 
 ## Web deploy
 

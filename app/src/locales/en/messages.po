@@ -2461,6 +2461,10 @@ msgstr "Choose color"
 msgid "Choose color…"
 msgstr "Choose color…"
 
+#: src/panels/WelcomeScreen.tsx
+msgid "Choose File, then Add to Dock."
+msgstr "Choose File, then Add to Dock."
+
 #: src/health/healthCopy.ts
 msgid "Choose for each item"
 msgstr "Choose for each item"
@@ -4743,6 +4747,10 @@ msgstr "Finishing this step needed the drawing it just closed and couldn't find 
 msgid "Firefox can run Hew on this computer without any of those changes — slowly, but it works."
 msgstr "Firefox can run Hew on this computer without any of those changes — slowly, but it works."
 
+#: src/panels/WelcomeScreen.tsx
+msgid "Firefox cannot install this site as an app. Open it in Chrome, Edge, or Safari."
+msgstr "Firefox cannot install this site as an app. Open it in Chrome, Edge, or Safari."
+
 #: src/viewport/gpuCapability.ts
 msgid "Firefox couldn't create the 3D graphics context Hew needs (WebGL2)."
 msgstr "Firefox couldn't create the 3D graphics context Hew needs (WebGL2)."
@@ -6043,6 +6051,10 @@ msgstr "Install and Restart"
 #: src/updater/UpdateWindow.tsx
 msgid "Install cancelled. Hew {version} is downloaded and ready when you are."
 msgstr "Install cancelled. Hew {version} is downloaded and ready when you are."
+
+#: src/panels/WelcomeScreen.tsx
+msgid "Install Hew"
+msgstr "Install Hew"
 
 #: src/updater/UpdateWindow.tsx
 msgid "Install Update"
@@ -11328,6 +11340,10 @@ msgstr "Tap a part for its size"
 msgid "tap away to dismiss · hold part to isolate"
 msgstr "tap away to dismiss · hold part to isolate"
 
+#: src/panels/WelcomeScreen.tsx
+msgid "Tap Share, then Add to Home Screen."
+msgstr "Tap Share, then Add to Home Screen."
+
 #. Short dock label for the Tape Measure tool
 #: src/shop/ShopApp.tsx
 msgid "Tape"
@@ -13635,6 +13651,10 @@ msgstr "Use recommended choices"
 #: src/settings/FluentSettingsPage.tsx
 msgid "Use system setting"
 msgstr "Use system setting"
+
+#: src/panels/WelcomeScreen.tsx
+msgid "Use the install icon in the address bar."
+msgstr "Use the install icon in the address bar."
 
 #: src/palette/registry.ts
 msgid "user guide"

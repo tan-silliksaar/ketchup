@@ -128,6 +128,18 @@ function stripPreviewRegistry(): Plugin {
           background_color: '#1b1a17',
           display: 'standalone',
           start_url: '/',
+          // Installed desktop Chromium (Chrome/Edge on Windows, macOS, Linux)
+          // registers these with the OS. Windows matches the extension.
+          file_handlers: [
+            {
+              action: '/',
+              accept: {
+                'application/x-hew': ['.hew'],
+                'application/vnd.sketchup.skp': ['.skp'],
+                'application/octet-stream': ['.hew', '.skp'],
+              },
+            },
+          ],
           icons: [
             {
               src: 'pwa-192x192.png',

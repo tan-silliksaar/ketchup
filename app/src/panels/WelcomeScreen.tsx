@@ -21,7 +21,7 @@
 import { i18n } from '@lingui/core'
 import { t } from '@lingui/core/macro'
 import { Trans, useLingui } from '@lingui/react/macro'
-import { useCallback, useLayoutEffect, type MouseEvent } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useState, type MouseEvent } from 'react'
 import { isTauri } from '../io/fileHost'
 import type { RecentEntry } from '../io/recents'
 import { formatRelativeTime } from '../io/relativeTime'
@@ -29,6 +29,12 @@ import { LENGTH_FORMAT_OPTIONS, type LengthFormat } from '../settings/units'
 import { isComposingKey } from '../input/keyboard'
 import { appVersionString, isBetaBuild } from '../buildInfo'
 import { APP_NAME } from '../branding'
+import {
+  currentInstallOffer,
+  promptPwaInstall,
+  subscribePwaInstall,
+  type InstallOffer,
+} from '../io/pwaInstall'
 import { useBusyReason } from './busyReason'
 
 /** One bundled sample: the asset file under `samples/` plus display copy.
@@ -107,7 +113,7 @@ function HewLockup({ className }: { className?: string }) {
   return (
     <svg
       className={className}
-      viewBox="20 20 500 160"
+      viewBox="0 0 420 200"
       aria-hidden="true"
       focusable="false"
     >
@@ -126,8 +132,9 @@ function HewLockup({ className }: { className?: string }) {
         </g>
       </g>
       <text
-        x="188"
-        y="116"
+        x="176"
+        y="100"
+        dominantBaseline="central"
         fill="currentColor"
         fontSize="52"
         fontWeight="800"
@@ -184,8 +191,10 @@ const WELCOME_CSS = `
 /* The logo lockup: ketchup-red mark (baked in) + wordmark via currentColor.
    Cream on the dark rail, charcoal on the light one — both brand colors. */
 .hw-welcome__lockup {
-  width: 260px;
+  width: 100%;
+  max-width: 260px;
   height: auto;
+  overflow: visible;
   color: #f3ede3;
   filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.28));
 }
@@ -236,6 +245,39 @@ const WELCOME_CSS = `
   padding: 28px 28px 20px;
   overflow-y: auto;
   min-width: 0;
+}
+.hw-welcome__install {
+  margin: 0 0 4px;
+  padding: 14px 14px 12px;
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-panel-item);
+  background: var(--accent-tint-15);
+}
+.hw-welcome__install-btn {
+  display: block;
+  width: 100%;
+  padding: 11px 16px;
+  background: var(--accent-base);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-control);
+  font-family: var(--font-family-ui);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.hw-welcome__install-btn:hover {
+  filter: brightness(1.08);
+}
+.hw-welcome__install-btn:focus-visible {
+  outline: 2px solid var(--accent-border);
+  outline-offset: 2px;
+}
+.hw-welcome__install-hint {
+  margin: 8px 0 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-secondary);
 }
 .hw-welcome__label {
   font-size: var(--font-size-section-header);
@@ -415,6 +457,55 @@ function basename(path: string): string {
   return path.split(/[\\/]/).pop() ?? path
 }
 
+function InstallOfferCard() {
+  const { t } = useLingui()
+  const [offer, setOffer] = useState<InstallOffer>(() => currentInstallOffer({ desktopShell: isTauri }))
+  const [showHint, setShowHint] = useState(false)
+
+  useEffect(() => subscribePwaInstall(() => {
+    setOffer(currentInstallOffer({ desktopShell: isTauri }))
+  }), [])
+
+  if (offer.kind === 'hidden') return null
+
+  const hint = (() => {
+    switch (offer.kind) {
+      case 'ios':
+        return t`Tap Share, then Add to Home Screen.`
+      case 'safari-mac':
+        return t`Choose File, then Add to Dock.`
+      case 'firefox':
+        return t`Firefox cannot install this site as an app. Open it in Chrome, Edge, or Safari.`
+      default:
+        return t`Use the install icon in the address bar.`
+    }
+  })()
+
+  const onInstall = () => {
+    if (offer.kind === 'prompt') {
+      void promptPwaInstall().then((accepted) => {
+        setOffer(currentInstallOffer({ desktopShell: isTauri }))
+        if (!accepted) setShowHint(true)
+      }).catch(() => {
+        setShowHint(true)
+      })
+      return
+    }
+    setShowHint(true)
+  }
+
+  return (
+    <div className="hw-welcome__install" data-testid="welcome-install">
+      <button type="button" className="hw-welcome__install-btn" onClick={onInstall}>
+        {t`Install Hew`}
+      </button>
+      {(showHint || offer.kind !== 'prompt') && (
+        <p className="hw-welcome__install-hint">{hint}</p>
+      )}
+    </div>
+  )
+}
+
 export function WelcomeScreen({
   recentFiles,
   onClose,
@@ -504,6 +595,7 @@ export function WelcomeScreen({
         </aside>
 
         <div className="hw-welcome__pane">
+          <InstallOfferCard />
           <div className="hw-welcome__label">
             <Trans>Sample models</Trans>
           </div>

@@ -19,6 +19,8 @@ const UpdateWindow = React.lazy(() =>
   import('./updater/UpdateWindow.tsx').then((m) => ({ default: m.UpdateWindow })),
 )
 import { isTauri } from './io/fileHost'
+import { installPwaFileLaunch } from './io/pwaFileLaunch'
+import { installPwaInstallCapture } from './io/pwaInstall'
 import { initThemeSync } from './theme/applyTheme'
 import { i18n } from '@lingui/core'
 import { I18nProvider } from '@lingui/react'
@@ -105,6 +107,14 @@ try {
 // windows), and offline availability at the workbench — no wifi, no
 // problem — is the entire point of it existing (`shop/ShopApp.tsx`'s doc
 // comment). Do not add `isShopWindow` to this condition.
+if (!isSettingsWindow && !isLibraryWindow && !isUpdateWindow && !isProbeWindow && !isTauri) {
+  // File-handler launches arrive through launchQueue as soon as the installed
+  // app starts. Install the consumer before React mounts so a cold-start
+  // double-click does not lose the file.
+  installPwaFileLaunch()
+  installPwaInstallCapture()
+}
+
 if (!isSettingsWindow && !isLibraryWindow && !isUpdateWindow && !isProbeWindow && !isTauri && import.meta.env.PROD && 'serviceWorker' in navigator) {
   import('virtual:pwa-register').then(({ registerSW }) =>
     registerSW({ immediate: true }),

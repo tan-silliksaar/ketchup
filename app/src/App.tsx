@@ -221,6 +221,11 @@ import { copiedToast, cutTargets, isCopyableDrawing, nothingToCopyToast, pastedD
 import { prepareImageForPlacement, pictureName } from './tools/imageInfo'
 import { classifyDroppedFile, firstDroppableIndex, firstDroppablePath } from './io/dropRouting'
 import { receiveSiteHandoffFile, siteHandoffRequested, stripSiteHandoffParam, type SiteHandoffFile } from './io/siteHandoff'
+import {
+  subscribePwaFileLaunch,
+  waitForPwaLaunch,
+  type LaunchedFile,
+} from './io/pwaFileLaunch'
 import { browserImageResizer } from './tools/imageResizer'
 import {
   getClipboard,
@@ -4625,6 +4630,49 @@ export default function App() {
     }
   }, [confirmDiscard, applyLoadedBytes, handleToast, clearRecoverySnapshot, runImportPick, runOpenSkp, pulseIfHeld])
 
+  // An installed PWA launched by opening a .hew or .skp. The handle is kept
+  // so Save can write back in place, matching File ▸ Open.
+  const openLaunchedFiles = useCallback(async (files: LaunchedFile[]) => {
+    const launched = files.find((file) => /\.(hew|skp)$/i.test(file.name))
+    if (launched === undefined) {
+      // oxlint-disable-next-line lingui/no-unlocalized-strings -- app error code identifier
+      handleToast(t`Hew cannot open this kind of file.`, 'UnsupportedFileType')
+      return
+    }
+    const scene = sceneRef.current
+    if (scene === null || pulseIfHeld()) return
+    if (openInFlightRef.current || skpOpenStepsRef.current) return
+    openInFlightRef.current = true
+    try {
+      const pristine = isPristineDocument(docSessionRef.current, scene)
+      if (!pristine) {
+        if (!(await confirmDiscard())) return
+        if (pulseIfHeld()) return
+      }
+      if (/\.skp$/i.test(launched.name)) {
+        await runOpenSkp(scene, { name: launched.name, bytes: launched.bytes, handle: launched.handle })
+        return
+      }
+      const discardsUnsaved = docSessionRef.current.dirty
+      const ok = applyLoadedBytes(launched.bytes, {
+        name: launched.name,
+        label: OPEN_FILE_LABELS.hew,
+      })
+      if (!ok) return
+      const openedRef: FileRef = { name: launched.name, format: 'hew', handle: launched.handle }
+      setDocSession(afterOpen(openedRef, Date.now()))
+      if (discardsUnsaved) void clearRecoverySnapshot()
+      void recordRecent(launched.bytes, launched.name)
+    } catch (err: unknown) {
+      handleToast(t`Open failed: ${ph({ reason: friendlyErrorText(err) })}`, undefined, { persistent: true })
+    } finally {
+      openInFlightRef.current = false
+    }
+  }, [confirmDiscard, applyLoadedBytes, handleToast, clearRecoverySnapshot, runOpenSkp, pulseIfHeld])
+  const openLaunchedFilesRef = useRef(openLaunchedFiles)
+  openLaunchedFilesRef.current = openLaunchedFiles
+  const pendingLaunchRef = useRef<LaunchedFile[]>([])
+
   // File ▸ Import…'s explicit, import-only dialog (no `.hew` in its filter) —
   // kept alongside the unified Open dialog above for users who specifically
   // want an import-labeled entry point. Converges on the same runImportPick
@@ -8933,6 +8981,21 @@ export default function App() {
   // Secondary document windows never prompt: a sibling window's live
   // autosave must not be "recovered" into them.
   const pendingHandoffCheckedRef = useRef(false)
+  const launchHandoffDoneRef = useRef(false)
+  // Installed-PWA file launches. Until startup has drained the cold-start
+  // launch, files wait in pendingLaunchRef. After that, a launch while the
+  // app is already running opens immediately.
+  useEffect(() => {
+    if (isTauri) return
+    return subscribePwaFileLaunch((files) => {
+      if (sceneRef.current === null || !launchHandoffDoneRef.current) {
+        pendingLaunchRef.current.push(...files)
+        return
+      }
+      void openLaunchedFilesRef.current(files)
+    })
+  }, [])
+
   useEffect(() => {
     if (state === null || pendingHandoffCheckedRef.current) return
     pendingHandoffCheckedRef.current = true
@@ -9009,6 +9072,17 @@ export default function App() {
         } catch {
           /* not fatal — fall through to the recovery check */
         }
+      }
+      if (!isTauri) {
+        await waitForPwaLaunch()
+        const launched = pendingLaunchRef.current
+        pendingLaunchRef.current = []
+        launchHandoffDoneRef.current = true
+        if (launched.length > 0) {
+          await openLaunchedFilesRef.current(launched)
+          return
+        }
+        if (documentLoadedRef.current) return
       }
       try {
         const listings = await recoveryStoreRef.current.list()

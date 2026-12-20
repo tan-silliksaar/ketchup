@@ -2418,6 +2418,10 @@ msgstr "اختيار لون"
 msgid "Choose color…"
 msgstr "اختيار لون…"
 
+#: src/panels/WelcomeScreen.tsx
+msgid "Choose File, then Add to Dock."
+msgstr ""
+
 #: src/health/healthCopy.ts
 msgid "Choose for each item"
 msgstr "اختر لكل عنصر"
@@ -4672,6 +4676,10 @@ msgstr "احتاج إتمام هذه الخطوة إلى الرسم الذي أ�
 msgid "Firefox can run Hew on this computer without any of those changes — slowly, but it works."
 msgstr "يمكن لـFirefox تشغيل Hew على هذا الحاسوب دون أي من تلك التغييرات — ببطء، لكنه يعمل."
 
+#: src/panels/WelcomeScreen.tsx
+msgid "Firefox cannot install this site as an app. Open it in Chrome, Edge, or Safari."
+msgstr ""
+
 #: src/viewport/gpuCapability.ts
 msgid "Firefox couldn't create the 3D graphics context Hew needs (WebGL2)."
 msgstr "تعذّر على Firefox إنشاء سياق الرسومات ثلاثية الأبعاد الذي يحتاجه Hew (WebGL2)."
@@ -5968,6 +5976,10 @@ msgstr "تثبيت وإعادة التشغيل"
 #: src/updater/UpdateWindow.tsx
 msgid "Install cancelled. Hew {version} is downloaded and ready when you are."
 msgstr "أُلغي التثبيت. تم تنزيل Hew {version} وهو جاهز متى شئت."
+
+#: src/panels/WelcomeScreen.tsx
+msgid "Install Hew"
+msgstr ""
 
 #: src/updater/UpdateWindow.tsx
 msgid "Install Update"
@@ -11180,6 +11192,10 @@ msgstr "انقر على قطعة لمعرفة قياسها"
 msgid "tap away to dismiss · hold part to isolate"
 msgstr "انقر بعيداً للإغلاق · اضغط مطولاً على القطعة لعزلها"
 
+#: src/panels/WelcomeScreen.tsx
+msgid "Tap Share, then Add to Home Screen."
+msgstr ""
+
 #. Short dock label for the Tape Measure tool
 #: src/shop/ShopApp.tsx
 msgid "Tape"
@@ -13453,6 +13469,10 @@ msgstr "استخدام الخيارات الموصى بها"
 #: src/settings/FluentSettingsPage.tsx
 msgid "Use system setting"
 msgstr "استخدام إعداد النظام"
+
+#: src/panels/WelcomeScreen.tsx
+msgid "Use the install icon in the address bar."
+msgstr ""
 
 #: src/palette/registry.ts
 msgid "user guide"

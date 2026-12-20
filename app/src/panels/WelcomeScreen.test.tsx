@@ -11,6 +11,7 @@ import {
   GETTING_STARTED_URL,
 } from './WelcomeScreen'
 import { getShowWelcome, setShowWelcome } from '../settings/welcomeScreen'
+import { resetPwaInstallForTests } from '../io/pwaInstall'
 
 function makeProps() {
   return {
@@ -156,6 +157,56 @@ describe('WelcomeScreen', () => {
     // set units for a new model is self-evident; maintainer playtest).
     expect(screen.queryByText(/sets the default/i)).not.toBeInTheDocument()
     expect(screen.queryByText(/zoomed in/i)).not.toBeInTheDocument()
+  })
+
+  it('offers Install Hew on Chromium and reveals the address-bar hint', () => {
+    const userAgent = navigator.userAgent
+    Object.defineProperty(window.navigator, 'userAgent', {
+      configurable: true,
+      get: () => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+    })
+    try {
+      render(<WelcomeScreen {...makeProps()} />)
+      expect(screen.getByTestId('welcome-install')).toBeInTheDocument()
+      fireEvent.click(screen.getByRole('button', { name: /install hew/i }))
+      expect(screen.getByText(/install icon in the address bar/i)).toBeInTheDocument()
+    } finally {
+      Object.defineProperty(window.navigator, 'userAgent', {
+        configurable: true,
+        get: () => userAgent,
+      })
+      resetPwaInstallForTests()
+    }
+  })
+
+  it('hides the install offer when the app is already running installed', () => {
+    const userAgent = navigator.userAgent
+    const matchMedia = window.matchMedia
+    Object.defineProperty(window.navigator, 'userAgent', {
+      configurable: true,
+      get: () => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+    })
+    window.matchMedia = ((query: string) => ({
+      matches: query === '(display-mode: standalone)',
+      media: query,
+      addEventListener: () => undefined,
+      removeEventListener: () => undefined,
+      addListener: () => undefined,
+      removeListener: () => undefined,
+      dispatchEvent: () => false,
+      onchange: null,
+    })) as typeof window.matchMedia
+    try {
+      render(<WelcomeScreen {...makeProps()} />)
+      expect(screen.queryByTestId('welcome-install')).toBeNull()
+    } finally {
+      Object.defineProperty(window.navigator, 'userAgent', {
+        configurable: true,
+        get: () => userAgent,
+      })
+      window.matchMedia = matchMedia
+      resetPwaInstallForTests()
+    }
   })
 
   it('the show-on-startup checkbox reflects and reports its value', () => {

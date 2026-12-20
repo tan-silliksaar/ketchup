@@ -2461,6 +2461,10 @@ msgstr ""
 msgid "Choose color…"
 msgstr ""
 
+#: src/panels/WelcomeScreen.tsx
+msgid "Choose File, then Add to Dock."
+msgstr ""
+
 #: src/health/healthCopy.ts
 msgid "Choose for each item"
 msgstr ""
@@ -4739,6 +4743,10 @@ msgstr ""
 msgid "Firefox can run Hew on this computer without any of those changes — slowly, but it works."
 msgstr ""
 
+#: src/panels/WelcomeScreen.tsx
+msgid "Firefox cannot install this site as an app. Open it in Chrome, Edge, or Safari."
+msgstr ""
+
 #: src/viewport/gpuCapability.ts
 msgid "Firefox couldn't create the 3D graphics context Hew needs (WebGL2)."
 msgstr ""
@@ -6036,6 +6044,10 @@ msgstr ""
 
 #: src/updater/UpdateWindow.tsx
 msgid "Install cancelled. Hew {version} is downloaded and ready when you are."
+msgstr ""
+
+#: src/panels/WelcomeScreen.tsx
+msgid "Install Hew"
 msgstr ""
 
 #: src/updater/UpdateWindow.tsx
@@ -11322,6 +11334,10 @@ msgstr ""
 msgid "tap away to dismiss · hold part to isolate"
 msgstr ""
 
+#: src/panels/WelcomeScreen.tsx
+msgid "Tap Share, then Add to Home Screen."
+msgstr ""
+
 #. Short dock label for the Tape Measure tool
 #: src/shop/ShopApp.tsx
 msgid "Tape"
@@ -13622,6 +13638,10 @@ msgstr ""
 
 #: src/settings/FluentSettingsPage.tsx
 msgid "Use system setting"
+msgstr ""
+
+#: src/panels/WelcomeScreen.tsx
+msgid "Use the install icon in the address bar."
 msgstr ""
 
 #: src/palette/registry.ts
