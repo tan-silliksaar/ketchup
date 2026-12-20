@@ -52,6 +52,7 @@
   "edit-select-none": "Nichts auswählen",
   "edit-invert-selection": "Auswahl umkehren",
   "edit-delete-guides": "Hilfslinien löschen",
+  "edit-delete-stray-lines": "Delete Stray Lines",
   "edit-group": "Gruppieren",
   "edit-ungroup": "Gruppierung aufheben",
   "edit-make-component": "Komponente erstellen",

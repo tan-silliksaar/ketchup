@@ -139,6 +139,24 @@ Touched files:
 - `crates/kernel/src/document/draft.rs`
 - `crates/kernel/tests/wire_faces_specs.rs`
 
+## Delete Stray Lines
+
+Follow Me and ordinary drawing can leave hundreds of leftover lines:
+blue drawing that belongs to no solid, and orange drawing on a solid’s
+face. Hew can only delete those one by one. Ketchup adds **Delete Stray
+Lines** at the bottom of Edit, with shortcut **Ctrl+Del**. It removes
+every orange or blue line that can go without changing a solid. Imported
+drawing, which uses the plain edge ink, stays. A solid’s own edges stay.
+
+Touched files:
+
+- `app/src/tools/strayLines.ts` and `strayLines.wasm.test.ts`
+- `app/src/panels/MenuBar.tsx` and `MenuBar.test.tsx`
+- `app/src/viewport/Viewport.tsx`, `app/src/App.tsx`
+- `app/src/keymap/defaults.ts`, `app/src/palette/registry.ts`
+- Native menu wiring in `shells/tauri/src-tauri/src/main.rs`
+- Message catalogs and native menu label files
+
 ## Move Point
 
 Hew has no way to move a solid’s corner: a line drawn from that corner is

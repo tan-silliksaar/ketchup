@@ -8536,6 +8536,7 @@ export default function App() {
       case 'toggle-tangent-edges': setTangentEdgesVisible((v) => !v); break
       case 'toggle-section-active': viewportApi.current?.toggleSectionActive(); break
       case 'edit-delete-guides':  viewportApi.current?.deleteAllGuides(); break
+      case 'edit-delete-stray-lines': viewportApi.current?.deleteStrayLines(); break
       case 'zoom-extents':        handleZoomExtentsRef.current(); break
       case 'view-top':            viewportApi.current?.setStandardView('top'); break
       case 'view-bottom':         viewportApi.current?.setStandardView('bottom'); break
@@ -10589,6 +10590,7 @@ export default function App() {
         onToggleGuides={() => setShowGuides((v) => !v)}
         onToggleTangentEdges={() => setTangentEdgesVisible((v) => !v)}
         onDeleteGuides={() => { if (!pulseIfHeld()) viewportApi.current?.deleteAllGuides() }}
+        onDeleteStrayLines={() => { if (!pulseIfHeld()) viewportApi.current?.deleteStrayLines() }}
         sectionPlaneChecked={sectionPlaneMenuState.checked}
         sectionPlaneExists={sectionPlaneMenuState.exists}
         onToggleSectionActive={() => { if (!pulseIfHeld()) viewportApi.current?.toggleSectionActive() }}

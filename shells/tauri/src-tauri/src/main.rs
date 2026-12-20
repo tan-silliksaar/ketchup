@@ -1587,6 +1587,7 @@ fn menu_action_for(id: &str) -> Option<&'static str> {
         "edit-unlock-selected" => "edit-unlock-selected",
         "edit-unlock-all" => "edit-unlock-all",
         "edit-delete-guides" => "edit-delete-guides",
+        "edit-delete-stray-lines" => "edit-delete-stray-lines",
         "edit-select-all" => "edit-select-all",
         "edit-select-none" => "edit-select-none",
         "edit-invert-selection" => "edit-invert-selection",
@@ -4827,6 +4828,14 @@ fn main() {
                 None,
                 None,
             )?;
+            let edit_delete_stray_lines = gated_item(
+                handle,
+                &mut gated,
+                "edit-delete-stray-lines",
+                lbl!("edit-delete-stray-lines"),
+                Some("Ctrl+Delete"),
+                Some("Ctrl+Delete"),
+            )?;
 
             // Object commands (previously buttons inside the Outliner panel —
             // they belong in the menu bar, enabled per selection via
@@ -5055,6 +5064,7 @@ fn main() {
                 .item(&unlock_menu)
                 .separator()
                 .item(&edit_delete_guides)
+                .item(&edit_delete_stray_lines)
                 .build()?;
 
             // ----------------------------------------------------------------

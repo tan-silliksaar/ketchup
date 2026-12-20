@@ -36,6 +36,7 @@ export const NATIVE_MENU_COMMANDS: Readonly<Record<string, string>> = {
   'edit-unlock-selected': 'edit-unlock-selected',
   'edit-unlock-all': 'edit-unlock-all',
   'edit-delete-guides': 'edit-delete-guides',
+  'edit-delete-stray-lines': 'edit-delete-stray-lines',
   'edit-select-all': 'edit-select-all',
   'edit-select-none': 'edit-select-none',
   'edit-invert-selection': 'edit-invert-selection',

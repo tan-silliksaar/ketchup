@@ -177,6 +177,17 @@ describe('MenuBar', () => {
     expect(screen.getByText('Undo')).toBeInTheDocument()
   })
 
+  it('puts Delete Stray Lines at the bottom of Edit and calls it', () => {
+    const onDeleteStrayLines = vi.fn()
+    render(<MenuBar {...defaultProps} onDeleteStrayLines={onDeleteStrayLines} />)
+    fireEvent.click(screen.getByRole('button', { name: /edit/i }))
+    const guides = screen.getByText('Delete Guide Lines')
+    const stray = screen.getByText('Delete Stray Lines')
+    expect(guides.compareDocumentPosition(stray) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    fireEvent.mouseDown(stray)
+    expect(onDeleteStrayLines).toHaveBeenCalledOnce()
+  })
+
   it('calls onUndo when Edit > Undo is mousedown-clicked and canUndo=true', () => {
     const onUndo = vi.fn()
     render(<MenuBar {...defaultProps} canUndo={true} onUndo={onUndo} />)

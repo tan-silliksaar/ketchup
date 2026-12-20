@@ -3782,6 +3782,13 @@ msgstr ""
 msgid "Delete sketch"
 msgstr ""
 
+#: src/i18n/nativeMenu.ts
+#: src/palette/registry.ts
+#: src/panels/MenuBar.tsx
+#: src/viewport/Viewport.tsx
+msgid "Delete Stray Lines"
+msgstr ""
+
 #: src/panels/TagsPanel.tsx
 msgid "Delete tag (objects are kept)"
 msgstr ""
@@ -9416,6 +9423,10 @@ msgstr ""
 
 #: src/panels/library/LibraryDetailPane.tsx
 msgid "Remove keyword {kw}"
+msgstr ""
+
+#: src/palette/registry.ts
+msgid "Remove leftover orange and blue drawing that is not part of a solid."
 msgstr ""
 
 #: src/health/healthCopy.ts

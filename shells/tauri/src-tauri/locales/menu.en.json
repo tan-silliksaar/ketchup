@@ -52,6 +52,7 @@
   "edit-select-none": "Select None",
   "edit-invert-selection": "Invert Selection",
   "edit-delete-guides": "Delete Guide Lines",
+  "edit-delete-stray-lines": "Delete Stray Lines",
   "edit-group": "Group",
   "edit-ungroup": "Ungroup",
   "edit-make-component": "Make Component",

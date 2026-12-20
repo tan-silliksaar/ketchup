@@ -3786,6 +3786,13 @@ msgstr "Delete Scene failed: {reason}"
 msgid "Delete sketch"
 msgstr "Delete sketch"
 
+#: src/i18n/nativeMenu.ts
+#: src/palette/registry.ts
+#: src/panels/MenuBar.tsx
+#: src/viewport/Viewport.tsx
+msgid "Delete Stray Lines"
+msgstr "Delete Stray Lines"
+
 #: src/panels/TagsPanel.tsx
 msgid "Delete tag (objects are kept)"
 msgstr "Delete tag (objects are kept)"
@@ -9423,6 +9430,10 @@ msgstr "Remove every construction guide."
 #: src/panels/library/LibraryDetailPane.tsx
 msgid "Remove keyword {kw}"
 msgstr "Remove keyword {kw}"
+
+#: src/palette/registry.ts
+msgid "Remove leftover orange and blue drawing that is not part of a solid."
+msgstr "Remove leftover orange and blue drawing that is not part of a solid."
 
 #: src/health/healthCopy.ts
 msgid "Remove paper-thin overlaps"

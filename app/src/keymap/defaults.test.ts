@@ -88,6 +88,7 @@ describe('default bindings', () => {
     expect(b['edit-delete']).toEqual(['Delete', 'Backspace'])
     expect(b['edit-select-all']).toEqual(['Ctrl+A'])
     expect(b['edit-select-none']).toEqual(['Ctrl+Shift+A'])
+    expect(b['edit-delete-stray-lines']).toEqual(['Ctrl+Delete'])
     expect(b['edit-group']).toEqual(['Ctrl+G'])
     expect(b['edit-ungroup']).toEqual(['Ctrl+Shift+G'])
     expect(b['toggle-model-info']).toEqual(['Ctrl+Shift+I'])

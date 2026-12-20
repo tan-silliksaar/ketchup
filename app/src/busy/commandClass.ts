@@ -56,6 +56,7 @@ const CLASSES: Readonly<Record<string, BusyClass>> = {
   // ---- Edit and Object verbs ----
   'edit-delete': 'blocked',
   'edit-delete-guides': 'blocked',
+  'edit-delete-stray-lines': 'blocked',
   'edit-group': 'blocked',
   'edit-ungroup': 'blocked',
   'ungroup': 'blocked',

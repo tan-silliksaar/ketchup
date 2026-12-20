@@ -3648,6 +3648,13 @@ msgstr "Не удалось удалить сцену: {reason}"
 msgid "Delete sketch"
 msgstr "Удалить эскиз"
 
+#: src/i18n/nativeMenu.ts
+#: src/palette/registry.ts
+#: src/panels/MenuBar.tsx
+#: src/viewport/Viewport.tsx
+msgid "Delete Stray Lines"
+msgstr ""
+
 #: src/panels/TagsPanel.tsx
 msgid "Delete tag (objects are kept)"
 msgstr "Удалить тег (объекты сохраняются)"
@@ -9139,6 +9146,10 @@ msgstr "Удалить все направляющие построения."
 #: src/panels/library/LibraryDetailPane.tsx
 msgid "Remove keyword {kw}"
 msgstr "Удалить ключевое слово {kw}"
+
+#: src/palette/registry.ts
+msgid "Remove leftover orange and blue drawing that is not part of a solid."
+msgstr ""
 
 #: src/health/healthCopy.ts
 msgid "Remove paper-thin overlaps"

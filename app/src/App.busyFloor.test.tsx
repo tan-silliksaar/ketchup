@@ -229,7 +229,7 @@ const settle = (ms = 50) => act(() => new Promise<void>((r) => setTimeout(r, ms)
 const VIEWPORT_COMMANDS = [
   'zoomExtents', 'setStandardView', 'goHomeView', 'toggleProjection', 'toggleFlyLatched',
   'runUndo', 'runRedo', 'selectAll', 'invertSelection', 'resetAxes', 'toggleSectionActive',
-  'deleteAllGuides', 'runBoolean', 'runGroup', 'runUngroup', 'runReparent', 'runDelete',
+  'deleteAllGuides', 'deleteStrayLines', 'runBoolean', 'runGroup', 'runUngroup', 'runReparent', 'runDelete',
   'runMakeComponent', 'runPlaceInstance', 'runExplodeInstance', 'runMakeUnique', 'runFlipAlong',
   'armLibraryPlacement', 'exportGlb',
 ] as const
@@ -633,6 +633,7 @@ const HANDLERS: Array<[string, (t: Things) => unknown]> = [
   ['Edit ▸ Redo', () => probe.menu.onRedo()],
   ['Edit ▸ Delete', () => probe.menu.onDelete()],
   ['Edit ▸ Delete Guides', () => probe.menu.onDeleteGuides()],
+  ['Edit ▸ Delete Stray Lines', () => probe.menu.onDeleteStrayLines()],
   ['Edit ▸ Group (menu action)', () => probe.menu.onEditAction('edit-group')],
   ['Draw ▸ Rectangle', () => probe.menu.onSelectTool('Rectangle')],
   ['Tools ▸ Fillet', () => probe.menu.onSelectTool('Fillet')],

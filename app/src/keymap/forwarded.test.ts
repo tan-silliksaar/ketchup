@@ -65,6 +65,7 @@ const DEFAULT_CLASSES: Record<string, ForwardClass> = {
   'edit-paste': 'never',
   'edit-paste-in-place': 'never',
   'edit-delete': 'never',
+  'edit-delete-stray-lines': 'never',
   'edit-select-all': 'never',
   'edit-select-none': 'never',
   'edit-group': 'never',
@@ -130,7 +131,7 @@ describe('the table of what a forwarded key may run', () => {
   })
 
   it('never lets through saving, deleting, cutting, files, printing or export', () => {
-    for (const id of ['save', 'save-as', 'revert-to-saved', 'new', 'open', 'close', 'import', 'import-image', 'export', 'print', 'open-on-phone', 'edit-delete', 'edit-delete-guides', 'edit-cut', 'purge-unused', 'make-solid', 'bake-smooth', 'save-to-library', 'toggle-axes', 'toggle-section-active', 'toggle-fly', 'report-bug']) {
+    for (const id of ['save', 'save-as', 'revert-to-saved', 'new', 'open', 'close', 'import', 'import-image', 'export', 'print', 'open-on-phone', 'edit-delete', 'edit-delete-guides', 'edit-delete-stray-lines', 'edit-cut', 'purge-unused', 'make-solid', 'bake-smooth', 'save-to-library', 'toggle-axes', 'toggle-section-active', 'toggle-fly', 'report-bug']) {
       expect(forwardClassOf(id), id).toBe('never')
     }
   })
@@ -357,7 +358,7 @@ describe('dispatchForwardedKey', () => {
 
     it('a tool taking a typed measurement keeps the keys it claims, asked with the raw key', () => {
       const toolCapturesKey = vi.fn((k: string) => k === 'm' || k === 'M')
-      const { run } = mount({ toolCapturesKey })
+      const { run } = mount({ toolCapturesKey, toolHasTypedEntry: () => true })
       expect(dispatchForwardedKey(key({ key: 'm' }), WRITER)).toBeNull()
       expect(toolCapturesKey).toHaveBeenCalledWith('m')
       expect(dispatchForwardedKey(key({ key: ' ' }), WRITER)).toBe('tool-select')

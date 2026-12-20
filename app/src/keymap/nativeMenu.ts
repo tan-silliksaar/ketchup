@@ -69,7 +69,7 @@ export const MAC_SYSTEM_CHORDS: ReadonlySet<string> = new Set(['Meta+Q', 'Meta+H
 /** Every command the native menu can dispatch, whichever build. */
 export const ALL_NATIVE_COMMANDS: readonly string[] = [
   'close', 'draw-3d-text', 'edit-copy', 'edit-cut', 'edit-delete',
-  'edit-delete-guides', 'edit-explode', 'edit-group', 'edit-intersect',
+  'edit-delete-guides', 'edit-delete-stray-lines', 'edit-explode', 'edit-group', 'edit-intersect',
   'edit-invert-selection', 'edit-make-component', 'edit-make-unique',
   'edit-paste', 'edit-paste-in-place', 'edit-place-copy', 'edit-select-all',
   'edit-select-none', 'edit-subtract', 'edit-ungroup', 'edit-union', 'export',

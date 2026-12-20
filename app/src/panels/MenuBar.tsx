@@ -208,6 +208,8 @@ export interface MenuBarProps {
   onToggleTangentEdges?: () => void
   /** Delete every construction guide (Edit ▸ Delete Guide Lines). */
   onDeleteGuides?: () => void
+  /** Delete leftover orange and blue drawing (Edit ▸ Delete Stray Lines). */
+  onDeleteStrayLines?: () => void
   /** View ▸ Section Cut's check state: true only when a section is BOTH
    * placed and active — SketchUp's "Active Cut" — derived by the caller
    * from the section manager's own state (`getSectionState`), never a
@@ -1019,6 +1021,7 @@ export function MenuBar({
   onToggleGuides,
   onToggleTangentEdges,
   onDeleteGuides,
+  onDeleteStrayLines,
   sectionPlaneChecked = false,
   sectionPlaneExists = false,
   onToggleSectionActive,
@@ -1417,6 +1420,11 @@ export function MenuBar({
               label={t`Delete Guide Lines`} command="edit-delete-guides"
               shortcut={sc('edit-delete-guides')}
               onClick={withClose(() => onDeleteGuides?.())}
+            />
+            <MenuItem
+              label={t`Delete Stray Lines`} command="edit-delete-stray-lines"
+              shortcut={sc('edit-delete-stray-lines')}
+              onClick={withClose(() => onDeleteStrayLines?.())}
             />
             {renderExtraTail('edit')}
           </DropdownPanel>

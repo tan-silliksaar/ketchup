@@ -65,6 +65,7 @@ const BLOCKED = [
   // Edit and Object verbs.
   'edit-delete',
   'edit-delete-guides',
+  'edit-delete-stray-lines',
   'edit-group',
   'edit-ungroup',
   'edit-make-component',

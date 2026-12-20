@@ -52,6 +52,7 @@
   "edit-select-none": "Снять выделение",
   "edit-invert-selection": "Инвертировать выделение",
   "edit-delete-guides": "Удалить направляющие линии",
+  "edit-delete-stray-lines": "Delete Stray Lines",
   "edit-group": "Группа",
   "edit-ungroup": "Разгруппировать",
   "edit-make-component": "Создать компонент",

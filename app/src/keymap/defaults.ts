@@ -91,6 +91,8 @@ function allDefaultBindings({ isMac, isDesktop }: KeymapPlatform): Bindings {
     // SketchUp for Mac's binding: the Windows Ctrl+T is the browser's new
     // tab key, so the Shift chord is the one that works everywhere.
     'edit-select-none': ['Mod+Shift+A'],
+    // Ctrl on every platform: the Mac Command key stays with Delete.
+    'edit-delete-stray-lines': ['Ctrl+Delete'],
     'edit-group': ['Mod+G'],
     'edit-ungroup': ['Mod+Shift+G'],
 

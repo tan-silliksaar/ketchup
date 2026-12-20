@@ -88,6 +88,7 @@ export const NATIVE_MENU_LABELS: Record<string, MessageDescriptor> = {
   'edit-select-none': msg`Select None`,
   'edit-invert-selection': msg`Invert Selection`,
   'edit-delete-guides': msg`Delete Guide Lines`,
+  'edit-delete-stray-lines': msg`Delete Stray Lines`,
   'edit-group': msg`Group`,
   'edit-ungroup': msg`Ungroup`,
   'edit-make-component': msg`Make Component`,

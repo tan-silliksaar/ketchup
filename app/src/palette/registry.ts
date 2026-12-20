@@ -246,6 +246,7 @@ function actionEntries(): PaletteEntry[] {
     { id: 'edit-paste-in-place', label: t`Paste In Place`, description: t`Insert the clipboard at its original position.`, group: 'Actions', synonyms: [t`paste in-place`], gate: 'clipboardHasContent' },
     { id: 'edit-delete', label: t`Delete`, description: t`Delete the current selection.`, group: 'Actions', synonyms: [t`remove`, t`erase`], gate: 'selection' },
     { id: 'edit-delete-guides', label: t`Delete Guide Lines`, description: t`Remove every construction guide.`, group: 'Actions' },
+    { id: 'edit-delete-stray-lines', label: t`Delete Stray Lines`, description: t`Remove leftover orange and blue drawing that is not part of a solid.`, group: 'Actions' },
     { id: 'edit-group', label: t`Group`, description: t`Group the selected objects so they move together.`, group: 'Actions', synonyms: [t`make group`], gate: 'canGroup' },
     { id: 'edit-ungroup', label: t`Ungroup`, description: t`Dissolve the selected group back into its members.`, group: 'Actions', synonyms: [t`dissolve group`], gate: 'canUngroup' },
     { id: 'edit-make-component', label: t`Make Component`, description: t`Turn the selection into a reusable component definition.`, group: 'Actions', synonyms: [t`create component`, t`component`], gate: 'canMakeComponent' },

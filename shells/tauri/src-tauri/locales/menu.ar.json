@@ -52,6 +52,7 @@
   "edit-select-none": "إلغاء التحديد",
   "edit-invert-selection": "عكس التحديد",
   "edit-delete-guides": "حذف الخطوط الإرشادية",
+  "edit-delete-stray-lines": "Delete Stray Lines",
   "edit-group": "تجميع",
   "edit-ungroup": "فك التجميع",
   "edit-make-component": "إنشاء مكوّن",
