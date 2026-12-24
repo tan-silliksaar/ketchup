@@ -100,6 +100,7 @@ fn function<'a>(source: &'a str, name: &str) -> &'a str {
 fn never_greyed_one_by_one(id: &str) -> bool {
     id == "app-settings"
         || id == "app-check-updates"
+        || id == "help-version"
         || id == "recent-clear"
         || id.starts_with("recent:")
         || id.starts_with("win-focus:")

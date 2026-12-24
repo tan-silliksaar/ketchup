@@ -265,6 +265,13 @@ exports[`with no contributed props > the contextual dock with an object 1`] = `
 </span>
 <span style="font-size: var(--font-size-dock-label, 11px); font-weight: 400; white-space: nowrap;">Push/Pull</span>
 </button>
+<button type="button" data-dock-verb="tool-fillet" aria-pressed="false" aria-disabled="false" title="Fillet" style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px var(--space-6, 13px); min-width: 60px; border: 1px solid transparent; border-radius: var(--radius-panel-item, 11px); background: none; color: var(--text-secondary); opacity: 1; cursor: pointer; font-family: var(--font-family-ui);">
+<span aria-hidden="true" style="width: 21px; height: 21px; display: block; overflow: hidden; flex-shrink: 0;">
+<svg fill="currentColor" width="21" height="21" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
+</svg>
+</span>
+<span style="font-size: var(--font-size-dock-label, 11px); font-weight: 400; white-space: nowrap;">Fillet</span>
+</button>
 <button type="button" data-dock-verb="tool-move" aria-pressed="false" aria-disabled="false" title="Move" style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px var(--space-6, 13px); min-width: 60px; border: 1px solid transparent; border-radius: var(--radius-panel-item, 11px); background: none; color: var(--text-secondary); opacity: 1; cursor: pointer; font-family: var(--font-family-ui);">
 <span aria-hidden="true" style="width: 21px; height: 21px; display: block; overflow: hidden; flex-shrink: 0;">
 <svg fill="currentColor" width="21" height="21" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
@@ -767,6 +774,7 @@ exports[`with no contributed props > the menu bar with Help open 1`] = `
 <div style="position: relative; height: 100%;">
 <button style="padding: 0px 12px; height: 100%; display: flex; align-items: center; font-size: var(--font-size-menu-item, 13px); color: var(--accent-text-on-tint, #fff); background: var(--accent-tint-15, #3a5e9e); cursor: pointer; border: medium; font-family: var(--font-family-ui); white-space: nowrap; border-radius: var(--radius-control, 0);">Help</button>
 <div style="position: absolute; top: 100%; inset-inline-start: 0px; min-width: 180px; background: var(--surface-overlay, #2a2a2a); backdrop-filter: blur(12px); border: 1px solid var(--border-strong, #4a4a4a); border-radius: 0 0 var(--radius-control, 4px) var(--radius-control, 4px); box-shadow: var(--shadow-dock, 0 4px 12px rgba(0,0,0,0.5)); z-index: 1000; padding-top: 4px; padding-bottom: 4px;">
+<div data-testid="ketchup-version" style="padding: 5px 16px; font-size: var(--font-size-menu-item, 13px); color: var(--text-faint, #666); font-family: var(--font-family-ui); white-space: nowrap;">1.0.4</div>
 <div style="display: flex; justify-content: space-between; align-items: center; padding: 5px 16px; font-size: var(--font-size-menu-item, 13px); color: var(--text-secondary, #ddd); cursor: pointer; font-family: var(--font-family-ui); gap: 32px; white-space: nowrap; background: none;">
 <span style="display: flex; align-items: center; gap: 6px;">
 <span style="width: 12px;" aria-hidden="true">
@@ -1012,6 +1020,12 @@ exports[`with no contributed props > the menu bar with Tools open 1`] = `
 <div style="display: flex; justify-content: space-between; align-items: center; padding: 5px 16px; font-size: var(--font-size-menu-item, 13px); color: var(--text-secondary, #ddd); cursor: pointer; font-family: var(--font-family-ui); gap: 32px; white-space: nowrap; background: none;">
 <span style="display: flex; align-items: center; gap: 6px;">
 <span style="width: 12px; font-size: 10px; color: var(--accent-base, #7aaaee);">
+</span>Hole</span>
+<span style="font-family: var(--font-family-mono); font-size: var(--font-size-kbd, 11px); color: var(--text-faint, #888); white-space: nowrap; direction: ltr; unicode-bidi: isolate;">Shift+C</span>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 5px 16px; font-size: var(--font-size-menu-item, 13px); color: var(--text-secondary, #ddd); cursor: pointer; font-family: var(--font-family-ui); gap: 32px; white-space: nowrap; background: none;">
+<span style="display: flex; align-items: center; gap: 6px;">
+<span style="width: 12px; font-size: 10px; color: var(--accent-base, #7aaaee);">
 </span>Follow Me</span>
 </div>
 <div style="display: flex; justify-content: space-between; align-items: center; padding: 5px 16px; font-size: var(--font-size-menu-item, 13px); color: var(--text-secondary, #ddd); cursor: pointer; font-family: var(--font-family-ui); gap: 32px; white-space: nowrap; background: none;">
@@ -1019,6 +1033,17 @@ exports[`with no contributed props > the menu bar with Tools open 1`] = `
 <span style="width: 12px; font-size: 10px; color: var(--accent-base, #7aaaee);">
 </span>Offset</span>
 <span style="font-family: var(--font-family-mono); font-size: var(--font-size-kbd, 11px); color: var(--text-faint, #888); white-space: nowrap; direction: ltr; unicode-bidi: isolate;">F</span>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 5px 16px; font-size: var(--font-size-menu-item, 13px); color: var(--text-secondary, #ddd); cursor: pointer; font-family: var(--font-family-ui); gap: 32px; white-space: nowrap; background: none;">
+<span style="display: flex; align-items: center; gap: 6px;">
+<span style="width: 12px; font-size: 10px; color: var(--accent-base, #7aaaee);">
+</span>Fillet</span>
+<span style="font-family: var(--font-family-mono); font-size: var(--font-size-kbd, 11px); color: var(--text-faint, #888); white-space: nowrap; direction: ltr; unicode-bidi: isolate;">Shift+F</span>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 5px 16px; font-size: var(--font-size-menu-item, 13px); color: var(--text-secondary, #ddd); cursor: pointer; font-family: var(--font-family-ui); gap: 32px; white-space: nowrap; background: none;">
+<span style="display: flex; align-items: center; gap: 6px;">
+<span style="width: 12px;" aria-hidden="true">
+</span>Chamfer</span>
 </div>
 <div style="height: 1px; background: var(--border-hairline, #444); margin: 4px 0px;">
 </div>
@@ -1337,6 +1362,14 @@ exports[`with no contributed props > the tool rail (narrow=false) 1`] = `
 <span style="flex: 1 1 0%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Push/Pull</span>
 <span class="hew-ltr" style="font-family: var(--font-family-mono); font-size: var(--font-size-kbd); font-weight: 600; line-height: 1; padding: 1.5px 5px; border-radius: var(--radius-kbd); white-space: nowrap; color: var(--kbd-text); background: var(--kbd-bg); border: 1px solid var(--kbd-border);">P</span>
 </button>
+<button type="button" role="radio" aria-checked="false" aria-label="Hole" title="Hole (Shift+C)" style="display: flex; align-items: center; gap: var(--space-4); padding: 6px var(--space-4); border-radius: var(--radius-control); border: medium; width: 100%; text-align: start; cursor: pointer; font-family: var(--font-family-ui); font-size: var(--font-size-tool-row); font-weight: 400; color: var(--text-secondary); background: none; box-shadow: none;">
+<span aria-hidden="true" style="width: 16px; height: 16px; display: block; overflow: hidden; flex-shrink: 0;">
+<svg fill="currentColor" width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
+</svg>
+</span>
+<span style="flex: 1 1 0%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Hole</span>
+<span class="hew-ltr" style="font-family: var(--font-family-mono); font-size: var(--font-size-kbd); font-weight: 600; line-height: 1; padding: 1.5px 5px; border-radius: var(--radius-kbd); white-space: nowrap; color: var(--kbd-text); background: var(--kbd-bg); border: 1px solid var(--kbd-border);">Shift+C</span>
+</button>
 <button type="button" role="radio" aria-checked="false" aria-label="Follow Me" title="Follow Me" style="display: flex; align-items: center; gap: var(--space-4); padding: 6px var(--space-4); border-radius: var(--radius-control); border: medium; width: 100%; text-align: start; cursor: pointer; font-family: var(--font-family-ui); font-size: var(--font-size-tool-row); font-weight: 400; color: var(--text-secondary); background: none; box-shadow: none;">
 <span aria-hidden="true" style="width: 16px; height: 16px; display: block; overflow: hidden; flex-shrink: 0;">
 <svg fill="currentColor" width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
@@ -1351,6 +1384,14 @@ exports[`with no contributed props > the tool rail (narrow=false) 1`] = `
 </span>
 <span style="flex: 1 1 0%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Offset</span>
 <span class="hew-ltr" style="font-family: var(--font-family-mono); font-size: var(--font-size-kbd); font-weight: 600; line-height: 1; padding: 1.5px 5px; border-radius: var(--radius-kbd); white-space: nowrap; color: var(--kbd-text); background: var(--kbd-bg); border: 1px solid var(--kbd-border);">F</span>
+</button>
+<button type="button" role="radio" aria-checked="false" aria-label="Fillet" title="Fillet (Shift+F)" style="display: flex; align-items: center; gap: var(--space-4); padding: 6px var(--space-4); border-radius: var(--radius-control); border: medium; width: 100%; text-align: start; cursor: pointer; font-family: var(--font-family-ui); font-size: var(--font-size-tool-row); font-weight: 400; color: var(--text-secondary); background: none; box-shadow: none;">
+<span aria-hidden="true" style="width: 16px; height: 16px; display: block; overflow: hidden; flex-shrink: 0;">
+<svg fill="currentColor" width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
+</svg>
+</span>
+<span style="flex: 1 1 0%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Fillet</span>
+<span class="hew-ltr" style="font-family: var(--font-family-mono); font-size: var(--font-size-kbd); font-weight: 600; line-height: 1; padding: 1.5px 5px; border-radius: var(--radius-kbd); white-space: nowrap; color: var(--kbd-text); background: var(--kbd-bg); border: 1px solid var(--kbd-border);">Shift+F</span>
 </button>
 <button type="button" role="radio" aria-checked="false" aria-label="Move" title="Move (M)" style="display: flex; align-items: center; gap: var(--space-4); padding: 6px var(--space-4); border-radius: var(--radius-control); border: medium; width: 100%; text-align: start; cursor: pointer; font-family: var(--font-family-ui); font-size: var(--font-size-tool-row); font-weight: 400; color: var(--text-secondary); background: none; box-shadow: none;">
 <span aria-hidden="true" style="width: 16px; height: 16px; display: block; overflow: hidden; flex-shrink: 0;">
@@ -1512,6 +1553,12 @@ exports[`with no contributed props > the tool rail (narrow=true) 1`] = `
 </svg>
 </span>
 </button>
+<button type="button" role="radio" aria-checked="false" aria-label="Hole" title="Hole (Shift+C)" style="display: flex; align-items: center; gap: var(--space-4); padding: 6px var(--space-4); border-radius: var(--radius-control); border: medium; width: 100%; text-align: start; cursor: pointer; font-family: var(--font-family-ui); font-size: var(--font-size-tool-row); font-weight: 400; color: var(--text-secondary); background: none; box-shadow: none;">
+<span aria-hidden="true" style="width: 16px; height: 16px; display: block; overflow: hidden; flex-shrink: 0;">
+<svg fill="currentColor" width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
+</svg>
+</span>
+</button>
 <button type="button" role="radio" aria-checked="false" aria-label="Follow Me" title="Follow Me" style="display: flex; align-items: center; gap: var(--space-4); padding: 6px var(--space-4); border-radius: var(--radius-control); border: medium; width: 100%; text-align: start; cursor: pointer; font-family: var(--font-family-ui); font-size: var(--font-size-tool-row); font-weight: 400; color: var(--text-secondary); background: none; box-shadow: none;">
 <span aria-hidden="true" style="width: 16px; height: 16px; display: block; overflow: hidden; flex-shrink: 0;">
 <svg fill="currentColor" width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
@@ -1519,6 +1566,12 @@ exports[`with no contributed props > the tool rail (narrow=true) 1`] = `
 </span>
 </button>
 <button type="button" role="radio" aria-checked="false" aria-label="Offset" title="Offset (F)" style="display: flex; align-items: center; gap: var(--space-4); padding: 6px var(--space-4); border-radius: var(--radius-control); border: medium; width: 100%; text-align: start; cursor: pointer; font-family: var(--font-family-ui); font-size: var(--font-size-tool-row); font-weight: 400; color: var(--text-secondary); background: none; box-shadow: none;">
+<span aria-hidden="true" style="width: 16px; height: 16px; display: block; overflow: hidden; flex-shrink: 0;">
+<svg fill="currentColor" width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
+</svg>
+</span>
+</button>
+<button type="button" role="radio" aria-checked="false" aria-label="Fillet" title="Fillet (Shift+F)" style="display: flex; align-items: center; gap: var(--space-4); padding: 6px var(--space-4); border-radius: var(--radius-control); border: medium; width: 100%; text-align: start; cursor: pointer; font-family: var(--font-family-ui); font-size: var(--font-size-tool-row); font-weight: 400; color: var(--text-secondary); background: none; box-shadow: none;">
 <span aria-hidden="true" style="width: 16px; height: 16px; display: block; overflow: hidden; flex-shrink: 0;">
 <svg fill="currentColor" width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
 </svg>

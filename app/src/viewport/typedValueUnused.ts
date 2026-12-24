@@ -15,6 +15,7 @@ export function typedValueUnusedMessage(tool: string): string {
     case 'Line': return t`Line has no value to type right now.`
     case 'Rectangle': return t`Rectangle has no value to type right now.`
     case 'Circle': return t`Circle has no value to type right now.`
+    case 'Hole': return t`Hole has no value to type right now.`
     case 'Polygon': return t`Polygon has no value to type right now.`
     case 'Arc': return t`Arc has no value to type right now.`
     case 'Push/Pull': return t`Push/Pull has no value to type right now.`

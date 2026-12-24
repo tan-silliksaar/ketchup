@@ -142,10 +142,10 @@ describe('itemTools', () => {
 })
 
 describe('realSourcesDeps', () => {
-  it('wires the settings: profiles from the preview wall, auto-check from the setting, catalog from the env', async () => {
+  it('wires the settings: profiles on, auto-check from the setting, catalog from the env', async () => {
     const deps = realSourcesDeps()
     expect(deps.catalogUrl).toBe(DEFAULT_CATALOG_URL)
-    expect(typeof deps.profilesEnabled()).toBe('boolean')
+    expect(deps.profilesEnabled()).toBe(true)
     localStorage.setItem('hew.settings.checkSources', 'false')
     expect(deps.autoCheckEnabled()).toBe(false)
     localStorage.removeItem('hew.settings.checkSources')

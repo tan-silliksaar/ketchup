@@ -475,7 +475,7 @@ fn insert_item(ctx: &mut Ctx, params: &Value) -> Result<Value, CmdError> {
     if is_profile {
         return Err(CmdError::Refusal(Refusal::api(
             "profile_not_insertable",
-            crate::preview::api_copy("profile_not_insertable"),
+            "Profiles are used by the Fillet tool, not inserted. Pick it in the Fillet tool's profile chip.",
         )));
     }
     if library_meta_text(&item_doc, "category").as_deref() == Some("material") {

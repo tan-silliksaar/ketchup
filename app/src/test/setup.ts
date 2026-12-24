@@ -65,13 +65,25 @@ class MemoryStorage implements Storage {
   }
 }
 
-const g = globalThis as { localStorage?: Storage; sessionStorage?: Storage }
+const g = globalThis as {
+  localStorage?: Storage
+  sessionStorage?: Storage
+  Storage?: typeof Storage
+}
+// Node 26 has neither Web Storage nor the Storage constructor. Tests that
+// spy on Storage.prototype need the same class the polyfill instantiates.
+if (g.Storage === undefined) g.Storage = MemoryStorage as unknown as typeof Storage
 if (g.localStorage === undefined) g.localStorage = new MemoryStorage()
 if (g.sessionStorage === undefined) g.sessionStorage = new MemoryStorage()
 
 // React unmount only applies where there's a DOM; importing @testing-library/react
 // is deferred so the node suites never load react-dom.
 afterEach(async () => {
+  try {
+    localStorage.removeItem('hew.settings.lastExportFormat')
+  } catch {
+    /* storage unavailable */
+  }
   if (typeof document !== 'undefined') {
     const { cleanup } = await import('@testing-library/react')
     cleanup()

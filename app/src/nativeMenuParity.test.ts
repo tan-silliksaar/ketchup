@@ -271,7 +271,7 @@ describe('native menu parity — Tools and Object menu organization', () => {
     expect(chainOf('tools_menu')).toEqual([
       'tool_select', 'tool_eraser', 'tool_paint', 'tool_position_texture', '-',
       'tool_move', 'tool_move_point', 'tool_rotate', 'tool_scale', 'tool_flip', '-',
-      'tool_pushpull', 'tool_follow_me', 'tool_offset', 'tool_fillet', 'tool_chamfer', '-',
+      'tool_pushpull', 'tool_hole', 'tool_follow_me', 'tool_offset', 'tool_fillet', 'tool_chamfer', '-',
       'shape_menu', 'deform_menu', '-',
       'tool_slice', 'tool_edit_vertex', '-',
       'tool_tape_measure', 'tool_protractor', 'tool_dimension', 'tool_text', '-',
@@ -964,9 +964,10 @@ describe('native item to command map (lost actions D29)', () => {
   ]
 
   /** First-party items that run no app command: the updater's, and the
-   *  Recent submenu's (disabled whole, D22) and the window list. */
+   *  Recent submenu's (disabled whole, D22) and the window list. The
+   *  Ketchup version under Help is display-only. */
   const noCommand = (id: string) =>
-    id === 'app-check-updates' || id === 'recent-clear' || id.startsWith('recent:') || id.startsWith('win-focus:')
+    id === 'app-check-updates' || id === 'help-version' || id === 'recent-clear' || id.startsWith('recent:') || id.startsWith('win-focus:')
 
   it('reads the shell (so the checks below are not vacuous)', () => {
     expect(Object.keys(arms()).length).toBeGreaterThan(100)

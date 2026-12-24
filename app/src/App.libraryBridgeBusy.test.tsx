@@ -19,7 +19,6 @@ import init, { Scene, version } from './wasm/pkg/wasm_api.js'
 import { getBusyPulse, setBusy } from './api/busyState'
 import { setShowWelcome } from './settings/welcomeScreen'
 import { hold, REASON, release } from './test/busyKit'
-import { requiresPreview } from './test/requiresPreview'
 
 const probe = vi.hoisted(() => {
   const state = {
@@ -185,8 +184,7 @@ describe('a built-in profile picked in the Library window (D21)', () => {
       payload: JSON.stringify({ action: 'use-profile', fileName: 'builtin:ogee' }),
     })
 
-  it('pulses and arms nothing while busy, and arms Fillet once free', async (ctx) => {
-    requiresPreview(ctx, 'fillet')
+  it('pulses and arms nothing while busy, and arms Fillet once free', async () => {
     await app()
     const tool = probe.activeTool
     hold()

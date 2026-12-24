@@ -7,10 +7,6 @@
 //! The models are those under `corpus/curves/`. The box is 100 x 60 x 40 mm
 //! with one corner at the origin. Lengths are meters.
 //!
-//! The blend commands are Preview features, so the whole file is compiled
-//! into a preview build only.
-#![cfg(hew_preview)]
-
 use kernel::{
     BlendProfile, BlendSpec, CornerStyle, EntityRef, ObjectId, PickCandidate, Point3,
     WatertightState,
@@ -256,6 +252,9 @@ fn a_larger_second_round_builds_on_every_corpus_pair_that_met_a_rim_radius() {
     let mut problems = Vec::new();
     for line in text.lines().filter(|l| !l.starts_with('#')) {
         let (model, picked) = line.split_once('\t').expect("model and picks");
+        if !corpus_setup_available(&load(model)) {
+            continue;
+        }
         let (first, second) = picked
             .strip_prefix("edge ")
             .and_then(|p| p.split_once(" then "))
@@ -273,7 +272,16 @@ fn a_larger_second_round_builds_on_every_corpus_pair_that_met_a_rim_radius() {
         }
         assert_eq!(s.doc.state_hash(), hash, "{line}: undo");
     }
-    assert_eq!(rows, 216);
+    let expected = text
+        .lines()
+        .filter(|l| !l.starts_with('#'))
+        .filter(|line| {
+            let (model, _) = line.split_once('\t').expect("model and picks");
+            corpus_setup_available(&load(model))
+        })
+        .count();
+    assert_eq!(rows, expected);
+    assert!(rows > 0);
     assert!(
         problems.is_empty(),
         "{} of {rows} rows:\n{}",
@@ -293,6 +301,9 @@ fn on_every_corpus_model_a_click_offers_exactly_the_picked_chain() {
     let mut edges = 0;
     for path in files {
         let name = path.file_stem().unwrap().to_string_lossy().into_owned();
+        if !corpus_setup_available(&load(&name)) {
+            continue;
+        }
         let s = Session::build(&load(&name), &name);
         for id in s.doc.live_object_ids() {
             assert!(

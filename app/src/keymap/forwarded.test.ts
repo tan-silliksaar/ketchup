@@ -34,6 +34,7 @@ const DEFAULT_CLASSES: Record<string, ForwardClass> = {
   'tool-circle': 'always',
   'tool-arc': 'always',
   'tool-pushpull': 'always',
+  'tool-hole': 'always',
   'tool-offset': 'always',
   'tool-fillet': 'always',
   'tool-eraser': 'always',

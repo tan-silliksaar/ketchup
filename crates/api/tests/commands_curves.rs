@@ -933,7 +933,6 @@ fn top_edge(object: &str) -> Value {
 }
 
 #[test]
-#[cfg(hew_preview)]
 fn fillet_rounds_the_top_rim_through_a_face_locator() {
     let mut doc = Document::new();
     let (mut conn, id) = box_in_connection(&mut doc);
@@ -972,7 +971,6 @@ fn fillet_rounds_the_top_rim_through_a_face_locator() {
 }
 
 #[test]
-#[cfg(hew_preview)]
 fn fillet_one_edge_with_tangent_propagation_off_and_on_a_cylinder_top() {
     let mut doc = Document::new();
     let (mut conn, id) = box_in_connection(&mut doc);
@@ -991,7 +989,6 @@ fn fillet_one_edge_with_tangent_propagation_off_and_on_a_cylinder_top() {
 }
 
 #[test]
-#[cfg(hew_preview)]
 fn fillet_edge_set_forms_all_and_loop_near() {
     let mut doc = Document::new();
     let (mut conn, id) = box_in_connection(&mut doc);
@@ -1025,7 +1022,6 @@ fn fillet_edge_set_forms_all_and_loop_near() {
 }
 
 #[test]
-#[cfg(hew_preview)]
 fn fillet_refusals_name_their_limit_and_family() {
     let mut doc = Document::new();
     let (mut conn, id) = box_in_connection(&mut doc);
@@ -1091,7 +1087,6 @@ fn fillet_refusals_name_their_limit_and_family() {
 }
 
 #[test]
-#[cfg(hew_preview)]
 fn fillet_refuses_a_smooth_edge_and_edges_across_objects() {
     let mut doc = Document::new();
     let (mut conn, id) = box_in_connection(&mut doc);
@@ -1156,7 +1151,6 @@ fn fillet_refuses_a_smooth_edge_and_edges_across_objects() {
 }
 
 #[test]
-#[cfg(hew_preview)]
 fn chamfer_forms_distance_pair_and_angle() {
     // Equal setbacks.
     let mut doc = Document::new();
@@ -1235,7 +1229,6 @@ fn chamfer_forms_distance_pair_and_angle() {
 }
 
 #[test]
-#[cfg(hew_preview)]
 fn fillet_with_a_built_in_profile_makes_a_profile_blend() {
     let mut doc = Document::new();
     let (mut conn, id) = box_in_connection(&mut doc);
@@ -1264,7 +1257,6 @@ fn fillet_with_a_built_in_profile_makes_a_profile_blend() {
 }
 
 #[test]
-#[cfg(hew_preview)]
 fn cove_and_variable_radius_and_stops_pass_through() {
     let mut doc = Document::new();
     let (mut conn, id) = box_in_connection(&mut doc);
@@ -1297,7 +1289,6 @@ fn cove_and_variable_radius_and_stops_pass_through() {
 }
 
 #[test]
-#[cfg(hew_preview)]
 fn resize_and_remove_a_blend_by_any_of_its_faces() {
     let mut doc = Document::new();
     let (mut conn, id) = box_in_connection(&mut doc);
@@ -1364,7 +1355,6 @@ fn resize_and_remove_a_blend_by_any_of_its_faces() {
 }
 
 #[test]
-#[cfg(hew_preview)]
 fn fillet_rounds_a_drawn_sketch_corner() {
     let mut doc = Document::new();
     let mut conn = Connection::new(Grant::core(), "test").with_strict_refusals();
@@ -1406,7 +1396,6 @@ fn fillet_rounds_a_drawn_sketch_corner() {
 }
 
 #[test]
-#[cfg(hew_preview)]
 fn fillet_rounds_a_corner_of_a_shape_drawn_on_a_face() {
     let mut doc = Document::new();
     let (mut conn, id) = box_in_connection(&mut doc);
@@ -1448,7 +1437,6 @@ fn fillet_rounds_a_corner_of_a_shape_drawn_on_a_face() {
 }
 
 #[test]
-#[cfg(hew_preview)]
 fn chamfer_angle_form_uses_the_law_of_sines() {
     // 30 degrees from the top face on a right-angle edge: d_b = d sin30 / sin60.
     let mut doc = Document::new();
@@ -1500,7 +1488,6 @@ fn chamfer_angle_form_uses_the_law_of_sines() {
 }
 
 #[test]
-#[cfg(hew_preview)]
 fn fillet_default_segments_follow_the_turn_of_the_edge() {
     // A right-angle edge turns pi/2: arc_segments(0.1, pi/2) facets.
     let mut doc = Document::new();
@@ -1829,7 +1816,6 @@ fn endpoint_near_miss_also_guards_draw_arc() {
 /// 0.2 m plate with 0.04 m rounded corners, extruded 0.05 m, its top rim
 /// filleted. Keep this and the guide in step.
 #[test]
-#[cfg(hew_preview)]
 fn guide_rounded_plate_extrudes_and_fillets_its_top_rim() {
     let mut doc = Document::new();
     let mut conn = Connection::new(Grant::core(), "test").with_strict_refusals();
@@ -1886,7 +1872,6 @@ fn guide_rounded_plate_extrudes_and_fillets_its_top_rim() {
 }
 
 #[test]
-#[cfg(hew_preview)]
 fn push_pull_beside_a_fillet_names_the_object() {
     // The face next to a blend moves with the blend re-applied; the reply
     // names the object like every other in-place Push/Pull.
@@ -1971,7 +1956,6 @@ fn equal_radius_tee(doc: &mut Document) -> (ObjectId, Vec<(Point3, Point3)>) {
 }
 
 #[test]
-#[cfg(hew_preview)]
 fn a_blend_where_the_faces_meet_flush_refuses_naming_the_point() {
     // D-234 through the API: an equal-radius tee's walls are tangent where
     // the junction passes the branch's sides, so a round or a chamfer of
@@ -2022,7 +2006,6 @@ fn a_blend_where_the_faces_meet_flush_refuses_naming_the_point() {
 // ----------------------- Push/Pull on a round and beside one, in components
 
 /// How far a facet of a right-angle round moves per unit of radius.
-#[cfg(hew_preview)]
 fn round_gap() -> f64 {
     1.0 / trig::sin(std::f64::consts::FRAC_PI_4) - 1.0
 }
@@ -2030,7 +2013,6 @@ fn round_gap() -> f64 {
 /// A 1 × 1 × 0.5 box made a component, with a round of 0.1 on its
 /// top-front edge. The connection's box handle still names the member.
 /// Returns the member's and the placement's public ids.
-#[cfg(hew_preview)]
 fn rounded_component(doc: &mut Document) -> (Connection, String, String) {
     let (mut conn, id) = box_in_connection(doc);
     let made = call_ok(
@@ -2056,7 +2038,6 @@ fn rounded_component(doc: &mut Document) -> (Connection, String, String) {
 
 /// The size and intactness of the one blend on `object`, `None` when it
 /// has none.
-#[cfg(hew_preview)]
 fn the_blend(doc: &Document, public: &str) -> Option<(f64, bool)> {
     let feats = doc.blend_features(object_of(doc, public)).unwrap();
     assert!(feats.len() <= 1, "more than one blend: {feats:?}");
@@ -2065,7 +2046,6 @@ fn the_blend(doc: &Document, public: &str) -> Option<(f64, bool)> {
         .map(|f| (f.size.unwrap_or(f64::NAN), f.intact))
 }
 
-#[cfg(hew_preview)]
 fn assert_blend_size(got: Option<(f64, bool)>, want: f64) {
     let (size, intact) = got.expect("the blend is still there");
     assert!(intact, "the blend reads not intact");
@@ -2076,7 +2056,6 @@ fn assert_blend_size(got: Option<(f64, bool)>, want: f64) {
 }
 
 /// A point inside the blend's middle facet, in the part's own units.
-#[cfg(hew_preview)]
 fn facet_point(doc: &Document, public: &str) -> [f64; 3] {
     let obj = doc.object(object_of(doc, public)).unwrap();
     let strip: Vec<_> = obj
@@ -2096,7 +2075,6 @@ fn facet_point(doc: &Document, public: &str) -> [f64; 3] {
 }
 
 /// Highest z and lowest y of the member's vertices.
-#[cfg(hew_preview)]
 fn top_and_front(doc: &Document, public: &str) -> (f64, f64) {
     let obj = doc.object(object_of(doc, public)).unwrap();
     let z = obj
@@ -2115,7 +2093,6 @@ fn top_and_front(doc: &Document, public: &str) -> (f64, f64) {
 /// A second placement of the member's definition at half scale, as a
 /// public id: the API takes lengths in the part's own units, so it must
 /// not change anything.
-#[cfg(hew_preview)]
 fn half_scale_placement(doc: &mut Document, instance: &str) -> String {
     let inst = match api::IdResolver::new(doc).resolve(instance) {
         Some(kernel::EntityRef::Instance(i)) => i,
@@ -2132,7 +2109,6 @@ fn half_scale_placement(doc: &mut Document, instance: &str) -> String {
 }
 
 #[test]
-#[cfg(hew_preview)]
 fn push_pull_on_a_round_facet_in_a_component_resizes_it_in_the_parts_units() {
     let mut doc = Document::new();
     let (mut conn, id, instance) = rounded_component(&mut doc);
@@ -2160,7 +2136,6 @@ fn push_pull_on_a_round_facet_in_a_component_resizes_it_in_the_parts_units() {
 }
 
 #[test]
-#[cfg(hew_preview)]
 fn push_pull_past_a_round_facets_depth_in_a_component_removes_the_round() {
     let mut doc = Document::new();
     let (mut conn, id, _instance) = rounded_component(&mut doc);
@@ -2181,7 +2156,6 @@ fn push_pull_past_a_round_facets_depth_in_a_component_removes_the_round() {
 }
 
 #[test]
-#[cfg(hew_preview)]
 fn push_pull_beside_a_round_in_a_component_carries_it_in_the_parts_units() {
     for (what, at, top, front) in [
         ("top", [0.5, 0.5, 0.5], 0.6, 0.0),
@@ -2217,7 +2191,6 @@ fn push_pull_beside_a_round_in_a_component_carries_it_in_the_parts_units() {
 /// A locked placement refuses `locked_node` naming the placement, on the
 /// blend facet and on a face beside the blend alike; nothing changes.
 #[test]
-#[cfg(hew_preview)]
 fn push_pull_on_a_locked_rounded_component_refuses_naming_the_instance() {
     let mut doc = Document::new();
     let (mut conn, id, instance) = rounded_component(&mut doc);
@@ -2250,7 +2223,6 @@ fn push_pull_on_a_locked_rounded_component_refuses_naming_the_instance() {
 /// A region that is a whole blend facet extrudes as a Push/Pull of that
 /// facet, inside a component as on a world object.
 #[test]
-#[cfg(hew_preview)]
 fn extruding_a_whole_blend_facet_region_in_a_component_resizes_the_round() {
     // The control: the same round on a world box.
     let size_after = |in_component: bool| -> f64 {
@@ -2322,7 +2294,6 @@ fn extruding_a_whole_blend_facet_region_in_a_component_resizes_the_round() {
 /// cause, which is then named) has no known fixture and is left to the
 /// corpus outcome table; it is NOT covered here.
 #[test]
-#[cfg(hew_preview)]
 fn a_neighbor_push_refused_at_the_through_cut_names_the_plain_refusal() {
     for in_component in [false, true] {
         let mut doc = Document::new();
@@ -2421,7 +2392,6 @@ fn a_neighbor_push_refused_at_the_through_cut_names_the_plain_refusal() {
 /// A neighbor push the round cannot follow but a plain push can do is
 /// accepted without an error: the round becomes ordinary geometry.
 #[test]
-#[cfg(hew_preview)]
 fn a_neighbor_push_the_round_cannot_follow_is_accepted_as_a_plain_push() {
     for in_component in [false, true] {
         let mut doc = Document::new();
@@ -2466,7 +2436,6 @@ fn a_neighbor_push_the_round_cannot_follow_is_accepted_as_a_plain_push() {
 /// the refusal and nothing changes. Growing the round by 0.4 on a box
 /// 0.5 tall does not fit.
 #[test]
-#[cfg(hew_preview)]
 fn a_facet_pull_that_cannot_fit_refuses_with_the_blend_cause_and_changes_nothing() {
     for in_component in [false, true] {
         let mut doc = Document::new();
@@ -2511,7 +2480,6 @@ fn a_facet_pull_that_cannot_fit_refuses_with_the_blend_cause_and_changes_nothing
 /// A facet or a neighbor face outside the open group session refuses the
 /// session scope and nothing changes.
 #[test]
-#[cfg(hew_preview)]
 fn push_pull_beside_a_round_outside_the_open_group_session_refuses_the_scope() {
     for facet in [true, false] {
         let mut doc = Document::new();

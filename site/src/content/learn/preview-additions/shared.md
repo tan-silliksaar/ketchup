@@ -2,7 +2,7 @@
 title: "Curve tools in tool lists: passages for other chapters"
 description: "Text held back from other chapters until the curve tools graduate from Preview."
 order: 107
-preview: [fillet, revolve, loft, shell, project, path-array, deform, smooth, soften, follow-me-twist]
+preview: [revolve, loft, shell, project, path-array, deform, smooth, soften, follow-me-twist]
 ---
 This page is not published. It holds the text that describes the curve tools together, taken out of the chapters named below so that the published guide describes exactly what a production build has. When the feature graduates, move each section into the place it names and delete this page. Each section is the exact text to paste, between the fences.
 

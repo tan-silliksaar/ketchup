@@ -3,10 +3,6 @@
 //! `removed_blends` and `converted_blends`, arrays of blend ids (empty
 //! when none), equal to the kernel's lists for the same edit.
 //!
-//! The blend commands are Preview features, so the whole file is compiled
-//! into a preview build only.
-#![cfg(hew_preview)]
-
 use kernel::{BlendEffects, BlendId, Document, EntityRef, FaceId, ObjectId, Point3};
 use serde_json::{Value, json};
 

@@ -95,6 +95,7 @@ const CLASSES: Readonly<Record<string, BusyClass>> = {
   'tool-polygon': 'blocked',
   'tool-arc': 'blocked',
   'tool-pushpull': 'blocked',
+  'tool-hole': 'blocked',
   'tool-follow-me': 'blocked',
   'tool-revolve': 'blocked',
   'tool-loft': 'blocked',

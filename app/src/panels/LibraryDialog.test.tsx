@@ -23,11 +23,8 @@ import {
 } from './LibraryDialog'
 import type { LibraryItemSummary } from '../library/types'
 import { loadListColWidths } from './library/LibraryListHead'
-import { requiresPreview } from '../test/requiresPreview'
 import { i18n } from '@lingui/core'
 import { DEFAULT_PRECISION, getLengthUnit, setLengthUnit, setPrecision } from '../settings/units'
-import { featureEnabled } from '../preview'
-
 /** Scopes a name lookup to the tile grid (`role="listbox"`). Plain
  * `screen.getByText`/`findByText` are ambiguous for whichever item is
  * currently SELECTED: its name renders both as the tile label AND inside
@@ -432,9 +429,8 @@ describe('LibraryDialog', () => {
     // All: every item = 5. Components: chair, hinge = 2. Materials: oak = 1.
     // Models: house + the errored "broken" fixture (erroredItem defaults to
     // 'model') = 2.
-    // Profiles: none in this fixture library; the tab itself is a Fillet
-    // feature, so a production build has no Profiles count at all.
-    expect(counts).toEqual(featureEnabled('fillet') ? ['5', '2', '1', '2', '0'] : ['5', '2', '1', '2'])
+    // Profiles: none in this fixture library.
+    expect(counts).toEqual(['5', '2', '1', '2', '0'])
   })
 
   it('switches category', async () => {
@@ -1585,8 +1581,7 @@ describe('LibraryDialog', () => {
   // The built-in profiles are Library items: an empty folder still lists
   // them, under All and Profiles alike, and every count agrees.
   describe('the built-in profiles', () => {
-    it('show and count under All and Profiles even when the folder is empty', async (ctx) => {
-      requiresPreview(ctx, 'fillet')
+    it('show and count under All and Profiles even when the folder is empty', async () => {
       fx.builtIns = [
         { id: 'builtin:ogee', name: 'Ogee' },
         { id: 'builtin:cove', name: 'Cove' },
@@ -2063,8 +2058,7 @@ describe('LibraryDialog: status and Edit', () => {
     }
   })
 
-  it('Edit is not offered for a profile or a built-in', async (ctx) => {
-    requiresPreview(ctx, 'fillet')
+  it('Edit is not offered for a profile or a built-in', async () => {
     fx.files.set('round.hew', bytesFor('round'))
     fx.summaries.set('round', summary({ doc_attrs: { 'hew.library': { id: 'src-round', name: 'Round Edge', category: 'profile' } }, profile_chain_only: true }))
     fx.builtIns = [{ id: 'builtin:chamfer', name: 'Chamfer' }]
@@ -2137,8 +2131,7 @@ describe('LibraryDialog: View in 3D', () => {
     expect(document.querySelector('.hwlib__actions')).toBeNull()
   })
 
-  it('is not offered for a profile or a built-in', async (ctx) => {
-    requiresPreview(ctx, 'fillet')
+  it('is not offered for a profile or a built-in', async () => {
     fx.builtIns = [{ id: 'builtin:chamfer', name: 'Chamfer' }]
     await ready({}, () => {
       fx.files.set('round.hew', bytesFor('round'))

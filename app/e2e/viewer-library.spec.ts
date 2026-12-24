@@ -1,5 +1,4 @@
 import { test, expect, type Locator, type Page } from '@playwright/test'
-import { requiresPreview } from './helpers/preview'
 import { raiseFormatVersion } from './helpers/raiseFormatVersion'
 import { settleFrame } from './helpers/render'
 import {
@@ -446,7 +445,6 @@ test('a material item has no "View in 3D" in the pane or the menu', async ({ pag
 })
 
 test.describe('profile items', () => {
-  requiresPreview('fillet')
 
   // The built-in profiles have no item menu at all, so the pane is the other place to look.
   test('a profile item has no "View in 3D" in the pane or the menu', async ({ page }) => {
@@ -579,7 +577,7 @@ test('a file saved by a newer Hew shows the newer-version text in the Library vi
   await expect(root).toHaveAttribute('data-state', 'error', { timeout: 20_000 })
   await expect(root).toHaveAttribute('data-error', 'newer')
   await expect(root.getByRole('alert')).toHaveText(
-    'This file needs a newer version of Hew than this one. Update Hew and try again.',
+    'This file needs a newer version of Ketchup than this one. Update Ketchup and try again.',
   )
 })
 

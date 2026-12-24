@@ -39,29 +39,38 @@ describe('ContextualDock', () => {
     expect(screen.queryByText('Position Texture')).not.toBeInTheDocument()
   })
 
-  it('offers Fillet and Shell for a single selected Object', (ctx) => {
-    requiresPreview(ctx, 'fillet', 'shell')
+  it('offers Fillet for a single selected Object', () => {
     render(<ContextualDock selectedIds={[obj(1n)]} onRun={vi.fn()} />)
     expect(screen.getByText('Fillet')).toBeInTheDocument()
+  })
+
+  it('offers Shell for a single selected Object', (ctx) => {
+    requiresPreview(ctx, 'shell')
+    render(<ContextualDock selectedIds={[obj(1n)]} onRun={vi.fn()} />)
     expect(screen.getByText('Shell')).toBeInTheDocument()
   })
 
   it('Object row order is Push/Pull, Fillet, Move, Paint, Shell, Make Component, Save to Library, Erase, each with an icon', () => {
     render(<ContextualDock selectedIds={[obj(1n)]} onRun={vi.fn()} />)
     const buttons = screen.getAllByRole('button')
-    // Fillet and Shell appear only where the Preview wall lets them.
+    // Shell appears only where the Preview wall lets it.
     expect(buttons.map((b) => b.getAttribute('title'))).toEqual([
       'Push/Pull', 'Fillet', 'Move', 'Paint', 'Shell', 'Make Component', 'Save to Library', 'Erase',
     ].filter((t) => toolAllowed(t)))
     for (const b of buttons) expect(b.querySelector('svg'), b.getAttribute('title') ?? '').not.toBeNull()
   })
 
-  it('clicking Fillet and Shell dispatches their tool ids', (ctx) => {
-    requiresPreview(ctx, 'fillet', 'shell')
+  it('clicking Fillet dispatches its tool id', () => {
     const onRun = vi.fn()
     render(<ContextualDock selectedIds={[obj(1n)]} onRun={onRun} />)
     fireEvent.click(screen.getByText('Fillet'))
     expect(onRun).toHaveBeenLastCalledWith('tool-fillet')
+  })
+
+  it('clicking Shell dispatches its tool id', (ctx) => {
+    requiresPreview(ctx, 'shell')
+    const onRun = vi.fn()
+    render(<ContextualDock selectedIds={[obj(1n)]} onRun={onRun} />)
     fireEvent.click(screen.getByText('Shell'))
     expect(onRun).toHaveBeenLastCalledWith('tool-shell')
   })

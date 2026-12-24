@@ -135,9 +135,9 @@ import {
   pickSaveTarget,
   isSkpExportFormat,
   saveFormatFrom,
-  type ExportFormat as PanelExportFormat,
 } from './io/savePanel'
 import { applyCompat, isSkpContainerYear, isSkpFormat, nameForFormat, normalizeDocFormat, saveFormatForPath, skpTarget, versionFor, type SkpVersionFormat } from './io/docFormat'
+import { getLastExportFormat, setLastExportFormat } from './settings/lastExportFormat'
 import {
   INITIAL_SESSION,
   deriveTitle,
@@ -400,6 +400,7 @@ export const TOOL_MENU_IDS: Record<string, string> = {
   Arc: 'draw-arc',
   Line: 'draw-line',
   'Push/Pull': 'tool-pushpull',
+  Hole: 'tool-hole',
   'Follow Me': 'tool-follow-me',
   Revolve: 'tool-revolve',
   Loft: 'tool-loft',
@@ -1412,10 +1413,8 @@ export default function App() {
   // Stable file host instance.
   const fileHostRef = useRef(makeFileHost())
   // The path the native save panel picked for the export under way, which
-  // the export writes to instead of asking again (`writeExport`); the last
-  // format exported, which the next Export opens on.
+  // the export writes to instead of asking again (`writeExport`).
   const exportTargetRef = useRef<string | null>(null)
-  const lastExportFormatRef = useRef<PanelExportFormat>('glb')
   const printHostRef = useRef(makePrintHost())
   // Test-only recording print host (harness.ts `setPrintRecorder`).
   const printRecorderRef = useRef<PrintRecorder | null>(null)
@@ -7480,7 +7479,7 @@ export default function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedIds, filletSettings.profile, docRev])
   const profileSections = useProfileSections({
-    active: activeTool === 'Fillet' && behaviorEnabled('fillet-profiles'),
+    active: activeTool === 'Fillet',
     canSave: profileCanSave,
     onSave: openSaveProfile,
   })
@@ -7597,6 +7596,7 @@ export default function App() {
 
   const handleExportFormat = useCallback((format: ExportFormat, stlSegmentsPerTurn: number, svg?: SvgExportOptions, skpVersion?: SkpVersionFormat, cages?: boolean) => {
     if (pulseIfHeld()) return
+    setLastExportFormat(format)
     setExportDialogOpen(false)
     exportCagesRef.current = cages === true && behaviorEnabled('export-cages') ? true : undefined
     if (isSkpExportFormat(format)) {
@@ -7623,7 +7623,7 @@ export default function App() {
     }
     exportTargetRef.current = null
     const unit = getLengthUnit()
-    const initial = lastExportFormatRef.current
+    const initial = getLastExportFormat()
     const extension = isSkpExportFormat(initial) ? 'skp' : initial
     const name = `${documentBaseName(docSessionRef.current)}.${extension}`
     try {
@@ -7631,7 +7631,6 @@ export default function App() {
       if (pick === null) return
       const choice = exportChoiceFrom(pick, unit)
       if (choice === null) return
-      lastExportFormatRef.current = choice.format
       exportTargetRef.current = pick.path
       handleExportFormat(choice.format, choice.stlSegmentsPerTurn, choice.svg, choice.skpVersion, choice.cages)
     } catch (err: unknown) {
@@ -8468,6 +8467,7 @@ export default function App() {
       case 'tool-arc':
       case 'tool-line':
       case 'tool-pushpull':
+      case 'tool-hole':
       case 'tool-follow-me':
       case 'tool-revolve':
       case 'tool-loft':
@@ -8595,9 +8595,7 @@ export default function App() {
         const scene = sceneRef.current
         void (async () => {
           let asProfile: Uint8Array | null = null
-          // Profiles belong to the Fillet preview (the Preview wall): without
-          // it a drawn chain saves as an ordinary model.
-          if (scene !== null && behaviorEnabled('fillet-profiles')) {
+          if (scene !== null) {
             try {
               const bytes = scene.extract_document_item(JSON.stringify({ category: 'profile' }))
               if ((await readItemSummary(bytes)).profile_chain_only) asProfile = bytes
@@ -10835,7 +10833,7 @@ export default function App() {
                 toolName={toolName}
                 value={measurement}
                 label={
-                  toolName === 'Fillet' && behaviorEnabled('fillet-profiles')
+                  toolName === 'Fillet'
                     ? (filletGripLabel ?? profileSizeLabel(filletSettings.profile))
                     : toolName === 'Arc'
                       ? (toolStageLabel ?? undefined)
@@ -11834,6 +11832,7 @@ export default function App() {
       {exportDialogOpen && (
         <ExportDialog
           onExport={handleExportFormat}
+          initialFormat={getLastExportFormat()}
           initialSkpVersion={lastSkpExportVersionRef.current ?? versionFor(docSession.currentRef?.format)}
           onCancel={() => setExportDialogOpen(false)}
           hasSmoothed={sceneRef.current?.has_smoothed_objects() === true}

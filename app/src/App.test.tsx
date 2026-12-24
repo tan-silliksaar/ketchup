@@ -6904,6 +6904,17 @@ describe('App — the native save panel chooses the format', () => {
     expect(fakeFileHost.exportBinary).not.toHaveBeenCalled()
   })
 
+  it('the next Export starts on the format of the last one', async () => {
+    vi.mocked(savePanel.pickSaveTarget).mockResolvedValue({ path: '/tmp/e.skp', format: 'skp', options: { version: 'skp2017' } })
+    await renderAndLoad()
+    fileMenu('Export…')
+    await waitFor(() => expect(fakeFileHost.writeTo).toHaveBeenCalledOnce())
+
+    fileMenu('Export…')
+    await waitFor(() => expect(savePanel.pickSaveTarget).toHaveBeenCalledTimes(2))
+    expect(vi.mocked(savePanel.pickSaveTarget).mock.calls[1][3]).toBe('skp')
+  })
+
   it('a 2023 choice in Save As reaches the writer as skp2023', async () => {
     vi.mocked(savePanel.pickSaveTarget).mockResolvedValue({ path: '/tmp/m.skp', format: 'skp', options: { version: 'skp2023' } })
     await renderAndLoad()

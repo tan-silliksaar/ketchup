@@ -12,7 +12,6 @@ import { libraryStore } from '../io/libraryStore'
 import { isTauri } from '../io/fileHost'
 import { withSourceLock } from '../io/sourceLock'
 import { getCheckSources } from '../settings/checkSources'
-import { behaviorEnabled } from '../preview'
 import { loadKernel } from '../wasm/loader'
 import { readItemSummary, sha256Hex, updateItemMeta } from './itemFiles'
 import { itemFileName } from './fileNaming'
@@ -150,7 +149,7 @@ export function realSourcesDeps(over: Partial<SourcesDeps> = {}, fetcher: Remote
     withSourceLock,
     now: () => new Date(),
     catalogUrl: catalogUrlFor(import.meta.env as { VITE_HEW_CATALOG_URL?: string }),
-    profilesEnabled: () => behaviorEnabled('fillet-profiles'),
+    profilesEnabled: () => true,
     autoCheckEnabled: getCheckSources,
     storageEstimate,
     ...over,

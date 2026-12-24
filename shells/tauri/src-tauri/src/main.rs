@@ -133,6 +133,12 @@ fn basename(path: &str) -> &str {
     path.rsplit(['/', '\\']).next().unwrap_or(path)
 }
 
+/// Ketchup's Help-menu version, from `app/src/ketchupVersion.ts`.
+fn ketchup_help_version() -> &'static str {
+    const SOURCE: &str = include_str!("../../../../app/src/ketchupVersion.ts");
+    SOURCE.split('\'').nth(1).unwrap_or("1.0.4")
+}
+
 /// Attach the per-platform menu accelerator: macOS keeps its long-standing
 /// Cmd-combo scheme; every other platform advertises the
 /// SketchUp-for-Windows scheme so the native menu, the tool rail, and
@@ -1646,6 +1652,7 @@ fn menu_action_for(id: &str) -> Option<&'static str> {
         "tool-scale" => "tool-scale",
         "tool-flip" => "tool-flip",
         "tool-pushpull" => "tool-pushpull",
+        "tool-hole" => "tool-hole",
         "tool-follow-me" => "tool-follow-me",
         "tool-revolve" => "tool-revolve",
         "tool-loft" => "tool-loft",
@@ -5662,6 +5669,14 @@ fn main() {
                 Some("CmdOrCtrl+="),
                 Some("P"),
             )?;
+            let tool_hole = check_item(
+                handle,
+                &mut checks,
+                "tool-hole",
+                lbl!("tool-hole"),
+                None,
+                Some("Shift+C"),
+            )?;
             let tool_follow_me = check_item(
                 handle,
                 &mut checks,
@@ -5877,6 +5892,7 @@ fn main() {
                     .item(&tool_flip)
                     .separator()
                     .item(&tool_pushpull)
+                    .item(&tool_hole)
                     .item(&tool_follow_me)
                     .item(&tool_offset)
                     .item(&tool_fillet)
@@ -6178,6 +6194,12 @@ fn main() {
                 None,
                 None,
             )?;
+            // Ketchup's own version, shown under Help ▸ Ketchup Help. The
+            // label is the number in app/src/ketchupVersion.ts, not catalog
+            // copy, so it is not looked up through lbl!().
+            let help_version = MenuItemBuilder::with_id("help-version", ketchup_help_version())
+                .enabled(false)
+                .build(handle)?;
             // Follow a bug report: opens the Sent Reports list. Relabeled
             // "Sent Reports (n new)…" from follow.rs when replies are unread.
             let help_sent_reports = gated_item(
@@ -6195,6 +6217,7 @@ fn main() {
 
             let help_menu = SubmenuBuilder::with_id(handle, "submenu:help", lbl!("submenu:help"))
                 .item(&help_guide)
+                .item(&help_version)
                 .separator()
                 .item(&help_report_bug)
                 .item(&help_sent_reports)

@@ -30,7 +30,6 @@ import { WalkTool } from '../tools/WalkTool'
 import { LookAroundTool } from '../tools/LookAroundTool'
 import { PositionCameraTool } from '../tools/PositionCameraTool'
 import { toolRegistration } from '../tools/registrations'
-import { requiresPreview } from '../test/requiresPreview'
 import Viewport, { type ViewportApi } from './Viewport'
 import { setPreciseOrbit } from './orbitDragSwitch'
 
@@ -605,8 +604,7 @@ describe('D27 and D45: keys for a model tool while busy are dropped', () => {
     expect(m.precision).not.toHaveBeenCalledWith(true)
   })
 
-  it('onRegisteredToolKeyDown: a registered tool’s key hook is not called', (ctx) => {
-    requiresPreview(ctx, 'fillet')
+  it('onRegisteredToolKeyDown: a registered tool’s key hook is not called', () => {
     const registration = toolRegistration('Fillet')
     expect(registration?.onKeyDown, 'Fillet has no key hook to watch').toBeDefined()
     const hook = vi.spyOn(registration!, 'onKeyDown' as never)

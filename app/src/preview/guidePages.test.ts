@@ -37,8 +37,6 @@ const KNOWN = new Set(REGISTRY.map((f) => f.id))
 
 /** Tool and command names that mean one thing only. Matched as written. */
 export const UNAMBIGUOUS: RegExp[] = [
-  /\b[Ff]illet(s|ed|ing)?\b/,
-  /\bChamfer\b/, // capitalized: a lower-case "chamfer" is the ordinary noun
   /\bLoft\b/,
   /\bRevolve\b/,
   /Array along Path/,

@@ -7,10 +7,6 @@
 //! slivers the cut leaves among them. A face that carries one of the round's
 //! side faces on smoothly is no face to cut against: the pick is refused.
 //!
-//! The blend commands are Preview features, so the whole file is compiled
-//! into a preview build only.
-#![cfg(hew_preview)]
-
 use kernel::{EdgeSmoothness, Point3};
 use serde_json::{Value, json};
 

@@ -26,7 +26,9 @@ scripts/update-from-hew.sh
 
 That fetches Hew, fast-forwards `main`, and rebases `ketchup` onto it. If a
 rebase stops on a conflict, resolve it, `git add` the files, then
-`git rebase --continue`.
+`git rebase --continue`. When `main` moved, the script also increments
+Ketchup's Help-menu version (`app/src/ketchupVersion.ts`). Commit that
+bump with the rest of the update.
 
 `README.md` is the Ketchup header in `README.ketchup.md` plus Hew’s
 README from `main`. The update script rebuilds that file, so a Hew README

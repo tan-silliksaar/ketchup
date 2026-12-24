@@ -199,7 +199,6 @@ fn every_registry_name_is_a_real_command_or_parameter() {
 #[test]
 fn every_preview_value_row_names_a_real_value() {
     let reference = Registry::reference();
-    assert!(!GATED_VALUES.is_empty());
     for &(behavior, command, field, values) in GATED_VALUES {
         assert!(
             preview::feature_of_behavior(behavior).is_some(),
@@ -954,7 +953,6 @@ fn every_preview_value_is_unlisted_and_refuses_on_every_dispatch_path() {
     ]
     .into();
     let rows = gated_value_rows();
-    assert!(!rows.is_empty());
     let production = Registry::protocol_1();
     let reference = Registry::reference();
     for (command, field, values, feature) in rows {

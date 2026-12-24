@@ -19,6 +19,16 @@ pub fn corpus_dir() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("../../corpus/curves")
 }
 
+/// Whether this API build can run every setup frame of `model`.
+/// Production still refuses Revolve and Soften, which two corpus models use.
+pub fn corpus_setup_available(model: &Model) -> bool {
+    cfg!(hew_preview)
+        || model
+            .build
+            .iter()
+            .all(|frame| api::preview::feature_of_command(&frame.method).is_none())
+}
+
 // ------------------------------------------------------------------ rows
 
 /// One API call of a row: `{"method", "params", "as"?}`. `as` labels the

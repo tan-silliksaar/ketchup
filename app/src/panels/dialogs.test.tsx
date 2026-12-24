@@ -797,6 +797,13 @@ describe('ExportDialog', () => {
     expect(onExport).toHaveBeenCalledWith('glb', 48, undefined, undefined)
   })
 
+  it('starts on the last Export format when one is given', () => {
+    const onExport = vi.fn()
+    render(<ExportDialog onExport={onExport} onCancel={vi.fn()} initialFormat="stl" />)
+    fireEvent.click(screen.getByRole('button', { name: /^export$/i }))
+    expect(onExport).toHaveBeenCalledWith('stl', 48, undefined, undefined)
+  })
+
   it('offers no "Export cages instead" for a model with no Smooth object', () => {
     render(<ExportDialog onExport={vi.fn()} onCancel={vi.fn()} />)
     expect(screen.queryByLabelText(/export cages instead/i)).not.toBeInTheDocument()

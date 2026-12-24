@@ -20,13 +20,26 @@ Every item in the library is an ordinary `.hew` file — nothing is locked away 
 
 **In a browser with the folder-picker API** (Chrome and Edge; Brave ships it turned off, but `brave://flags` → "File System Access API" enables it), you can do better: **Settings ▸ Folders ▸ Change…** binds the library to a real folder on disk. Items become ordinary files you can see and back up — the same layout the desktop app uses, so the two can share one folder — and a cloud-synced folder makes the browser library follow you too. The browser may re-ask permission for the folder after a restart; the Library window shows a **Reconnect** button when it does.
 
-Items come in three kinds, which the browser sorts into categories:
+Items come in four kinds, which the browser sorts into categories:
 
 - **Components** — a part saved from a selection: a chair, a hinge, a bracket. Saved as a component definition, so inserting one places an instance.
 - **Materials** — a single palette entry, texture and all.
 - **Models** — a whole document: finished work, a downloaded and cleaned-up import, anything self-standing.
+- **Profiles** — the cross-section of an edge, for the [Fillet tool](/learn/fillet-and-chamfer/): a chain of lines and arcs, not a thing you place in a model.
 
 The distinction is curatorial, not mechanical. Any item can be **Inserted** into the current model or **Opened** as its own document — the category only decides which action comes first.
+
+## Profiles
+
+A profile is the shape a Fillet cuts along an edge: an ogee, a bead, a cove-and-bead, whatever you'd put on a router. Hew comes with seven (Ogee, Roman ogee, Bead, Thumbnail, Cove and bead, Chamfer and bead, and Cavetto), and you can keep your own in the Library.
+
+**Make one.** Draw a single open line of segments and arcs, the outline of the cut as you'd see it from the end of the board. Select it, choose the Fillet tool, open the **Edge** chip, and pick **Save profile…**. Name it and save. The dialog shows the **Detected width**, the width the profile cuts into the face it's measured on, which is also the width it gets when you use it. If the line you selected isn't one connected open chain, Hew says "Select a drawn open line or arc first, then save it as a profile."
+
+To start from a built-in instead, choose it in the Edge chip and pick **Save profile…**: you get an editable copy. In the Library's Profiles category the built-ins also have **Save a copy**.
+
+**Use one.** Pick it from the Edge chip, under **My profiles**, or open **Window ▸ Library**, choose Profiles, and press **Use**. Either way the Fillet tool is armed with that profile, and the size you drag or type is its width. A profile can't be inserted into a model like a component; it only shapes edges.
+
+**Edit one.** In the Library, a profile you saved has **Open for editing**. It opens as a small document of its own: change the line, then use **File ▸ Save to Library…**, which offers **Replace "name"** so the same item is updated everywhere you use it. The built-in profiles are read-only, and carry a Built-in badge.
 
 ## Saving to the library
 

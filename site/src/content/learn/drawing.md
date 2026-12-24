@@ -216,6 +216,8 @@ A rubber-band drag selects the shapes it encloses (or touches, dragging right to
 
 Drag a vertex across or onto other lines and the drawing arranges itself the way a drawn line would: lines split where they cross and the regions re-form, as one undoable step. If a move would collapse a segment to nothing, Hew refuses with a message and leaves the vertex where it was. A solid's own corner isn't a drawing vertex, so it can't be grabbed this way.
 
+**Rounding a corner.** To round or bevel a corner where two straight lines meet, on the ground or on a face, use [Fillet or Chamfer](/learn/fillet-and-chamfer/#rounding-corners-in-a-drawing). The corner becomes a true arc.
+
 **Circle segments.** Select a drawn circle and change **Segments** in Object Info to refacet it. This works on a face as it does on the ground.
 
 ## Inference while drawing

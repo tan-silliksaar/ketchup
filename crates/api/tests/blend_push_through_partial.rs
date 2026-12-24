@@ -8,10 +8,6 @@
 //! be put back is removed, tags and record. Only a push the part without
 //! the blends refuses is refused.
 //!
-//! The blend commands are Preview features, so the whole file is compiled
-//! into a preview build only.
-#![cfg(hew_preview)]
-
 use kernel::{EntityRef, KernelOp, Object, ObjectId, Point3};
 use serde_json::{Value, json};
 

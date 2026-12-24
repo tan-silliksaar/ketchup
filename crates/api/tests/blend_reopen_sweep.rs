@@ -4,10 +4,6 @@
 //! on the boxes and bosses, pairs of edges that meet, taken as an uneven
 //! chamfer and a round in both orders.
 //!
-//! The blend commands are Preview features, so the whole file is compiled
-//! into a preview build only.
-#![cfg(hew_preview)]
-
 use kernel::{
     BlendId, BlendKind, BlendProfile, BlendSpec, CornerStyle, Document, EdgeId, EntityRef,
     ObjectId, Point3,
@@ -39,6 +35,7 @@ fn load_models() -> Vec<(String, Model)> {
             let text = std::fs::read_to_string(&path).unwrap();
             (name, serde_json::from_str(&text).unwrap())
         })
+        .filter(|(_, model)| corpus_setup_available(model))
         .collect()
 }
 

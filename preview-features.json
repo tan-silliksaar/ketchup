@@ -1,17 +1,6 @@
 {
   "features": [
     {
-      "id": "fillet",
-      "name": "Fillet and Chamfer",
-      "state": "Rounds and chamfers straight, arc and swept edges. Some corners and large sizes are refused.",
-      "owner": "curves",
-      "tools": ["Fillet"],
-      "actions": ["tool-fillet", "tool-chamfer"],
-      "dockChips": ["tool-fillet"],
-      "apiCommands": ["hew.solid.fillet", "hew.solid.chamfer"],
-      "behaviors": ["fillet-profiles"]
-    },
-    {
       "id": "loft",
       "name": "Loft",
       "state": "Builds a solid through two or more profiles, with optional rails.",

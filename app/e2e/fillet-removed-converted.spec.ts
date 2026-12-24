@@ -3,10 +3,6 @@ import { settleFrame } from './helpers/render'
 import { MULTI_CLICK_MS } from '../src/viewport/multiClick'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { requiresPreview } from './helpers/preview'
-
-// Drives a Preview feature: skipped in the production-shape run (e2e/helpers/preview.ts).
-requiresPreview('fillet')
 
 declare global {
   interface Window {

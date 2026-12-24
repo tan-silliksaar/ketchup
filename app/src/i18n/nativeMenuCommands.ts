@@ -95,6 +95,7 @@ export const NATIVE_MENU_COMMANDS: Readonly<Record<string, string>> = {
   'tool-scale': 'tool-scale',
   'tool-flip': 'tool-flip',
   'tool-pushpull': 'tool-pushpull',
+  'tool-hole': 'tool-hole',
   'tool-follow-me': 'tool-follow-me',
   'tool-revolve': 'tool-revolve',
   'tool-loft': 'tool-loft',

@@ -1,11 +1,7 @@
 import { test, expect, type Locator, type Page, type TestInfo } from '@playwright/test'
 import { settleFrame } from './helpers/render'
 import { MULTI_CLICK_MS } from '../src/viewport/multiClick'
-import { requiresPreview } from './helpers/preview'
 import { outlinerEditingChips } from './helpers/outliner'
-
-// Drives a Preview feature: skipped in the production-shape run (e2e/helpers/preview.ts).
-requiresPreview('fillet')
 
 declare global {
   interface Window {

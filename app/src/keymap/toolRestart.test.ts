@@ -96,5 +96,18 @@ describe('toolHasTypedEntry', () => {
     expect(toolHasTypedEntry({ buffer: '2' })).toBe(true)
     expect(toolHasTypedEntry({ retypeTyped: '3,4' })).toBe(true)
     expect(toolHasTypedEntry({ c: { retypeTyped: '1' } })).toBe(true)
+    expect(toolHasTypedEntry({ c: { stage: { kind: 'armed', typed: '8' } } })).toBe(true)
+    expect(toolHasTypedEntry({ c: { stage: { kind: 'armed', typed: '', gripTyped: '2' } } })).toBe(true)
+  })
+})
+
+describe('capturingToolYieldsToShortcut facet counts', () => {
+  it('keeps s with a typed Fillet size instead of switching to Scale', () => {
+    expect(capturingToolYieldsToShortcut({
+      commandId: 'tool-scale',
+      activeToolName: 'Fillet',
+      key: 's',
+      typedEntryOpen: true,
+    })).toBe(false)
   })
 })

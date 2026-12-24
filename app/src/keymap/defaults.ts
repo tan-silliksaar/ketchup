@@ -49,6 +49,8 @@ function allDefaultBindings({ isMac, isDesktop }: KeymapPlatform): Bindings {
     'tool-line': ['L', ...mac('Mod+L')],
     'tool-rectangle': ['R', '2', ...mac('Mod+K')],
     'tool-circle': ['C'],
+    // Hole has no SketchUp key; Shift+C sits beside Circle's C.
+    'tool-hole': ['Shift+C'],
     'tool-arc': ['A', ...mac('Mod+J')],
     'tool-pushpull': ['P', '3', ...mac('Mod+=')],
     'tool-offset': ['F'],

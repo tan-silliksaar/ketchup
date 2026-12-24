@@ -13,8 +13,8 @@
 //! `scripts/scoreboard.sh` rewrites the table and prints the same
 //! comparison.
 //!
-//! The blend commands are Preview features, so the whole file is compiled
-//! into a preview build only.
+//! Two corpus models are built with Revolve or Soften, which remain Preview
+//! features, so the full table still runs only in a preview build.
 #![cfg(hew_preview)]
 
 use kernel::trig;

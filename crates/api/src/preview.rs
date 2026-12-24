@@ -51,7 +51,6 @@ pub const GATED_PARAMS: &[(&str, &str, &[&str])] = &[
         "hew.solid.follow_me",
         &["twist", "end_scale", "stations"],
     ),
-    ("fillet-profiles", "hew.library.save", &["profile_chain"]),
     ("export-cages", "hew.doc.export", &["cages"]),
 ];
 
@@ -67,32 +66,7 @@ pub const GATED_PARAMS: &[(&str, &str, &[&str])] = &[
 /// behavior is in no registry entry gates nothing and fails the wall test,
 /// and so does a row naming a field or value the command's schemas do not
 /// declare.
-pub const GATED_VALUES: &[(&str, &str, &str, &[&str])] = &[
-    (
-        "fillet-profiles",
-        "hew.library.save",
-        "category",
-        &["profile"],
-    ),
-    (
-        "fillet-profiles",
-        "hew.library.list",
-        "category",
-        &["profile"],
-    ),
-    (
-        "fillet-profiles",
-        "hew.library.describe",
-        "category",
-        &["profile"],
-    ),
-    (
-        "fillet-profiles",
-        "hew.library.update_meta",
-        "category",
-        &["profile"],
-    ),
-];
+pub const GATED_VALUES: &[(&str, &str, &str, &[&str])] = &[];
 
 /// Refusal copy an API handler writes itself, for a refusal that a
 /// production build can reach but whose wording points at a Preview
@@ -102,12 +76,7 @@ pub const GATED_VALUES: &[(&str, &str, &str, &[&str])] = &[
 /// (`preview_wall.rs` scans the handler sources for a feature's name). A
 /// row whose behavior is in no entry falls back to the preview copy in
 /// every build, and fails the wall test.
-pub const GATED_API_COPY: &[(&str, &str, &str, &str)] = &[(
-    "fillet-profiles",
-    "profile_not_insertable",
-    "Profiles are used by the Fillet tool, not inserted. Pick it in the Fillet tool's profile chip.",
-    "This Library item is a profile, so it can't be placed in the model.",
-)];
+pub const GATED_API_COPY: &[(&str, &str, &str, &str)] = &[];
 
 /// The copy for API refusal `name` from [`GATED_API_COPY`]: the production
 /// copy in a production build while the row's behavior is gated, the

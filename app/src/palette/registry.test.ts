@@ -64,8 +64,7 @@ describe('paletteEntries', () => {
 })
 
 describe('palette search words', () => {
-  it("Fillet answers to SketchUp's RoundCorner words", (ctx) => {
-    requiresPreview(ctx, 'fillet', 'loft', 'revolve', 'deform', 'path-array', 'shell', 'project', 'smooth', 'soften')
+  it("Fillet answers to SketchUp's RoundCorner words", () => {
     const fillet = paletteEntries().find((e) => e.id === 'tool-fillet')
     expect(fillet?.synonyms).toEqual(expect.arrayContaining(['round corner', 'roundcorner', 'fredocorner']))
   })

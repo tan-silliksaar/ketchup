@@ -9,6 +9,7 @@ import { PushPullTool } from '../PushPullTool'
 import { FollowMeTool } from '../FollowMeTool'
 import { OffsetTool } from '../OffsetTool'
 import { MovePointTool } from '../MovePointTool'
+import { HoleTool } from '../HoleTool'
 import { defineTool } from '../toolRegistration'
 
 export const pushPullTool = defineTool({
@@ -36,6 +37,27 @@ export const pushPullTool = defineTool({
     // face.
     ctx.scopeToEditContext(tool)
     tool.setFaceEligibility(ctx.pushPullEligibility)
+    return tool
+  },
+})
+
+export const holeTool = defineTool({
+  name: 'Hole',
+  create(ctx) {
+    const tool = new HoleTool(
+      ctx.scene,
+      ctx.previewGroup,
+      (objectIds) => {
+        ctx.refreshScene(objectIds.length > 0 ? { objectIds } : undefined)
+        ctx.refreshSketches()
+        ctx.documentChanged()
+        ctx.scheduleRender()
+      },
+      ctx.toast,
+      ctx.measurement,
+    )
+    ctx.scopeToEditContext(tool)
+    tool.setFaceEligibility(ctx.faceEligibility)
     return tool
   },
 })

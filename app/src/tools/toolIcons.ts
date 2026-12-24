@@ -50,6 +50,7 @@ import inkEraserSvg from '@material-symbols/svg-400/outlined/ink_eraser.svg?raw'
 import squareFootSvg from '@material-symbols/svg-400/outlined/square_foot.svg?raw'
 import textFieldsSvg from '@material-symbols/svg-400/outlined/text_fields.svg?raw'
 import roundedCornerSvg from '@material-symbols/svg-400/outlined/rounded_corner.svg?raw'
+import adjustSvg from '@material-symbols/svg-400/outlined/adjust.svg?raw'
 import flipSvg from '@material-symbols/svg-400/outlined/flip.svg?raw'
 
 /** Keep in sync with the `ToolName` union in App.tsx (not imported here to
@@ -69,6 +70,7 @@ export type ToolName =
   | 'Deform'
   | 'Offset'
   | 'Fillet'
+  | 'Hole'
   | 'Array along Path'
   | 'Shell'
   | 'Project'
@@ -111,6 +113,7 @@ export const TOOL_ICON_SVG: Record<ToolName, string> = {
   'Deform': airwaveSvg, // a wave: twist, bend, taper
   'Offset': allOutSvg, // concentric outline pushed outward
   'Fillet': roundedCornerSvg, // a corner with a rounded inside curve
+  'Hole': adjustSvg,
   'Array along Path': timelineSvg,
   'Shell': selectAllSvg,
   'Project': textureSvg,
@@ -156,6 +159,7 @@ const CURSOR_HOTSPOT: Record<ToolName, { x: number; y: number }> = {
   'Deform': { x: 0.5, y: 0.5 },
   'Offset': { x: 0.5, y: 0.5 },
   'Fillet': { x: 0.5, y: 0.5 },
+  'Hole': { x: 0.5, y: 0.5 },
   'Array along Path': { x: 0.1, y: 0.9 },
   'Shell': { x: 0.1, y: 0.9 },
   'Project': { x: 0.1, y: 0.9 },

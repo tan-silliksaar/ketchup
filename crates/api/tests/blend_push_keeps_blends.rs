@@ -9,10 +9,6 @@
 //! So every result is the same push on the solid without the blends, with
 //! each surviving blend made fresh on that.
 //!
-//! The blend commands are Preview features, so the whole file is compiled
-//! into a preview build only.
-#![cfg(hew_preview)]
-
 use kernel::{BlendId, Document, EntityRef, FaceId, KernelOp, Object, ObjectId, Point3, Vec3};
 use serde_json::{Value, json};
 

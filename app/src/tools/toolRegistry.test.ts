@@ -19,7 +19,7 @@ describe('toolRegistry', () => {
     // The Preview wall's tools are in the lists below only in a preview build.
     const offered = (names: string[]) => names.filter(toolAllowed)
     expect(toolsInGroup('Draw').map((t) => t.name)).toEqual(['Select', 'Line', 'Rectangle', 'Circle', 'Polygon', 'Arc'])
-    expect(toolsInGroup('Modify').map((t) => t.name)).toEqual(offered(['Push/Pull', 'Follow Me', 'Offset', 'Fillet', 'Loft', 'Move', 'Move Point', 'Rotate', 'Scale', 'Flip', 'Eraser']))
+    expect(toolsInGroup('Modify').map((t) => t.name)).toEqual(offered(['Push/Pull', 'Hole', 'Follow Me', 'Offset', 'Fillet', 'Loft', 'Move', 'Move Point', 'Rotate', 'Scale', 'Flip', 'Eraser']))
     expect(toolsInGroup('Inspect').map((t) => t.name)).toEqual(['Tape Measure', 'Dimension', 'Paint', 'Section Plane'])
   })
 

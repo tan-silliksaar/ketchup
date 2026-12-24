@@ -2,7 +2,6 @@
 title: "Fillet and Chamfer"
 description: "Round or bevel the edges of a solid, pick router-style edge profiles, and edit a fillet after the fact."
 order: 7.1
-preview: [fillet]
 ---
 
 Fillet rounds an edge. Chamfer cuts it flat. Both work on the edges of a solid, on the rim of a face, and on the corners of a line drawing, and both stay editable after you make them: you can come back later, change the size, or take the rounding off.

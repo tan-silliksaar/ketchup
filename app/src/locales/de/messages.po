@@ -2113,6 +2113,10 @@ msgstr "Bolzen"
 msgid "boolean"
 msgstr "boolesch"
 
+#: src/palette/registry.ts
+msgid "bore"
+msgstr ""
+
 #: src/lock/lockModel.ts
 msgid "Both copies are locked"
 msgstr "Beide Kopien sind gesperrt"
@@ -2440,6 +2444,10 @@ msgstr "Form der Kante wählen"
 msgid "Choose what to mend"
 msgstr "Wählen, was repariert werden soll"
 
+#: src/palette/registry.ts
+msgid "circle"
+msgstr ""
+
 #: src/i18n/nativeMenu.ts
 #: src/tools/CircleTool.ts
 #: src/tools/toolRegistry.ts
@@ -2647,6 +2655,10 @@ msgstr "Klicken Sie auf die erste Ecke von „{name}“ – auf dem Boden oder e
 msgid "Click the flat face to run the profile around it — or a drawn line or curve to follow."
 msgstr "Klicken Sie auf die ebene Fläche, um das Profil um sie herumzuführen – oder auf eine gezeichnete Linie oder Kurve, der es folgen soll."
 
+#: src/tools/HoleTool.ts
+msgid "Click the hole's center — on the ground plane or any face or sketch."
+msgstr ""
+
 #: src/tools/LineTool.ts
 msgid "Click the next point — type a length for an exact segment; double-click or Esc to finish."
 msgstr "Klicken Sie auf den nächsten Punkt – geben Sie eine Länge für ein genaues Segment ein; Doppelklick oder Esc zum Beenden."
@@ -2770,6 +2782,10 @@ msgstr "Klicken Sie, um den Radius festzulegen – oder geben Sie einen genauen 
 #: src/tools/CircleTool.ts
 msgid "Click to set the radius — or type an exact radius."
 msgstr "Klicken Sie, um den Radius festzulegen – oder geben Sie einen genauen Radius ein."
+
+#: src/tools/HoleTool.ts
+msgid "Click to set the radius — or type an exact radius. The hole is pushed through every solid it meets."
+msgstr ""
 
 #: src/palette/registry.ts
 msgid "Click to stand at a point facing your view, or drag to look toward where you release."
@@ -4097,6 +4113,10 @@ msgid "draw {drawCalls}"
 msgstr "Zeichnen {drawCalls}"
 
 #: src/palette/registry.ts
+msgid "Draw a circle and push a hole through every solid it meets."
+msgstr ""
+
+#: src/palette/registry.ts
 msgid "Draw a closed shape onto a curved or flat solid, then engrave or emboss it."
 msgstr "Eine geschlossene Form auf einen gekrümmten oder ebenen Volumenkörper zeichnen und dann gravieren oder prägen."
 
@@ -4144,6 +4164,10 @@ msgstr "Bei Zeichenachsen lässt sich gerade kein Wert eingeben."
 
 #: src/print/ExtraPageRows.tsx
 msgid "Drawing pages"
+msgstr ""
+
+#: src/palette/registry.ts
+msgid "drill"
 msgstr ""
 
 #: src/panels/DocumentTree.tsx
@@ -5692,6 +5716,16 @@ msgstr "Hinweise sind die kleinen Beschriftungen, die dem Zeiger folgen, wie End
 #: src/palette/registry.ts
 msgid "history"
 msgstr "Verlauf"
+
+#: src/i18n/nativeMenu.ts
+#: src/tools/HoleTool.ts
+#: src/tools/toolRegistry.ts
+msgid "Hole"
+msgstr ""
+
+#: src/viewport/typedValueUnused.ts
+msgid "Hole has no value to type right now."
+msgstr ""
 
 #: src/palette/registry.ts
 msgid "hollow"
@@ -11724,6 +11758,10 @@ msgstr "Die hervorgehobenen Kanten sind offen. Sie liegen nicht eben, daher kann
 #: src/health/healthCopy.ts
 msgid "The highlighted edges are open. They run along a flat lip, so a face there would cover the lip."
 msgstr "Die hervorgehobenen Kanten sind offen. Sie verlaufen entlang einer ebenen Lippe, daher würde eine Fläche dort die Lippe verdecken."
+
+#: src/tools/HoleTool.ts
+msgid "The hole misses every solid."
+msgstr ""
 
 #: src/panels/WelcomeScreen.tsx
 msgid "The intuitive, Open Source, cross-platform, solids-first 3D modeler."

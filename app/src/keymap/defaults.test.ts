@@ -4,7 +4,6 @@ import { describe, expect, it } from 'vitest'
 import { normalizeChord } from './chord'
 import { defaultBindings, type KeymapPlatform } from './defaults'
 import { buildKeymap, isReservedChord } from './keymap'
-import { requiresPreview } from '../test/requiresPreview'
 
 const PLATFORMS: [string, KeymapPlatform][] = [
   ['web', { isMac: false, isDesktop: false }],
@@ -41,8 +40,7 @@ describe('default bindings', () => {
     }
   })
 
-  it('keeps the shortcuts the Preview tools dispatched (Windows/Linux/web)', (ctx) => {
-    requiresPreview(ctx, 'fillet')
+  it('keeps the Fillet shortcut Shift+F (Windows/Linux/web)', () => {
     const b = effective({ isMac: false, isDesktop: false })
     expect(b['tool-fillet']).toEqual(['Shift+F'])
   })
@@ -55,6 +53,11 @@ describe('default bindings', () => {
   it('keeps the Move Point shortcut Shift+M', () => {
     const b = effective({ isMac: false, isDesktop: false })
     expect(b['tool-move-point']).toEqual(['Shift+M'])
+  })
+
+  it('keeps the Hole shortcut Shift+C', () => {
+    const b = effective({ isMac: false, isDesktop: false })
+    expect(b['tool-hole']).toEqual(['Shift+C'])
   })
 
   it('keeps the shortcuts the hand-written handlers dispatched (Windows/Linux/web)', () => {

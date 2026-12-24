@@ -1,10 +1,6 @@
 //! A chamfer around the rim of a slot whose wall has been pushed into the
 //! material: the volume it takes off.
 //!
-//! The blend commands are Preview features, so the whole file is compiled
-//! into a preview build only.
-#![cfg(hew_preview)]
-
 use kernel::{BlendProfile, BlendSpec, CornerStyle, EdgeId, FaceId, Object, Point3};
 
 mod common;

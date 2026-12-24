@@ -56,6 +56,7 @@ const ALL_TOOLS_MENU: readonly MenuEntry[] = [
   tool('Flip', false),
   SEP,
   tool('Push/Pull'),
+  tool('Hole'),
   tool('Follow Me'),
   tool('Offset'),
   tool('Fillet'),

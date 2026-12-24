@@ -162,6 +162,7 @@ export const NATIVE_MENU_LABELS: Record<string, MessageDescriptor> = {
   'tool-scale': msg({ context: 'tool', message: 'Scale' }),
   'tool-flip': msg({ context: 'tool', message: 'Flip' }),
   'tool-pushpull': msg`Push/Pull`,
+  'tool-hole': msg`Hole`,
   'tool-follow-me': msg`Follow Me`,
   'tool-eraser': msg`Eraser`,
   'tool-fillet': msg`Fillet`,

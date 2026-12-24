@@ -2154,6 +2154,10 @@ msgstr ""
 msgid "boolean"
 msgstr ""
 
+#: src/palette/registry.ts
+msgid "bore"
+msgstr ""
+
 #: src/lock/lockModel.ts
 msgid "Both copies are locked"
 msgstr ""
@@ -2481,6 +2485,10 @@ msgstr ""
 msgid "Choose what to mend"
 msgstr ""
 
+#: src/palette/registry.ts
+msgid "circle"
+msgstr ""
+
 #: src/i18n/nativeMenu.ts
 #: src/tools/CircleTool.ts
 #: src/tools/toolRegistry.ts
@@ -2700,6 +2708,10 @@ msgstr ""
 msgid "Click the flat face to run the profile around it — or a drawn line or curve to follow."
 msgstr ""
 
+#: src/tools/HoleTool.ts
+msgid "Click the hole's center — on the ground plane or any face or sketch."
+msgstr ""
+
 #: src/tools/LineTool.ts
 msgid "Click the next point — type a length for an exact segment; double-click or Esc to finish."
 msgstr ""
@@ -2822,6 +2834,10 @@ msgstr ""
 
 #: src/tools/CircleTool.ts
 msgid "Click to set the radius — or type an exact radius."
+msgstr ""
+
+#: src/tools/HoleTool.ts
+msgid "Click to set the radius — or type an exact radius. The hole is pushed through every solid it meets."
 msgstr ""
 
 #: src/palette/registry.ts
@@ -4173,6 +4189,10 @@ msgid "draw {drawCalls}"
 msgstr ""
 
 #: src/palette/registry.ts
+msgid "Draw a circle and push a hole through every solid it meets."
+msgstr ""
+
+#: src/palette/registry.ts
 msgid "Draw a closed shape onto a curved or flat solid, then engrave or emboss it."
 msgstr ""
 
@@ -4220,6 +4240,10 @@ msgstr ""
 
 #: src/print/ExtraPageRows.tsx
 msgid "Drawing pages"
+msgstr ""
+
+#: src/palette/registry.ts
+msgid "drill"
 msgstr ""
 
 #: src/panels/DocumentTree.tsx
@@ -5769,6 +5793,16 @@ msgstr ""
 
 #: src/palette/registry.ts
 msgid "history"
+msgstr ""
+
+#: src/i18n/nativeMenu.ts
+#: src/tools/HoleTool.ts
+#: src/tools/toolRegistry.ts
+msgid "Hole"
+msgstr ""
+
+#: src/viewport/typedValueUnused.ts
+msgid "Hole has no value to type right now."
 msgstr ""
 
 #: src/palette/registry.ts
@@ -11913,6 +11947,10 @@ msgstr ""
 
 #: src/health/healthCopy.ts
 msgid "The highlighted edges are open. They run along a flat lip, so a face there would cover the lip."
+msgstr ""
+
+#: src/tools/HoleTool.ts
+msgid "The hole misses every solid."
 msgstr ""
 
 #: src/panels/WelcomeScreen.tsx

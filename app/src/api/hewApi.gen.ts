@@ -1151,7 +1151,6 @@ export interface I18nSetLocaleResult {}
  * `hew.library.describe` (v1) — One library item's full metadata, manifest summary, and document attributes.
  * Tier: Standard · Class: read-only · Served: host
  * Refusals: host_capability_missing, unknown_library_item
- * Preview values of category: profile, from Fillet and Chamfer (`fillet`). A production build neither accepts nor reports them.
  */
 export interface LibraryDescribeParams {
   /** the item's id or relative path */
@@ -1213,7 +1212,6 @@ export interface LibraryInsertResult {
  * `hew.library.list` (v1) — List items in the Hew Library, optionally filtered by category, collection, or a text query.
  * Tier: Standard · Class: read-only · Served: host
  * Refusals: host_capability_missing
- * Preview values of category: profile, from Fillet and Chamfer (`fillet`). A production build neither accepts nor reports them.
  */
 export interface LibraryListParams {
   category?: "component" | "material" | "model" | "profile"
@@ -1246,8 +1244,6 @@ export interface LibraryRemoveResult {
  * `hew.library.save` (v1) — Save a selection, one material, or the whole document to the library. Records no undo entry (§6.4).
  * Tier: Standard · Class: read-only · Served: kernel
  * Refusals: host_capability_missing, unknown_entity, empty_component, duplicate_member, unknown_object, unknown_group, unknown_instance, explode_session_scope, face_not_flat, save_failed, unknown_library_item, invalid_profile, locator_missed, ambiguous_locator
- * Preview parameters: profile_chain, from Fillet and Chamfer (`fillet`). A production build refuses them `preview_only`.
- * Preview values of category: profile, from Fillet and Chamfer (`fillet`). A production build neither accepts nor reports them.
  */
 export interface LibrarySaveParams {
   /** defaults to component (a selection), material (a material), or model (the whole document) */
@@ -1317,7 +1313,6 @@ export interface LibraryUpdateResult {
  * `hew.library.update_meta` (v1) — Edit a library item's name, keywords, or collection in place.
  * Tier: Standard · Class: read-only · Served: host
  * Refusals: host_capability_missing, unknown_library_item, save_failed
- * Preview values of category: profile, from Fillet and Chamfer (`fillet`). A production build neither accepts nor reports them.
  */
 export interface LibraryUpdateMetaParams {
   collection?: string
@@ -2390,7 +2385,6 @@ export interface SolidCapResult {
  * `hew.solid.chamfer` (v1) — Chamfer the edges of a solid, or chamfer a 2D corner, as the Fillet tool's Chamfer mode does.
  * Tier: Standard · Class: model-mutating · Served: kernel
  * Refusals: radius_too_large, profile_too_wide, edge_is_smooth, blend_needs_solid, unsupported_vertex, blend_faces_flush, blend_degenerate, unsupported_edge, obstructed, segments_out_of_range, non_uniform_instance, stop_out_of_range, corner_not_blendable, corner_is_straight, corner_radius_too_large, corner_leaves_face, edges_span_objects, unknown_object, unknown_face, unknown_entity, locator_missed, ambiguous_locator, angle_does_not_fit, locked_node, newer_node
- * Preview: Fillet and Chamfer (`fillet`). A production build leaves this command out and refuses it `preview_only`.
  */
 export interface SolidChamferParams {
   /** radians measured from the primary face; with `distance` */
@@ -2512,7 +2506,6 @@ export interface SolidExtrudeResult {
  * `hew.solid.fillet` (v1) — Round, cove, bullnose or profile the edges of a solid, or round a 2D corner, as the Fillet tool does.
  * Tier: Standard · Class: model-mutating · Served: kernel
  * Refusals: radius_too_large, profile_too_wide, edge_is_smooth, blend_needs_solid, unsupported_vertex, blend_faces_flush, blend_degenerate, unsupported_edge, obstructed, segments_out_of_range, non_uniform_instance, stop_out_of_range, corner_not_blendable, corner_is_straight, corner_radius_too_large, corner_leaves_face, edges_span_objects, unknown_object, unknown_face, unknown_entity, locator_missed, ambiguous_locator, profile_needs_convex_edge, bullnose_needs_parallel_sides, invalid_profile, unknown_profile, load_failed, host_capability_missing, locked_node, newer_node
- * Preview: Fillet and Chamfer (`fillet`). A production build leaves this command out and refuses it `preview_only`.
  */
 export interface SolidFilletParams {
   /** a 2D corner instead of solid edges: {sketch: <sketch id>, at: [x,y,z]} for a drawn corner, or {face: <face locator>, at: [x,y,z]} for a corner of a shape drawn on a face */

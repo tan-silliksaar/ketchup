@@ -18,6 +18,7 @@ Tool shortcuts are plain letters, the same on every platform, matching SketchUp'
 | Arc | `A` |
 | Push/Pull | `P` |
 | Offset | `F` |
+| Fillet | `⇧F` (`Shift+F`) |
 | Move | `M` |
 | Rotate | `Q` |
 | Scale | `S` |
@@ -93,9 +94,12 @@ These keys change what the *current tool operation* does. Each is covered in mor
 | `Option`/`Alt` (press) | Arc cycles how the arc closes: open · pie · segment |
 | `3x` or `3/` + `Enter` | Right after a copy commits: multiply it into 3 copies / divide the distance into 3 (Move; `x3` and `/3` work too) |
 | `4x,3x` + `Enter` | Right after a copy commits: a grid of 4 copies along the move and 3 along a second direction (an arrow key picks that direction) |
-| `Shift`-click | Toggle each clicked object in the selection (Select tool); same for a Shift-drag marquee |
+| `Shift`-click | Toggle each clicked object in the selection (Select tool); same for a Shift-drag marquee · collect edges and faces to fillet together (Fillet) |
 | `⌘`/`Option`-click (Mac) · `Ctrl`/`Alt`-click (Windows, Linux) | Add to the selection, never removing (Select tool); same for a marquee drag. On a Mac, `Ctrl`-click is a right-click, so use `⌘` or `Option` there |
 | `Shift` + `⌘`/`Option`-click (Mac) · `Shift` + `Ctrl`/`Alt`-click (Windows, Linux) | Subtract from the selection, never adding (Select tool); same for a marquee drag |
+| `Option`/`Alt` (tap) | Switch between Round and Chamfer (Fillet) |
+| `⌘A` / `Ctrl+A` | Pick every sharp edge of the object under the pointer (Fillet) |
+| `Tab` | Move the typed value to the next field: radius, the stops, each radius point (Fillet) |
 | Triple-click | Select a line's whole connected shape (Select tool) |
 | `⌘`/`Ctrl`-click | Paint the whole object instead of one face (Paint tool) |
 | Double-click | Enter a group/component/object's editing context; end a Line chain |

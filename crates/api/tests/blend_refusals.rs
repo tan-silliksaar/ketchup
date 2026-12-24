@@ -8,10 +8,6 @@
 //! - a fillet asked of an existing round's own rail refuses
 //!   `edge_is_smooth`, at that round's size as at any other.
 //!
-//! The blend commands are Preview features, so the whole file is compiled
-//! into a preview build only.
-#![cfg(hew_preview)]
-
 use api::commands::Ctx;
 use api::{Connection, DispatchOutcome, Grant, NoHost, Request, RequestId, Response, codes};
 use kernel::{
@@ -189,6 +185,7 @@ fn no_refusal_over_the_corpus_names_a_limit_of_zero() {
                 .unwrap_or_else(|e| panic!("{name}: {e}"));
             (name, model)
         })
+        .filter(|(_, model)| corpus_setup_available(model))
         .collect();
     let results: Vec<(usize, Vec<String>)> = std::thread::scope(|scope| {
         let running: Vec<_> = models

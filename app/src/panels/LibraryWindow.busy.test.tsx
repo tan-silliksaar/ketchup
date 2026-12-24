@@ -14,7 +14,6 @@ import { act, fireEvent, render, screen, waitFor, within } from '@testing-librar
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { getBusy } from '../api/busyState'
 import { expectOff, REASON } from '../test/busyKit'
-import { requiresPreview } from '../test/requiresPreview'
 import type { LibraryItemSummary } from '../library/types'
 
 interface MenuEntry {
@@ -199,8 +198,7 @@ describe('document_busy: the desktop Library window', () => {
     expectOff(within(entryFor('Theater Chair')).getByRole('button', { name: 'Insert' }))
   })
 
-  it('a built-in profile: Use is disabled with the reason', async (ctx) => {
-    requiresPreview(ctx, 'fillet')
+  it('a built-in profile: Use is disabled with the reason', async () => {
     render(<LibraryWindow />)
     await showAll('Ogee')
     fireEvent.click(entryFor('Ogee'))

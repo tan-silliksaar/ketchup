@@ -2,10 +2,6 @@
 //! blend whose edges all come through is made again where they are, one
 //! whose edges the push took away is gone.
 //!
-//! The blend commands are Preview features, so the whole file is compiled
-//! into a preview build only.
-#![cfg(hew_preview)]
-
 use kernel::{EntityRef, ObjectId};
 use serde_json::{Value, json};
 

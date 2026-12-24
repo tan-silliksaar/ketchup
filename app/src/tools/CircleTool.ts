@@ -463,6 +463,35 @@ export class CircleTool implements Tool {
     this.refs.clearRing()
   }
 
+  /** The in-progress circle, or null when the center is not yet placed.
+   *  Hole uses this to preview the bore and to refuse a circle that would
+   *  miss every solid. */
+  pendingCircle(): { center: V3; radius: number; normal: V3 } | null {
+    if (this.faceStage.kind === 'anchored') {
+      const cursor = this._lastFaceCursor
+      if (cursor === null) return null
+      const radius = this._pendingRadius(this.faceStage.center, cursor)
+      if (radius === null || radius <= 0) return null
+      return { center: this.faceStage.center, radius, normal: this.faceStage.normal }
+    }
+    if (this.planeStage.kind === 'anchored') {
+      const cursor = this._lastPlaneCursor
+      if (cursor === null) return null
+      const radius = this._pendingRadius(this.planeStage.center, cursor)
+      if (radius === null || radius <= 0) return null
+      return { center: this.planeStage.center, radius, normal: this.planeStage.plane.normal }
+    }
+    return null
+  }
+
+  private _pendingRadius(center: V3, cursor: V3): number | null {
+    if (this.typed !== '') {
+      const typed = parseLengthToMeters(this.typed, getLengthUnit())
+      if (typed !== null) return typed
+    }
+    return segmentLength(center, cursor)
+  }
+
   /** The gesture's own reference points (`ReferenceLines.resolve`). */
   private _gesturePoints(): V3[] {
     return []

@@ -52,6 +52,8 @@ interface ExportDialogProps {
     skpVersion?: SkpVersionFormat,
     cages?: boolean,
   ) => void
+  /** The format the Format list starts on (the last Export, else glTF). */
+  initialFormat?: ExportFormat
   /** The SketchUp version the Version list starts on (the document's own,
    * or the one of its last SketchUp export). 2027 when absent. */
   initialSkpVersion?: SkpVersionFormat
@@ -137,9 +139,9 @@ const EXPORT_BUTTON_STYLE: React.CSSProperties = {
   cursor: 'pointer',
 }
 
-export function ExportDialog({ onExport, onCancel, initialSkpVersion = versionFor(undefined), hasSmoothed = false }: ExportDialogProps) {
+export function ExportDialog({ onExport, onCancel, initialFormat = 'glb', initialSkpVersion = versionFor(undefined), hasSmoothed = false }: ExportDialogProps) {
   const { t } = useLingui()
-  const [format, setFormat] = useState<ExportFormat>('glb')
+  const [format, setFormat] = useState<ExportFormat>(initialFormat)
   const [skpVersion, setSkpVersion] = useState<SkpVersionFormat>(initialSkpVersion)
   const [stlSegments, setStlSegments] = useState(DEFAULT_STL_SEGMENTS)
   const [cages, setCages] = useState(false)

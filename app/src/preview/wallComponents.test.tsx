@@ -145,8 +145,9 @@ describe('preview build', () => {
     expect(mark).toHaveTextContent('Preview')
     expect(mark.getAttribute('title')).toMatch(/unfinished features/)
     fireEvent.click(screen.getByRole('button', { name: /^tools$/i }))
-    const fillet = screen.getByText('Fillet')
-    expect(fillet).toHaveAttribute('data-preview-tag', 'Preview')
+    fireEvent.mouseEnter(screen.getByText('Shape'))
+    const loft = screen.getByText('Loft')
+    expect(loft).toHaveAttribute('data-preview-tag', 'Preview')
     expect(screen.getByText('Push/Pull')).not.toHaveAttribute('data-preview-tag')
   })
 
@@ -154,7 +155,7 @@ describe('preview build', () => {
     await fresh(true)
     const { ToolRail } = await import('../panels/ToolRail')
     render(<ToolRail activeTool="Select" onSelectTool={vi.fn()} onOpenPalette={vi.fn()} onOpenLibrary={vi.fn()} narrow={false} onToggleNarrow={vi.fn()} />)
-    expect(screen.getByRole('radio', { name: 'Fillet' }).getAttribute('title')).toMatch(/· Preview$/)
+    expect(screen.getByRole('radio', { name: 'Loft' }).getAttribute('title')).toMatch(/· Preview$/)
     expect(screen.getByRole('radio', { name: 'Push/Pull' }).getAttribute('title')).not.toMatch(/Preview/)
   })
 

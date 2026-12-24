@@ -4,10 +4,6 @@
 //! slot rim edge followed by a 0.5 mm chamfer on the first facet edge of
 //! the round slot end beside it, both without propagation.
 //!
-//! The blend commands are Preview features, so the whole file is compiled
-//! into a preview build only.
-#![cfg(hew_preview)]
-
 use kernel::{
     BlendId, BlendProfile, BlendSpec, CornerStyle, EdgeId, EntityRef, Object, ObjectId, Point3,
     WatertightState,

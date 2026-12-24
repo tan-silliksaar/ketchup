@@ -49,11 +49,18 @@ rebase_ketchup() {
 }
 
 git fetch upstream
+main_before="$(git rev-parse main)"
 git checkout main
 git merge --ff-only upstream/main
+main_after="$(git rev-parse main)"
 git checkout ketchup
 rebase_ketchup
 refresh_readme
+
+if [[ "$main_before" != "$main_after" ]]; then
+  scripts/bump-ketchup-version.sh
+  echo "Ketchup version bumped after merging Hew main. Commit that bump on ketchup."
+fi
 
 if ! git diff --quiet -- README.md || ! git diff --cached --quiet -- README.md; then
   echo "README.md was rebuilt from README.ketchup.md and Hew's README." >&2

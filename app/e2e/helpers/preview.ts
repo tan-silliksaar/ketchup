@@ -13,7 +13,7 @@
  * therefore selected with `HEW_PREVIEW=0`, never by leaving it unset.
  *
  * A spec that drives a Preview feature starts with
- * `requiresPreview('fillet')`. It names a feature id from
+ * `requiresPreview('loft')`. It names a feature id from
  * `preview-features.json`; in the production-shape run the whole file skips,
  * saying which feature it needs. An id that is not in the registry throws, in
  * either run, so a typo or a graduated feature cannot leave a spec silently

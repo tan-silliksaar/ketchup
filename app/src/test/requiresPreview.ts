@@ -5,7 +5,7 @@
  * `preview-wall:`; the preview run runs it. The wall's own side of the same
  * feature is asserted in `src/preview/wall.test.ts`.
  *
- *   it('the dock offers Fillet', (ctx) => { requiresPreview(ctx, 'fillet'); ... })
+ *   it('the dock offers Loft', (ctx) => { requiresPreview(ctx, 'loft'); ... })
  *   describe('SmoothSection', () => { beforeEach((ctx) => requiresPreview(ctx, 'smooth')) ... })
  *
  * Ids come from `preview-features.json`; an id it does not list throws (a

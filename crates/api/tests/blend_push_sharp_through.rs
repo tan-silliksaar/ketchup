@@ -8,10 +8,6 @@
 //! is the blended solid itself pushed after the sharp one has refused a
 //! plain push: that leaves a slot as wide as the blend.
 //!
-//! The blend commands are Preview features, so the whole file is compiled
-//! into a preview build only.
-#![cfg(hew_preview)]
-
 use kernel::{EntityRef, ObjectId};
 use serde_json::{Value, json};
 

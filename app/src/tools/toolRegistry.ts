@@ -55,6 +55,8 @@ export const ALL_TOOL_SPECS: readonly ToolSpec[] = [
   { name: 'Arc', label: msg`Arc`, group: 'Draw', actionId: 'tool-arc' },
   // ---- Modify ----
   { name: 'Push/Pull', label: msg`Push/Pull`, group: 'Modify', actionId: 'tool-pushpull' },
+  // Hole: Shift+C by default (keymap/defaults.ts), beside Circle's C.
+  { name: 'Hole', label: msg`Hole`, group: 'Modify', actionId: 'tool-hole' },
   { name: 'Follow Me', label: msg`Follow Me`, group: 'Modify', actionId: 'tool-follow-me' },
   { name: 'Offset', label: msg({ context: 'tool', message: 'Offset' }), group: 'Modify', actionId: 'tool-offset' },
   // Fillet: Shift+F by default (keymap/defaults.ts); the same tool answers

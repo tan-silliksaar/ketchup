@@ -37,6 +37,7 @@ import type { StandardView } from '../viewport/Viewport'
 import { MENU } from '../health/healthCopy'
 import { isComposingKey } from '../input/keyboard'
 import { appVersionString, isBetaBuild } from '../buildInfo'
+import { KETCHUP_VERSION } from '../ketchupVersion'
 import type { ExtraMenuNode } from './extraItems'
 
 export interface MenuBarProps {
@@ -1988,11 +1989,21 @@ export function MenuBar({
               </>
             )}
             {onOpenGuide !== undefined && (
-              <>
-                <MenuItem label={t`Hew Help`} command="open-guide" shortcut={sc('open-guide')} onClick={withClose(onOpenGuide)} />
-                <div style={SEPARATOR_STYLE} />
-              </>
+              <MenuItem label={t`Hew Help`} command="open-guide" shortcut={sc('open-guide')} onClick={withClose(onOpenGuide)} />
             )}
+            <div
+              data-testid="ketchup-version"
+              style={{
+                padding: onOpenGuide !== undefined ? '2px 16px 6px 34px' : '5px 16px',
+                fontSize: 'var(--font-size-menu-item, 13px)',
+                color: 'var(--text-faint, #666)',
+                fontFamily: 'var(--font-family-ui)',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              {KETCHUP_VERSION}
+            </div>
+            {onOpenGuide !== undefined && <div style={SEPARATOR_STYLE} />}
             <MenuItem
               label={t`Report Bug…`} command="report-bug"
               shortcut={sc('report-bug')}

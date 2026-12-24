@@ -7785,8 +7785,6 @@ Choose this plugin's own language, a well-formed language tag of at most 35 char
 
 One library item's full metadata, manifest summary, and document attributes.
 
-> **Preview values:** `"profile"` of `category`, part of the preview feature Fillet and Chamfer (`fillet`). A production build leaves them out of the schemas, refuses them with `preview_only`, and reports no item that carries one.
-
 **Params schema:**
 
 ```json
@@ -8013,8 +8011,6 @@ Insert a library item into the attached document, wired for idempotent re-insert
 
 List items in the Hew Library, optionally filtered by category, collection, or a text query.
 
-> **Preview values:** `"profile"` of `category`, part of the preview feature Fillet and Chamfer (`fillet`). A production build leaves them out of the schemas, refuses them with `preview_only`, and reports no item that carries one.
-
 **Params schema:**
 
 ```json
@@ -8186,10 +8182,6 @@ Delete a library item.
 - **Permission:** library
 
 Save a selection, one material, or the whole document to the library. Records no undo entry (§6.4).
-
-> **Preview parameters:** `profile_chain`, part of the preview feature Fillet and Chamfer (`fillet`). A production build leaves them out of the params schema and refuses them with `preview_only`.
-
-> **Preview values:** `"profile"` of `category`, part of the preview feature Fillet and Chamfer (`fillet`). A production build leaves them out of the schemas, refuses them with `preview_only`, and reports no item that carries one.
 
 **Params schema:**
 
@@ -8544,8 +8536,6 @@ Replace linked definitions' contents with their Library items' (Update from Libr
 - **Permission:** library
 
 Edit a library item's name, keywords, or collection in place.
-
-> **Preview values:** `"profile"` of `category`, part of the preview feature Fillet and Chamfer (`fillet`). A production build leaves them out of the schemas, refuses them with `preview_only`, and reports no item that carries one.
 
 **Params schema:**
 
@@ -15633,8 +15623,6 @@ Close an open object's flat openings with faces; an object closed all round beco
 
 Chamfer the edges of a solid, or chamfer a 2D corner, as the Fillet tool's Chamfer mode does.
 
-> **Preview.** Part of the preview feature Fillet and Chamfer (`fillet`). Only a preview build serves it; a production build leaves it out of every listing and refuses it with `preview_only`.
-
 **Params schema:**
 
 ```json
@@ -16146,8 +16134,6 @@ Extrude a region into a new Object, consuming the profile.
 - **Permission:** model.write
 
 Round, cove, bullnose or profile the edges of a solid, or round a 2D corner, as the Fillet tool does.
-
-> **Preview.** Part of the preview feature Fillet and Chamfer (`fillet`). Only a preview build serves it; a production build leaves it out of every listing and refuses it with `preview_only`.
 
 **Params schema:**
 

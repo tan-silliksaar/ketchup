@@ -78,6 +78,12 @@ export function toolHasTypedEntry(tool: object): boolean {
   if (nested !== null && typeof nested === 'object') {
     const c = nested as Record<string, unknown>
     if (nonEmptyString(c.typed) || nonEmptyString(c.buffer) || nonEmptyString(c.retypeTyped)) return true
+    // Fillet keeps an armed size on the stage (`8s` facet counts included).
+    const stage = c.stage
+    if (stage !== null && typeof stage === 'object') {
+      const s = stage as Record<string, unknown>
+      if (nonEmptyString(s.typed) || nonEmptyString(s.gripTyped)) return true
+    }
   }
   return false
 }

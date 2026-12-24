@@ -36,14 +36,14 @@ async function openMenu(page: Page, name: RegExp): Promise<void> {
   await menuBar(page).getByRole('button', { name }).click()
 }
 
-test('rail: Modify is Push/Pull, Follow Me, Offset, Fillet, Loft, Move, Rotate, Scale, Flip, Eraser; Revolve and Deform are off it', async ({ page }) => {
+test('rail: Modify is Push/Pull, Hole, Follow Me, Offset, Fillet, Loft, Move, Move Point, Rotate, Scale, Flip, Eraser; Revolve and Deform are off it', async ({ page }) => {
   await aim(page, CAMERA)
   const names = await page
     .getByRole('radiogroup', { name: 'Tools' })
     .getByRole('radio')
     .evaluateAll((els) => els.map((e) => e.getAttribute('aria-label')))
-  // A production-shape build has neither Fillet nor Loft; the Eraser is in every build.
-  const expected = offeredTools(['Push/Pull', 'Follow Me', 'Offset', 'Fillet', 'Loft', 'Move', 'Rotate', 'Scale', 'Flip', 'Eraser'])
+  // A production-shape build has Loft withheld; Fillet and the Eraser are in every build.
+  const expected = offeredTools(['Push/Pull', 'Hole', 'Follow Me', 'Offset', 'Fillet', 'Loft', 'Move', 'Move Point', 'Rotate', 'Scale', 'Flip', 'Eraser'])
   const modify = names.slice(names.indexOf('Push/Pull'), names.indexOf(expected[expected.length - 1]) + 1)
   expect(modify).toEqual(expected)
   expect(names).not.toContain('Revolve')

@@ -73,6 +73,9 @@
 //! The table is `corpus/curves/PUSHPULL.tsv`. This test fails when a fresh
 //! run differs from it and says which rows got worse; `scripts/pushpull-table.sh`
 //! rewrites it and prints the same comparison.
+//!
+//! Two corpus models are built with Revolve or Soften, which remain Preview
+//! features, so the full table still runs only in a preview build.
 #![cfg(hew_preview)]
 
 use kernel::{Document, EntityRef, FaceId, ObjectId, PushSite};

@@ -907,6 +907,15 @@ describe('MenuBar', () => {
     expect(onOpenGuide).toHaveBeenCalledOnce()
   })
 
+  it('shows the Ketchup version under Help > Hew Help', () => {
+    render(<MenuBar {...defaultProps} onOpenGuide={vi.fn()} />)
+    fireEvent.click(screen.getByRole('button', { name: /^help$/i }))
+    const help = screen.getByText('Hew Help')
+    const version = screen.getByTestId('ketchup-version')
+    expect(version).toHaveTextContent('1.0.4')
+    expect(help.compareDocumentPosition(version) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  })
+
   it('calls onOpenPalette when View > Command Palette… is mousedown-clicked', () => {
     const onOpenPalette = vi.fn()
     render(<MenuBar {...defaultProps} onOpenPalette={onOpenPalette} />)
@@ -1015,7 +1024,7 @@ describe('MenuBar', () => {
     const full = [
       'Select', 'Eraser', 'Paint', 'Position Texture', '',
       'Move', 'Move Point', 'Rotate', 'Scale', 'Flip', '',
-      'Push/Pull', 'Follow Me', 'Offset', 'Fillet', 'Chamfer', '',
+      'Push/Pull', 'Hole', 'Follow Me', 'Offset', 'Fillet', 'Chamfer', '',
       'Shape', 'Deform', '',
       'Slice', 'Edit Vertex', '',
       'Tape Measure', 'Protractor', 'Dimension', 'Text', '',
@@ -1080,14 +1089,19 @@ describe('MenuBar', () => {
     expect(accelChip('Eraser')).toBe('E')
   })
 
+  it('Tools menu keeps the Hole accelerator Shift+C', () => {
+    render(<MenuBar {...defaultProps} activeTool="Select" />)
+    fireEvent.click(screen.getByRole('button', { name: /^tools$/i }))
+    expect(accelChip('Hole')).toMatch(/^(Shift\+C|⇧C)$/)
+  })
+
   it('Tools menu keeps the Move Point accelerator Shift+M', () => {
     render(<MenuBar {...defaultProps} activeTool="Select" />)
     fireEvent.click(screen.getByRole('button', { name: /^tools$/i }))
     expect(accelChip('Move Point')).toMatch(/^(Shift\+M|⇧M)$/)
   })
 
-  it('Tools menu keeps the Preview accelerator Fillet Shift+F', (ctx) => {
-    requiresPreview(ctx, 'fillet')
+  it('Tools menu keeps the Fillet accelerator Shift+F', () => {
     render(<MenuBar {...defaultProps} activeTool="Select" />)
     fireEvent.click(screen.getByRole('button', { name: /^tools$/i }))
     expect(accelChip('Fillet')).toMatch(/^(Shift\+F|⇧F)$/)

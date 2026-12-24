@@ -5,7 +5,6 @@ import { TOOL_REGISTRY, type ToolName } from '../toolRegistry'
 import { TOOL_ACTIONS, toolActionFor } from '../toolActions'
 import { TOOL_REGISTRATIONS, toolRegistration } from './index'
 import { DRAW_MENU, TOOLS_MENU, menuEntryActionId, pruneMenuEntries, type MenuEntry } from '../../panels/toolsMenuModel'
-import { requiresPreview } from '../../test/requiresPreview'
 import { actionOffered } from '../../curveActions'
 
 /* oxlint-disable lingui/no-unlocalized-strings -- tool IDs and test fixtures, never shown */
@@ -83,8 +82,7 @@ describe('viewport tool registrations', () => {
     expect(toolRegistration('Walk')).toBeUndefined()
   })
 
-  it('toolRegistration finds the Fillet tool', (ctx) => {
-    requiresPreview(ctx, 'fillet')
+  it('toolRegistration finds the Fillet tool', () => {
     expect(toolRegistration('Fillet')?.name).toBe('Fillet')
   })
 })

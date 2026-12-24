@@ -37,7 +37,9 @@ The running app is named **Ketchup**.
   `menu.*.json` files stay as upstream wrote them.
 - `app/src/branding.test.ts` covers the rewrite rules.
 - Browser dirty-state checks read the branded window title
-  (`app/e2e/dirty-state.spec.ts`).
+  (`app/e2e/dirty-state.spec.ts`). Profile and Library viewer checks read
+  the branded refusal text (`app/e2e/profiles.spec.ts`,
+  `app/e2e/viewer-library.spec.ts`).
 
 ## Desktop identity
 
@@ -95,6 +97,8 @@ because the tool holds the keyboard (Line, Rectangle, Circle, Polygon,
 Arc, and the other tools that capture keys while a gesture is anchored).
 A typed measurement still owns its keys: digits stay with the entry, and
 a unit letter such as `c` stays with Circle once a length is being typed.
+Fillet’s `8s` facet count stays with Fillet the same way, so `s` does not
+switch to Scale.
 
 Another tool’s shortcut also works mid-gesture: Line then C starts Circle
 without Escape first. Orbit (`O`), Pan (`H`), and Zoom (`Z`) borrow the
@@ -105,7 +109,8 @@ gesture.
 
 Touched files:
 
-- `app/src/keymap/toolRestart.ts` and `toolRestart.test.ts`
+- `app/src/keymap/toolRestart.ts` and `toolRestart.test.ts` (Fillet’s
+  armed size counts as a typed entry)
 - `app/src/keymap/dispatch.ts`, `dispatch.test.ts`, and `useKeymap.ts`
 - `app/src/viewport/Viewport.tsx`
 - `app/src/App.tsx` and `app/src/shop/ShopApp.tsx`
@@ -187,10 +192,45 @@ Touched files:
 - `app/src/tools/toolRegistry.ts`, `toolIcons.ts`, `registrations/modify.ts`,
   `registrations/index.ts`, `panels/toolsMenuModel.ts`
 - `app/src/keymap/defaults.ts`
+- The Modify rail check in `app/e2e/ui-org.spec.ts`
 - `crates/kernel/src/move_points.rs`, `document/curves.rs`,
   `tests/move_points_specs.rs`
 - `crates/wasm-api/src/lib.rs` and `recording.rs`
 - Native Tools menu in `shells/tauri/src-tauri/src/main.rs`
+
+## Hole
+
+Modify has **Hole** (`Shift+C`). Draw a circle the same way as Circle,
+including a typed radius. As soon as the circle is finished, Ketchup
+pushes it — never pulls — far enough to pass every solid in that one
+direction, and subtracts the cutter from each object it touches. The
+result is one undo step.
+
+Touched files:
+
+- `app/src/tools/HoleTool.ts`, `holeCut.ts`, and `holeCut.wasm.test.ts`
+- `app/src/tools/CircleTool.ts` (the in-progress circle Hole reads)
+- `app/src/tools/toolRegistry.ts`, `toolIcons.ts`, `registrations/modify.ts`,
+  `registrations/index.ts`, `panels/toolsMenuModel.ts`
+- `app/src/keymap/defaults.ts`
+- Native Tools menu in `shells/tauri/src-tauri/src/main.rs`
+- The Modify rail check in `app/e2e/ui-org.spec.ts`
+
+## Fillet and Chamfer
+
+Hew keeps Fillet and Chamfer behind the Preview wall, so a production
+Hew build has neither tool. Production Ketchup ships both: Fillet on the
+Modify rail (`Shift+F`), Chamfer in the Tools menu, the dock chip, Library
+profiles, and the `hew.solid.fillet` / `hew.solid.chamfer` commands.
+
+Touched files:
+
+- `preview-features.json` (the Fillet and Chamfer entry is gone)
+- `crates/api/src/preview.rs`, `commands/library.rs`, and the blend API tests
+  (corpus tables that rebuild models with Revolve or Soften stay preview-only)
+- `app/src/preview/`, Fillet tests, menus, Library, and the shared UI snapshots
+- Learn chapters under `site/src/content/learn/`
+- Generated API artifacts: `docs/API_REFERENCE.gen.md`, `app/src/api/hewApi.gen.ts`
 
 ## Save in Electron browsers
 
@@ -345,6 +385,33 @@ Touched files:
 - `scripts/merge-ketchup-readme.sh`
 - `scripts/update-from-hew.sh`
 
+## Export remembers the last format
+
+File ▸ Export opens on the format of the last Export, including after
+the app is closed. The choice is stored in `localStorage`. The first
+Export, with nothing stored, still starts on glTF.
+
+Touched files:
+
+- `app/src/settings/lastExportFormat.ts` and its tests
+- `app/src/panels/ExportDialog.tsx`
+- `app/src/App.tsx`
+
+## Version under Help
+
+Help ▸ Ketchup Help shows Ketchup’s own version under that item. It
+starts at `1.0.4`. `scripts/update-from-hew.sh` increments the patch
+number whenever ketchup is rebased onto a newer Hew `main`.
+
+Touched files:
+
+- `app/src/ketchupVersion.ts`
+- `app/src/panels/MenuBar.tsx`
+- `shells/tauri/src-tauri/src/main.rs`
+- `shells/tauri/src-tauri/tests/menu_gating.rs` (the version item is display-only)
+- `scripts/bump-ketchup-version.sh`
+- `scripts/update-from-hew.sh`
+
 ## Fork maintenance files
 
 These files exist only in Ketchup:
@@ -354,4 +421,6 @@ These files exist only in Ketchup:
 - `README.ketchup.md` — the Ketchup header prepended to Hew’s README
 - `scripts/update-from-hew.sh` — fetch Hew into `main` and rebase `ketchup`
 - `scripts/refresh-ketchup-readme.sh` — rebuild `README.md` after a Hew update
+- `scripts/bump-ketchup-version.sh` — increment the Help-menu version
+- `app/src/ketchupVersion.ts` — the Help-menu version
 - `.cursor/rules/ketchup-changes.mdc` — keep this file current

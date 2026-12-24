@@ -3,10 +3,6 @@
 //! surface and claim none, so the reading check borrows the claim of the
 //! facets beside them.
 //!
-//! The blend commands are Preview features, so the whole file is compiled
-//! into a preview build only.
-#![cfg(hew_preview)]
-
 use kernel::{EdgeSmoothness, Point3};
 use serde_json::{Value, json};
 

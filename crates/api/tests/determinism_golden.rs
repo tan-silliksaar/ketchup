@@ -20,9 +20,6 @@
 //! see it. The mesh hash reads normals only as f32. A platform whose stored
 //! f64 plane differs while its vertices and f32 normals agree would pass.
 //!
-//! The curves cases are the blend commands, which are Preview features, so
-//! the whole file is compiled into a preview build only.
-//!
 //! Environment:
 //!
 //! - `UPDATE_DETERMINISM=1` rewrites the golden from this run;
@@ -31,6 +28,10 @@
 //!   diff against the checked-in one.
 //!
 //! `scripts/determinism.sh` wraps both.
+//!
+//! Two corpus models are built with Revolve or Soften, which remain Preview
+//! features, so the curves half of the golden still runs only in a preview
+//! build.
 #![cfg(hew_preview)]
 
 use serde_json::json;

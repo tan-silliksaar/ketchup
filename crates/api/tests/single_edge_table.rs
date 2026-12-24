@@ -37,8 +37,8 @@
 //! `SINGLE_EDGE_DETAIL=<file>` also writes every row with the refusal's
 //! detail and the time its call took, for reading the refusals.
 //!
-//! The blend commands are Preview features, so the whole file is compiled
-//! into a preview build only.
+//! Two corpus models are built with Revolve or Soften, which remain Preview
+//! features, so the full table still runs only in a preview build.
 #![cfg(hew_preview)]
 
 use kernel::{EntityRef, ObjectId, Point3, WatertightState};
